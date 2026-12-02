@@ -45,7 +45,7 @@ The dump lists the seven Web rows above as disabled. The three bundle tests fail
 
 ## Releases
 
-This fork runs from a source checkout only; it publishes no npm package, and `@deepseek-ai/dsh` on npm is the upstream build. A fork release is an annotated tag on `master` named `<upstream tag>-privacy.<n>`, for example `dsh-v0.2.3-alpha.2-privacy.1`. Upstream tags are never moved.
+This fork runs as a container image that users build from a source checkout, as [README.md](README.md#run) describes; it publishes no npm package or prebuilt image, and `@deepseek-ai/dsh` on npm is the upstream build. A fork release is an annotated tag on `master` named `<upstream tag>-privacy.<n>`, for example `dsh-v0.2.3-alpha.2-privacy.1`. Upstream tags are never moved.
 
 For a new upstream release, merge the upstream tag, not upstream `master`, into this fork's `master`, complete the steps under [After merging upstream](#after-merging-upstream), update the tag named in the README, and tag the result. Increase `<n>` for a later fork change on the same upstream release.
 
