@@ -18,8 +18,14 @@
   en: 47875ee2f0d03d9a
   zh: b4c985939e594af0
 /deepseek-harness/run/start-the-container:
-  en: 4b1c21e725c3f4bb
-  zh: 78b3f952c45f3e0e
+  en: f6fff04425676b75
+  zh: e14415725f63da96
+/deepseek-harness/run/data-and-credentials:
+  en: d7e0f2a0f269f390
+  zh: 86b6992166bf9e24
+/deepseek-harness/run/runtime-cells:
+  en: 616b0aec59cf4432
+  zh: 910cbd4d364818a7
 /deepseek-harness/license:
   en: 926995344fc1c72b
   zh: c92fab5abf85932f

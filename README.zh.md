@@ -82,6 +82,59 @@ podman run --rm -it --init --cap-drop ALL --security-opt no-new-privileges \
 - 使用 Docker 时，启动时关于明文 HTTP 的警告指的是容器内的地址；`-p 127.0.0.1:...` 保证该端口只能从宿主机访问。
 - 镜像名之后的参数会传给 `dsh web`，例如 `dsh-privacy --help`。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
 
+<a id="data-and-credentials"></a>
+
+### 数据与凭据
+
+harness 的所有数据都位于 `DSH_HOME`，在镜像中为 `/home/node/.dsh`：上面的命令中对应命名卷 `dsh-home`，runtime cell 中对应 `./state/dsh`。宿主机的 `~/.dsh` 不会被读取；如需保留旧的 Session，把其中的 `sessions` 目录复制到 `DSH_HOME`。Session、设置和凭据都不会写入挂载的项目目录。
+
+| `DSH_HOME` 下的路径 | 内容 |
+|---|---|
+| `sessions/` | Session log |
+| `storages/` | 非 Session 数据，例如已知的工作区 |
+| `profiles/` | profile 及其 `cordis.patch.yml` 覆盖配置 |
+| `.credentials.yaml` | 在 Web UI 中填写的 API key、Web 登录 cookie 的签名密钥和 DeepSeek 账号登录凭据，权限 0600 |
+| `.anonymous-user-id` | 发送给 DeepSeek provider 的匿名 id，与上游一致 |
+
+在 Web UI 中填写的 key 保存在 `.credentials.yaml`，并优先于容器环境中的 `DEEPSEEK_API_KEY`。建议使用 Web UI：环境变量的值会出现在 `docker inspect` 或 `podman inspect` 的输出中，也会出现在写入它的 compose 文件里。
+
+agent 的 shell 命令与服务器以同一用户运行，因此以下规则决定 agent 能接触到什么：
+
+- 子进程拿不到名字中包含 `KEY`、`PASSWORD`、`SECRET` 或 `TOKEN` 的环境变量。
+- 在默认的 `workspace-write` sandbox 下，Landlock 禁止读取服务器的 `/proc/<pid>/environ`；使用 `danger-full-access` 时 agent 可以读取。
+- agent 可以读取 `.credentials.yaml`，因为 sandbox 对整个容器文件系统授予读权限，只对 `/workspace` 授予写权限。因此被 prompt injection 诱导的 agent 可以读出 key 并通过网络发出。
+
+容器把这一暴露限制在单个容器的 key 之内：挂载之外的宿主机文件（例如 `~/.ssh`）不可见。为每个容器使用单独且设置了消费上限的 API key，不要把 SSH key 和 token 放进挂载的 home 目录，并在部署允许时限制出站网络访问。
+
+<a id="runtime-cells"></a>
+
+### Runtime cell
+
+runtime cell 借助 rootless Podman 和 `podman-compose`，为一个项目提供独立的容器以及 home、state 和 cache 目录。模板为 [container/runtime-cell/compose.yaml](container/runtime-cell/compose.yaml)：
+
+```
+~/devel/<project>/              project the agent may change, mounted at /workspace
+~/runtime-cells/<cell>/
+├── compose.yaml                copy of the template
+├── .env                        PROJECT_DIR and DSH_PORT
+├── home/                       HOME=/home/agent
+├── state/                      DSH_HOME=/state/dsh: Sessions, settings, credentials
+└── cache/                      XDG_CACHE_HOME=/cache
+```
+
+用 `podman build` 构建镜像，然后在仓库检出目录中创建并启动一个 cell；把 `project-a` 替换为你的项目：
+
+```sh
+PROJECT=~/devel/project-a
+CELL=~/runtime-cells/project-a
+mkdir -p "$CELL/home" "$CELL/state" "$CELL/cache"
+cp container/runtime-cell/compose.yaml "$CELL/"
+printf 'PROJECT_DIR=%s\nDSH_PORT=3080\n' "$PROJECT" > "$CELL/.env"
+cd "$CELL" && podman-compose up -d && podman-compose logs
+```
+
+同时运行的每个 cell 都要使用不同的 `DSH_PORT`。模板只在宿主机 loopback 地址上发布端口，把宿主机用户映射到容器用户，丢弃全部 capability，并把 `/tmp` 挂载为 tmpfs。cell 之间不共享任何内容：每个 cell 都有自己的 Session、设置和 `.credentials.yaml`。
+
 通过 `pnpm dsh web` 从源码检出运行仅用于开发；见[开发指南](docs/development.zh.md)。
 
 ## 许可证

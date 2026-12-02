@@ -76,6 +76,55 @@ Open the tokenized login URL that the container prints, which starts with `http:
 - Under Docker, the startup warning about plain HTTP names the address inside the container; `-p 127.0.0.1:...` keeps the port reachable from the host only.
 - Arguments after the image name go to `dsh web`, for example `dsh-privacy --help`. See the [Web UI guide](docs/user/guide/index.md).
 
+### Data and credentials
+
+All harness data lives in `DSH_HOME`, which is `/home/node/.dsh` in the image: the named `dsh-home` volume in the commands above, or `./state/dsh` in a runtime cell. The host's `~/.dsh` is never read; copy its `sessions` directory into `DSH_HOME` to keep older Sessions. Sessions, settings, and credentials are never written into the mounted project.
+
+| Path under `DSH_HOME` | Content |
+|---|---|
+| `sessions/` | Session logs |
+| `storages/` | Non-Session data such as known workspaces |
+| `profiles/` | Profiles and their `cordis.patch.yml` overrides |
+| `.credentials.yaml` | API keys entered in the Web UI, the Web login cookie signing key, and the DeepSeek account sign-in, mode 0600 |
+| `.anonymous-user-id` | Anonymous id sent to DeepSeek providers, as upstream |
+
+A key entered in the Web UI is saved to `.credentials.yaml` and takes precedence over `DEEPSEEK_API_KEY` from the container environment. Prefer the Web UI: an environment value appears in `docker inspect` or `podman inspect` and in any compose file that contains it.
+
+The agent's shell commands run as the same user as the server, so these rules decide what the agent can reach:
+
+- Child processes receive no environment variable whose name contains `KEY`, `PASSWORD`, `SECRET`, or `TOKEN`.
+- Under the default `workspace-write` sandbox, Landlock denies reading the server's `/proc/<pid>/environ`; with `danger-full-access` the agent can read it.
+- The agent can read `.credentials.yaml`, because the sandbox grants read access to the whole container file system and write access to `/workspace` only. A prompt-injected agent can therefore read the keys and send them over the network.
+
+The container limits that exposure to the keys of one container: host files outside the mounts, such as `~/.ssh`, are not visible. Use a separate API key with a spending limit for each container, keep SSH keys and tokens out of a mounted home directory, and restrict outbound network access where the deployment allows it.
+
+### Runtime cells
+
+A runtime cell gives one project its own container, home, state, and cache directories with rootless Podman and `podman-compose`. [container/runtime-cell/compose.yaml](container/runtime-cell/compose.yaml) is the template:
+
+```
+~/devel/<project>/              project the agent may change, mounted at /workspace
+~/runtime-cells/<cell>/
+├── compose.yaml                copy of the template
+├── .env                        PROJECT_DIR and DSH_PORT
+├── home/                       HOME=/home/agent
+├── state/                      DSH_HOME=/state/dsh: Sessions, settings, credentials
+└── cache/                      XDG_CACHE_HOME=/cache
+```
+
+Build the image with `podman build`, then set up and start a cell from the repository checkout; replace `project-a` with your project:
+
+```sh
+PROJECT=~/devel/project-a
+CELL=~/runtime-cells/project-a
+mkdir -p "$CELL/home" "$CELL/state" "$CELL/cache"
+cp container/runtime-cell/compose.yaml "$CELL/"
+printf 'PROJECT_DIR=%s\nDSH_PORT=3080\n' "$PROJECT" > "$CELL/.env"
+cd "$CELL" && podman-compose up -d && podman-compose logs
+```
+
+Give each running cell its own `DSH_PORT`. The template publishes the port on host loopback only, maps your host user to the container user, drops all capabilities, and mounts `/tmp` as tmpfs. Cells share nothing: each has its own Sessions, settings, and `.credentials.yaml`.
+
 Running from a source checkout with `pnpm dsh web` remains available for development only; see the [development guide](docs/development.md).
 
 ## License

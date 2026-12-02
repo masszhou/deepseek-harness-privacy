@@ -1,0 +1,42 @@
+# Runtime cell template for rootless Podman with podman-compose: one project, one dsh Web UI,
+# and a private home, state, and cache directory beside this file. README.md#runtime-cells
+# describes the layout and the data and credential locations.
+#
+# Copy this file to ~/runtime-cells/<cell>/compose.yaml and create ./home, ./state, and ./cache.
+# Put the cell's settings in ./.env next to it:
+#   PROJECT_DIR=/home/<user>/devel/<project>   # host directory the agent may change
+#   DSH_PORT=3080                              # host port; unique per running cell
+# Build the image as localhost/dsh-privacy (README.md#build-the-image), then run
+# `podman-compose up -d` and open the login URL from `podman-compose logs`.
+
+services:
+  dsh:
+    image: localhost/dsh-privacy:latest
+    init: true
+    # Maps your host user to the image's `node` user (uid 1000), so files written in the
+    # project and in ./home, ./state, and ./cache stay owned by you.
+    userns_mode: keep-id:uid=1000,gid=1000
+    working_dir: /workspace
+    environment:
+      HOME: /home/agent
+      # Sessions, settings, and .credentials.yaml live here, in ./state/dsh on the host.
+      DSH_HOME: /state/dsh
+      XDG_CACHE_HOME: /cache
+      DSH_PUBLIC_URL: http://127.0.0.1:${DSH_PORT:-3080}/
+    ports:
+      - 127.0.0.1:${DSH_PORT:-3080}:3080
+    volumes:
+      - ${PROJECT_DIR:?set PROJECT_DIR in .env}:/workspace:rw
+      - ./home:/home/agent:rw
+      - ./state:/state:rw
+      - ./cache:/cache:rw
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+# podman-compose otherwise puts the service in a pod, which rejects userns_mode.
+x-podman:
+  in_pod: false
