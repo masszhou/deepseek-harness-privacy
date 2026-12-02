@@ -31,7 +31,6 @@ USER node
 ENV DSH_HOME=/home/node/.dsh \
     DSH_PUBLIC_URL=http://127.0.0.1:3080/ \
     TSX_TSCONFIG_PATH=/opt/dsh/tsconfig.json
-VOLUME ["/home/node/.dsh"]
 WORKDIR /workspace
 EXPOSE 3080
 # `dsh web` rejects wildcard bind addresses, so it binds the container's own address, or
