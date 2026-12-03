@@ -1,0 +1,101 @@
+# Privacy fork: rows the shipped `acp` profile (@deepseek-ai/dsh-base + @deepseek-ai/dsh-acp-app) can load.
+# Format: `<path> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# A nested row (group member or agent preset plugin) has the path `<parent id>/<id>`.
+# enabled-rows.spec.ts fails when the composed profile differs from this list. Review every new or
+# changed row for outbound traffic before adding it here; disable rows that send Session content
+# in the bundle patch instead (PRIVACY-FORK.md#after-merging-upstream).
+
+acp @deepseek-ai/dsh-acp
+acp-app-startup @deepseek-ai/dsh-acp-app
+agent @deepseek-ai/dsh-agent
+agent-default-model @deepseek-ai/dsh-agent-default-model
+agent-instructions @deepseek-ai/dsh-agent-instructions
+agent-loop @deepseek-ai/dsh-agent-loop
+agent-team @deepseek-ai/dsh-agent-team
+approval @deepseek-ai/dsh-user-approval
+attachment-local @deepseek-ai/dsh-attachment-local
+authorization @deepseek-ai/dsh-authorization
+bash-sandbox @deepseek-ai/dsh-bash-sandbox disabled-when process.platform === 'win32'
+cli-account @deepseek-ai/dsh-cli-account
+command-compact @deepseek-ai/dsh-command-compact
+command-goal @deepseek-ai/dsh-command-goal
+commands @deepseek-ai/dsh-commands
+compaction-basic @deepseek-ai/dsh-compaction-basic
+config-editor @deepseek-ai/dsh-config-editor disabled-when !ctx.get('profileContext')
+credentials @deepseek-ai/dsh-credentials-local
+deepseek-account @deepseek-ai/dsh-deepseek-account
+deepseek-auth @deepseek-ai/dsh-deepseek-auth
+deepseek-llm-api-extensions @deepseek-ai/dsh-deepseek-llm-api-extensions
+fs-sandbox @deepseek-ai/dsh-fs-sandbox
+goal @deepseek-ai/dsh-goal
+goal-round-driver @deepseek-ai/dsh-goal-round-driver
+image-offload @deepseek-ai/dsh-compaction-image-offload
+jobs @deepseek-ai/dsh-jobs-local
+llm @deepseek-ai/dsh-llm
+llm-deepseek @deepseek-ai/dsh-llm-deepseek-api-key
+llm-deepseek-account @deepseek-ai/dsh-llm-deepseek-account
+llm-pi-ai @deepseek-ai/dsh-llm-pi-ai
+llm-retry @deepseek-ai/dsh-llm-retry
+mcp-resources @deepseek-ai/dsh-mcp-resources
+otel @deepseek-ai/dsh-otel
+permission @deepseek-ai/dsh-permission-presets
+plan-mode @deepseek-ai/dsh-plan-mode
+plugin-manager @deepseek-ai/dsh-plugin-manager disabled-when !ctx.get('profileContext')
+ptc-runtime @deepseek-ai/dsh-ptc-runtime-node
+pwsh-sandbox @deepseek-ai/dsh-pwsh-sandbox disabled-when process.platform !== 'win32'
+remote-access @deepseek-ai/dsh-api-remote-access
+repeat-tool-reminder @deepseek-ai/dsh-repeat-tool-reminder
+sandbox @deepseek-ai/dsh-sandbox-local
+sandbox-policy @deepseek-ai/dsh-sandbox-policy
+session @deepseek-ai/dsh-session
+session-checkpoint-policy @deepseek-ai/dsh-session-checkpoint-policy
+session-persistence-jsonl @deepseek-ai/dsh-session-persistence-jsonl
+session-projection @deepseek-ai/dsh-session-projection
+session-projection-cache @deepseek-ai/dsh-session-projection-cache
+session-query-sqlite @deepseek-ai/dsh-session-query-sqlite
+session-title @deepseek-ai/dsh-session-title
+settings @deepseek-ai/dsh-settings disabled-when !ctx.get('profileContext')
+shell-env @deepseek-ai/dsh-shell-env
+skill @deepseek-ai/dsh-skill
+skill-filesystem @deepseek-ai/dsh-skill-filesystem
+spill-local @deepseek-ai/dsh-spill-local
+spill-policy @deepseek-ai/dsh-spill-policy
+storage @deepseek-ai/dsh-storage
+storage-domain @deepseek-ai/dsh-storage-domain
+storage-json @deepseek-ai/dsh-storage-json
+subagent @deepseek-ai/dsh-subagent
+subagent-fork-in-process @deepseek-ai/dsh-subagent-fork-in-process
+subagent-spawn-in-process @deepseek-ai/dsh-subagent-spawn-in-process
+subprocess @deepseek-ai/dsh-subprocess-local
+system-prompt @deepseek-ai/dsh-system-prompt
+timeout-policy @deepseek-ai/dsh-tool-call-timeout-policy
+timer @deepseek-ai/cordis-plugin-timer
+token-meter @deepseek-ai/dsh-token-meter
+tool-agent-team @deepseek-ai/dsh-tool-agent-team
+tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
+tool-executor-native @deepseek-ai/dsh-tool-executor-native
+tool-fs @deepseek-ai/dsh-tool-fs
+tool-fs-search @deepseek-ai/dsh-tool-fs-search
+tool-goal @deepseek-ai/dsh-tool-goal
+tool-jobs @deepseek-ai/dsh-tool-jobs
+tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
+tool-result-pruner @deepseek-ai/dsh-compaction-tool-result-pruner
+tool-skill @deepseek-ai/dsh-tool-skill
+tool-subagent @deepseek-ai/dsh-tool-subagent
+tool-subagent-control @deepseek-ai/dsh-tool-subagent-control
+tool-subagent-fork @deepseek-ai/dsh-tool-subagent
+tool-todo @deepseek-ai/dsh-tool-todo
+tool-web @deepseek-ai/dsh-tool-web
+tool-workflow @deepseek-ai/dsh-tool-workflow
+tools @deepseek-ai/dsh-tools
+typert @deepseek-ai/dsh-typert-registry
+typert-gateway @deepseek-ai/dsh-api-gateway
+typert-loader @deepseek-ai/dsh-typert-loader
+upstream-skills @deepseek-ai/dsh-upstream-skills
+user-questions @deepseek-ai/dsh-user-questions
+web @deepseek-ai/dsh-web
+web-deepseek-api @deepseek-ai/dsh-web-deepseek-api
+web-fetch-http @deepseek-ai/dsh-web-fetch-http
+web-search-deepseek @deepseek-ai/dsh-web-search-deepseek
+workflow-ptc @deepseek-ai/dsh-workflow-ptc
+working-directory @deepseek-ai/dsh-working-directory
