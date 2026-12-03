@@ -51,6 +51,8 @@ This fork runs as a container image that users build from a source checkout, as 
 
 For a new upstream release, merge the upstream tag, not upstream `master`, into this fork's `master`, complete the steps under [After merging upstream](#after-merging-upstream), update the tag named in the README, and tag the result. Increase `<n>` for a later fork change on the same upstream release.
 
+The fork follows every feature of a merged release unless its bundle configuration turns that feature off; it never cherry-picks upstream commits or deletes upstream code. Before merging, record the release in a [sync report](docs/fork-sync/README.md) with the [dsh-fork-upstream-sync](.agents/skills/dsh-fork-upstream-sync/SKILL.md) skill, which classifies each new feature as not shipped, optional, or loaded by default and records the fork's decision for it.
+
 ## Tests that cover upstream features
 
 The recorded-session expected outputs under `snapshots/sdk/` and the Web suite under `apps/web/tests/` cover the upstream feedback and Session-log features. They re-enable the disabled rows for the test process only: `snapshots/sdk/recorded-uploads.patch.yml` and `recorded-feedback.patch.yml` for SDK replay, and the overlay list in `apps/web/tests/scaffold.ts` for the Web suite. These runs talk to a local replay provider or a local collector, never to a production endpoint. The three bundle tests and the allowlist test under [Verify](#verify) are the checks of the shipped defaults.
