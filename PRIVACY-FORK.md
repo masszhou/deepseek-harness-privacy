@@ -32,16 +32,18 @@ Re-enabling any path requires a deliberate patch that sets `disabled: false` on 
 
 ```sh
 pnpm dsh web --dump-config | grep -B2 'disabled: true'
-pnpm exec vitest run packages/bundle/base packages/bundle/sdk-minimal packages/bundle/web-app/tests/privacy-fork.spec.ts
+pnpm exec vitest run packages/bundle/base packages/bundle/sdk-minimal packages/bundle/web-app/tests/privacy-fork.spec.ts apps/cli/tests/privacy-fork
 ```
 
 The dump lists the seven Web rows above as disabled. The three bundle tests fail when a row loses its `disabled: true`.
 
+`apps/cli/tests/privacy-fork/enabled-rows.spec.ts` composes every shipped profile (`acp`, `web`, `headless`, `sdk`, `sdk-minimal`) from its bundle patch files, the same way profile boot does, and compares the rows that can load with the reviewed list in `apps/cli/tests/privacy-fork/allowlist/<profile>.txt`. Each line is `<id> <package>`, followed by `disabled-when <expression>` for a row with a `!!js` condition. The test fails when a row is added, removed, re-enabled, moved to another package, or given a different condition, and when a shipped profile has no list. It does not see new requests inside a package whose row is already listed, and it does not cover optional bundles that a person turns on in the plugin manager.
+
 ## After merging upstream
 
-1. Resolve conflicts in the three `cordis.patch.yml` files by keeping every `# privacy fork` line, then run the two commands above.
-2. Search for new outbound paths: new `ctx.deepseekLlmApiExtensions.register(` callers, new `ctx.otel.create` callers, new rows in the bundle patches whose names contain `telemetry`, `analytics`, `feedback`, `upload`, or `share`, and new hardcoded hosts under `packages/**/src`.
-3. Disable any new row that sends Session content, and add its id to this page and to the bundle test of its bundle.
+1. Resolve conflicts in the three `cordis.patch.yml` files by keeping every `# privacy fork` line, then run the commands above.
+2. For each line that `enabled-rows.spec.ts` reports, read the row's package source for outbound requests. Disable a row that sends Session content in its bundle patch with a `# privacy fork` comment, and add its id to this page and to the bundle test of its bundle; otherwise add the line to the allowlist. Remove lines for rows that no longer load.
+3. Search for new outbound paths inside already listed packages: new `ctx.deepseekLlmApiExtensions.register(` callers, new `ctx.otel.create` callers, and new hardcoded hosts under `packages/**/src`.
 
 ## Releases
 
@@ -51,6 +53,6 @@ For a new upstream release, merge the upstream tag, not upstream `master`, into 
 
 ## Tests that cover upstream features
 
-The recorded-session expected outputs under `snapshots/sdk/` and the Web suite under `apps/web/tests/` cover the upstream feedback and Session-log features. They re-enable the disabled rows for the test process only: `snapshots/sdk/recorded-uploads.patch.yml` and `recorded-feedback.patch.yml` for SDK replay, and the overlay list in `apps/web/tests/scaffold.ts` for the Web suite. These runs talk to a local replay provider or a local collector, never to a production endpoint. The three bundle tests under [Verify](#verify) are the checks of the shipped defaults.
+The recorded-session expected outputs under `snapshots/sdk/` and the Web suite under `apps/web/tests/` cover the upstream feedback and Session-log features. They re-enable the disabled rows for the test process only: `snapshots/sdk/recorded-uploads.patch.yml` and `recorded-feedback.patch.yml` for SDK replay, and the overlay list in `apps/web/tests/scaffold.ts` for the Web suite. These runs talk to a local replay provider or a local collector, never to a production endpoint. The three bundle tests and the allowlist test under [Verify](#verify) are the checks of the shipped defaults.
 
 Upstream package READMEs and `docs/` pages describe the upstream defaults and are unchanged; this page is the authority for what this fork loads.

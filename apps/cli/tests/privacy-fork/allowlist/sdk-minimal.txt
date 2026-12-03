@@ -1,0 +1,41 @@
+# Privacy fork: rows the shipped `sdk-minimal` profile (@deepseek-ai/dsh-sdk-minimal) can load.
+# Format: `<id> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# enabled-rows.spec.ts fails when the composed profile differs from this list. Review every new or
+# changed row for outbound traffic before adding it here; disable rows that send Session content
+# in the bundle patch instead (PRIVACY-FORK.md#after-merging-upstream).
+
+agent @deepseek-ai/dsh-agent
+agent-loop @deepseek-ai/dsh-agent-loop
+attachment-local @deepseek-ai/dsh-attachment-local
+compaction-basic @deepseek-ai/dsh-compaction-basic
+deepseek-auth @deepseek-ai/dsh-deepseek-auth
+deepseek-llm-api-extensions @deepseek-ai/dsh-deepseek-llm-api-extensions
+filesystem @deepseek-ai/dsh-fs-local
+image-offload @deepseek-ai/dsh-compaction-image-offload
+jobs @deepseek-ai/dsh-jobs-local
+llm @deepseek-ai/dsh-llm
+llm-deepseek @deepseek-ai/dsh-llm-deepseek-api-key
+llm-retry @deepseek-ai/dsh-llm-retry
+mcp-resources @deepseek-ai/dsh-mcp-resources
+persistent-bash @deepseek-ai/dsh-tool-bash-persistent disabled-when process.platform === 'win32'
+persistent-pwsh @deepseek-ai/dsh-tool-pwsh-persistent disabled-when process.platform !== 'win32'
+pty @deepseek-ai/dsh-terminal
+sandbox @deepseek-ai/dsh-sandbox-local
+sandbox-policy @deepseek-ai/dsh-sandbox-policy
+sdk-app-startup @deepseek-ai/dsh-sdk-app
+sdk-jsonrpc-server @deepseek-ai/dsh-sdk-jsonrpc-server
+session @deepseek-ai/dsh-session
+session-checkpoint-policy @deepseek-ai/dsh-session-checkpoint-policy
+session-projection @deepseek-ai/dsh-session-projection
+session-title @deepseek-ai/dsh-session-title
+sessions @deepseek-ai/dsh-session-persistence-jsonl
+subprocess @deepseek-ai/dsh-subprocess-local
+system-prompt @deepseek-ai/dsh-system-prompt
+terminal-bash @deepseek-ai/dsh-terminal-bash disabled-when process.platform === 'win32'
+terminal-pwsh @deepseek-ai/dsh-terminal-bash disabled-when process.platform !== 'win32'
+timer @deepseek-ai/cordis-plugin-timer
+token-meter @deepseek-ai/dsh-token-meter
+tool-executor-native @deepseek-ai/dsh-tool-executor-native
+tool-fs @deepseek-ai/dsh-tool-fs
+tools @deepseek-ai/dsh-tools
+working-directory @deepseek-ai/dsh-working-directory
