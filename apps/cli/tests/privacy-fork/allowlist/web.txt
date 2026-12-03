@@ -1,5 +1,6 @@
 # Privacy fork: rows the shipped `web` profile (@deepseek-ai/dsh-base + @deepseek-ai/dsh-web-app) can load.
-# Format: `<id> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# Format: `<path> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# A nested row (group member or agent preset plugin) has the path `<parent id>/<id>`.
 # enabled-rows.spec.ts fails when the composed profile differs from this list. Review every new or
 # changed row for outbound traffic before adding it here; disable rows that send Session content
 # in the bundle patch instead (PRIVACY-FORK.md#after-merging-upstream).
@@ -65,9 +66,114 @@ plugin-inventory @deepseek-ai/dsh-host-plugin-inventory
 plugin-manager @deepseek-ai/dsh-plugin-manager disabled-when !ctx.get('profileContext')
 plugin-recommendations @deepseek-ai/dsh-plugin-recommendations
 preset-cordis @deepseek-ai/dsh-agent-preset
+preset-cordis/agent-instructions @deepseek-ai/dsh-agent-instructions
+preset-cordis/command-goal @deepseek-ai/dsh-command-goal
+preset-cordis/compaction cordis:group
+preset-cordis/compaction/command-compact @deepseek-ai/dsh-command-compact
+preset-cordis/compaction/compaction-basic @deepseek-ai/dsh-compaction-basic
+preset-cordis/compaction/tool-result-pruner @deepseek-ai/dsh-compaction-tool-result-pruner
+preset-cordis/delegation cordis:group
+preset-cordis/delegation/tool-subagent @deepseek-ai/dsh-tool-subagent
+preset-cordis/delegation/tool-subagent-control @deepseek-ai/dsh-tool-subagent-control
+preset-cordis/delegation/tool-subagent-fork @deepseek-ai/dsh-tool-subagent
+preset-cordis/delegation/tool-workflow @deepseek-ai/dsh-tool-workflow
+preset-cordis/delegation/workflow-ptc @deepseek-ai/dsh-workflow-ptc
+preset-cordis/persona @deepseek-ai/dsh-persona
+preset-cordis/planning cordis:group
+preset-cordis/planning/plan-mode @deepseek-ai/dsh-plan-mode
+preset-cordis/present @deepseek-ai/dsh-tool-present
+preset-cordis/skill-filesystem @deepseek-ai/dsh-skill-filesystem
+preset-cordis/time-context @deepseek-ai/dsh-time-context
+preset-cordis/tool-ask-user @deepseek-ai/dsh-tool-ask-user
+preset-cordis/tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
+preset-cordis/tool-cordis @deepseek-ai/dsh-tool-cordis
+preset-cordis/tool-fs @deepseek-ai/dsh-tool-fs
+preset-cordis/tool-fs-search @deepseek-ai/dsh-tool-fs-search
+preset-cordis/tool-goal @deepseek-ai/dsh-tool-goal
+preset-cordis/tool-jobs @deepseek-ai/dsh-tool-jobs
+preset-cordis/tool-plugin-manager @deepseek-ai/dsh-plugin-manager/tools disabled-when !ctx.get('profileContext')
+preset-cordis/tool-plugin-market @deepseek-ai/dsh-plugin-market/tools disabled-when !ctx.get('profileContext')
+preset-cordis/tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
+preset-cordis/tool-schedule @deepseek-ai/dsh-tool-schedule
+preset-cordis/tool-skill @deepseek-ai/dsh-tool-skill
+preset-cordis/tool-todo @deepseek-ai/dsh-tool-todo
+preset-cordis/tool-web @deepseek-ai/dsh-tool-web
 preset-minimal @deepseek-ai/dsh-agent-preset
+preset-minimal/compaction cordis:group
+preset-minimal/compaction/command-compact @deepseek-ai/dsh-command-compact
+preset-minimal/compaction/compaction-basic @deepseek-ai/dsh-compaction-basic
+preset-minimal/persistent-shell cordis:group
+preset-minimal/persistent-shell/persistent-bash @deepseek-ai/dsh-tool-bash-persistent disabled-when process.platform === 'win32'
+preset-minimal/persistent-shell/persistent-pwsh @deepseek-ai/dsh-tool-pwsh-persistent disabled-when process.platform !== 'win32'
+preset-minimal/persistent-shell/pty @deepseek-ai/dsh-terminal
+preset-minimal/persistent-shell/terminal-bash @deepseek-ai/dsh-terminal-bash disabled-when process.platform === 'win32'
+preset-minimal/persistent-shell/terminal-pwsh @deepseek-ai/dsh-terminal-bash disabled-when process.platform !== 'win32'
+preset-minimal/persona @deepseek-ai/dsh-persona
+preset-minimal/tool-fs @deepseek-ai/dsh-tool-fs
 preset-ptc @deepseek-ai/dsh-agent-preset
+preset-ptc/agent-instructions @deepseek-ai/dsh-agent-instructions
+preset-ptc/command-goal @deepseek-ai/dsh-command-goal
+preset-ptc/compaction cordis:group
+preset-ptc/compaction/command-compact @deepseek-ai/dsh-command-compact
+preset-ptc/compaction/compaction-basic @deepseek-ai/dsh-compaction-basic
+preset-ptc/compaction/tool-result-pruner @deepseek-ai/dsh-compaction-tool-result-pruner
+preset-ptc/delegation cordis:group
+preset-ptc/delegation/tool-subagent @deepseek-ai/dsh-tool-subagent
+preset-ptc/delegation/tool-subagent-control @deepseek-ai/dsh-tool-subagent-control
+preset-ptc/delegation/tool-subagent-fork @deepseek-ai/dsh-tool-subagent
+preset-ptc/persona @deepseek-ai/dsh-persona
+preset-ptc/planning cordis:group
+preset-ptc/planning/plan-mode @deepseek-ai/dsh-plan-mode
+preset-ptc/present @deepseek-ai/dsh-tool-present
+preset-ptc/skill-filesystem @deepseek-ai/dsh-skill-filesystem
+preset-ptc/time-context @deepseek-ai/dsh-time-context
+preset-ptc/tool-ask-user @deepseek-ai/dsh-tool-ask-user
+preset-ptc/tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
+preset-ptc/tool-executor-ptc @deepseek-ai/dsh-tool-executor-ptc
+preset-ptc/tool-fs @deepseek-ai/dsh-tool-fs
+preset-ptc/tool-fs-search @deepseek-ai/dsh-tool-fs-search
+preset-ptc/tool-goal @deepseek-ai/dsh-tool-goal
+preset-ptc/tool-jobs @deepseek-ai/dsh-tool-jobs
+preset-ptc/tool-office @deepseek-ai/dsh-tool-office
+preset-ptc/tool-plugin-manager @deepseek-ai/dsh-plugin-manager/tools disabled-when !ctx.get('profileContext')
+preset-ptc/tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
+preset-ptc/tool-schedule @deepseek-ai/dsh-tool-schedule
+preset-ptc/tool-skill @deepseek-ai/dsh-tool-skill
+preset-ptc/tool-todo @deepseek-ai/dsh-tool-todo
+preset-ptc/tool-web @deepseek-ai/dsh-tool-web
 preset-standard @deepseek-ai/dsh-agent-preset
+preset-standard/agent-instructions @deepseek-ai/dsh-agent-instructions
+preset-standard/command-goal @deepseek-ai/dsh-command-goal
+preset-standard/compaction cordis:group
+preset-standard/compaction/command-compact @deepseek-ai/dsh-command-compact
+preset-standard/compaction/compaction-basic @deepseek-ai/dsh-compaction-basic
+preset-standard/compaction/tool-result-pruner @deepseek-ai/dsh-compaction-tool-result-pruner
+preset-standard/delegation cordis:group
+preset-standard/delegation/tool-subagent @deepseek-ai/dsh-tool-subagent
+preset-standard/delegation/tool-subagent-control @deepseek-ai/dsh-tool-subagent-control
+preset-standard/delegation/tool-subagent-fork @deepseek-ai/dsh-tool-subagent
+preset-standard/delegation/tool-workflow @deepseek-ai/dsh-tool-workflow
+preset-standard/delegation/workflow-ptc @deepseek-ai/dsh-workflow-ptc
+preset-standard/persona @deepseek-ai/dsh-persona
+preset-standard/planning cordis:group
+preset-standard/planning/plan-mode @deepseek-ai/dsh-plan-mode
+preset-standard/present @deepseek-ai/dsh-tool-present
+preset-standard/skill-filesystem @deepseek-ai/dsh-skill-filesystem
+preset-standard/time-context @deepseek-ai/dsh-time-context
+preset-standard/tool-ask-user @deepseek-ai/dsh-tool-ask-user
+preset-standard/tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
+preset-standard/tool-cordis @deepseek-ai/dsh-tool-cordis
+preset-standard/tool-fs @deepseek-ai/dsh-tool-fs
+preset-standard/tool-fs-search @deepseek-ai/dsh-tool-fs-search
+preset-standard/tool-goal @deepseek-ai/dsh-tool-goal
+preset-standard/tool-jobs @deepseek-ai/dsh-tool-jobs
+preset-standard/tool-office @deepseek-ai/dsh-tool-office
+preset-standard/tool-plugin-manager @deepseek-ai/dsh-plugin-manager/tools disabled-when !ctx.get('profileContext')
+preset-standard/tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
+preset-standard/tool-schedule @deepseek-ai/dsh-tool-schedule
+preset-standard/tool-skill @deepseek-ai/dsh-tool-skill
+preset-standard/tool-todo @deepseek-ai/dsh-tool-todo
+preset-standard/tool-web @deepseek-ai/dsh-tool-web
 product-analytics @deepseek-ai/dsh-client-product-analytics disabled-when ctx.get('profileContext')?.name !== 'desktop'
 ptc-runtime @deepseek-ai/dsh-ptc-runtime-node
 pwsh-sandbox @deepseek-ai/dsh-pwsh-sandbox disabled-when process.platform !== 'win32'

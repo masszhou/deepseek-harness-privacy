@@ -1,5 +1,6 @@
 # Privacy fork: rows the shipped `sdk-minimal` profile (@deepseek-ai/dsh-sdk-minimal) can load.
-# Format: `<id> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# Format: `<path> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# A nested row (group member or agent preset plugin) has the path `<parent id>/<id>`.
 # enabled-rows.spec.ts fails when the composed profile differs from this list. Review every new or
 # changed row for outbound traffic before adding it here; disable rows that send Session content
 # in the bundle patch instead (PRIVACY-FORK.md#after-merging-upstream).

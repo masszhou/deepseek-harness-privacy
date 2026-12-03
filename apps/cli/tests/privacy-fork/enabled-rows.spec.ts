@@ -1,7 +1,8 @@
 /**
- * Privacy fork: every row that a shipped profile can load appears in that profile's reviewed allowlist.
- * An upstream merge that adds, renames, re-enables, or re-conditions a row fails here until someone
- * reviews the row and either disables it in a bundle patch or adds it to the allowlist.
+ * Privacy fork: every row that a shipped profile can load, including group members and agent preset
+ * plugins, appears in that profile's reviewed allowlist. An upstream merge that adds, renames,
+ * re-enables, or re-conditions a row fails here until someone reviews the row and either disables it
+ * in a bundle patch or adds it to the allowlist.
  */
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -27,23 +28,59 @@ function bundleLayer(packageName: string): PatchOptions[] {
   return bundlePatchPaths(packageDir, bundle).flatMap(file => loadOverlayPatches(BIN, file))
 }
 
-/** Render each row that can load as `<id> <name>`, plus `disabled-when <expr>` for a `!!js` condition. */
-function loadableRows(entries: readonly Entry[], out: string[] = []): string[] {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/**
+ * Split a row's `config` into the plugin entries the row mounts and the remaining plugin options.
+ * A group mounts its `config` array; an agent preset mounts `config.plugins` when a session activates it.
+ */
+function childEntries(row: Entry): { entries: readonly Entry[]; options: unknown } {
+  const config: unknown = row.config
+  if ((row.group === true || row.name === 'cordis:group') && Array.isArray(config)) {
+    return { entries: config as Entry[], options: undefined }
+  }
+  if (row.name === '@deepseek-ai/dsh-agent-preset' && isRecord(config) && Array.isArray(config.plugins)) {
+    const { plugins, ...options } = config
+    return { entries: plugins as Entry[], options }
+  }
+  return { entries: [], options: config }
+}
+
+/** Reject a plugin entry inside options that {@link childEntries} does not traverse, so it cannot bypass review. */
+function assertNoUntraversedEntries(value: unknown, where: string): void {
+  if (Array.isArray(value)) {
+    for (const [index, item] of value.entries()) assertNoUntraversedEntries(item, `${where}[${String(index)}]`)
+    return
+  }
+  if (!isRecord(value)) return
+  if (typeof value.id === 'string' && typeof value.name === 'string' && /^(?:@|cordis:|\.{1,2}\/)/.test(value.name)) {
+    throw new Error(`${where} holds plugin entry ${value.id} (${value.name}); extend childEntries() to traverse it`)
+  }
+  for (const [key, item] of Object.entries(value)) assertNoUntraversedEntries(item, `${where}.${key}`)
+}
+
+/**
+ * Render each row that can load as `<path> <name>`, plus `disabled-when <expr>` for a `!!js` condition.
+ * A nested row's path joins its ancestors' ids with `/`, such as `preset-standard/tool-bash`.
+ */
+function loadableRows(entries: readonly Entry[], prefix = '', out: string[] = []): string[] {
   for (const row of entries) {
+    const path = `${prefix}${row.id}`
     // YAML `!!js` values reach the entry as `{ __jsExpr }`, outside the declared boolean type.
     const disabled: unknown = row.disabled
     if (disabled === true) continue
-    if (typeof disabled === 'object' && disabled !== null && '__jsExpr' in disabled && typeof disabled.__jsExpr === 'string') {
-      out.push(`${row.id} ${row.name} disabled-when ${disabled.__jsExpr}`)
+    if (isRecord(disabled) && typeof disabled.__jsExpr === 'string') {
+      out.push(`${path} ${row.name} disabled-when ${disabled.__jsExpr}`)
     } else if (disabled === undefined || disabled === null || disabled === false) {
-      out.push(`${row.id} ${row.name}`)
+      out.push(`${path} ${row.name}`)
     } else {
-      throw new Error(`row ${row.id} has an unrecognized disabled value ${JSON.stringify(disabled)}`)
+      throw new Error(`row ${path} has an unrecognized disabled value ${JSON.stringify(disabled)}`)
     }
-    // A group keeps its rows in its configuration.
-    if ((row.group === true || row.name === 'cordis:group') && Array.isArray(row.config)) {
-      loadableRows(row.config as Entry[], out)
-    }
+    const { entries: children, options } = childEntries(row)
+    assertNoUntraversedEntries(options, `${path}.config`)
+    loadableRows(children, `${path}/`, out)
   }
   return out
 }
