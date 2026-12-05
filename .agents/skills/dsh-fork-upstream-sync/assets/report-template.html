@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e3e0;
+  --accent: #2f5bd3; --ok: #1f8a4c; --watch: #b07800; --action: #c0392b;
+  --a: #6b6b70; --b: #2f5bd3; --c: #1f8a4c; --code: #f0f0ed; --chip: #eef1f8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618; --panel: #1f1f22; --text: #ececef; --muted: #9a9aa2; --line: #313136;
+    --accent: #7b9cff; --ok: #4cc38a; --watch: #e0b040; --action: #ff7a6b;
+    --a: #9a9aa2; --b: #7b9cff; --c: #4cc38a; --code: #2a2a2e; --chip: #262c3d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+header.top { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 36px 0 12px; }
+h3 { font-size: 15px; margin: 18px 0 8px; }
+.sub { color: var(--muted); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code); padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin: 8px 0 0; }
+button, select, input { font: inherit; color: inherit; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.toggle button { border: 0; background: transparent; padding: 6px 14px; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.card .n { font-size: 22px; font-weight: 600; }
+.card .l { color: var(--muted); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.sev-ok { color: var(--ok); } .sev-watch { color: var(--watch); } .sev-action { color: var(--action); }
+.cat-A { color: var(--a); } .cat-B { color: var(--b); } .cat-C { color: var(--c); }
+.finding { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.finding:first-child { border-top: 0; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.controls input[type=search] { flex: 1; min-width: 200px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.catdesc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.catdesc div { border-left: 3px solid currentColor; padding: 4px 10px; }
+.catdesc p { color: var(--text); margin: 2px 0 0; font-size: 13.5px; }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+.item.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.item .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.item .title { font-weight: 600; flex: 1; min-width: 200px; }
+.item p { margin: 6px 0 0; }
+.panel > p { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: var(--chip); border-radius: 6px; padding: 1px 7px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.pick { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.pick select { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; border-top: 0; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; }
+.bar { height: 8px; background: var(--accent); border-radius: 4px; opacity: .75; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+.empty { color: var(--muted); font-style: italic; }
+footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="report-data">__REPORT_DATA__</script>
+<script>
+'use strict';
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const C = R.curated, F = R.facts, U = R.upstream;
+const STORE = 'fork-sync:' + U.target;
+// Storage is unavailable in some contexts (data: URLs, locked-down browsers); picks then last for the page view only.
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (error) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (error) { /* page-view only */ } },
+  remove(key) { try { localStorage.removeItem(key); } catch (error) { /* page-view only */ } },
+};
+
+const T = {
+  title: { en: 'Upstream sync report', zh: '上游同步报告' },
+  from: { en: 'from', zh: '基线' }, to: { en: 'to', zh: '目标' },
+  released: { en: 'released', zh: '发布于' }, collected: { en: 'collected', zh: '采集于' },
+  forkTag: { en: 'Fork tag', zh: 'Fork tag' }, pr: { en: 'PR', zh: 'PR' },
+  status: { proposed: { en: 'Proposed', zh: '待合并' }, merged: { en: 'Merged', zh: '已合并' }, skipped: { en: 'Skipped', zh: '未跟进' } },
+  commits: { en: 'commits (non-merge)', zh: '提交（非 merge）' },
+  files: { en: 'files changed', zh: '文件变更' },
+  conflicts: { en: 'merge conflicts', zh: '合并冲突' },
+  newPkgs: { en: 'new packages', zh: '新增包' },
+  guides: { en: 'upgrade guides', zh: 'upgrade guide' },
+  actionFindings: { en: 'privacy actions', zh: '需处理的隐私项' },
+  summary: { en: 'Summary', zh: '摘要' },
+  recommendation: { en: 'Recommendation', zh: '建议' },
+  outcomeNotes: { en: 'Outcome', zh: '结果' },
+  privacy: { en: 'Privacy review', zh: '隐私审查' },
+  noFindings: { en: 'No privacy findings recorded.', zh: '没有记录隐私审查结果。' },
+  sev: { ok: { en: 'OK', zh: '无影响' }, watch: { en: 'Watch', zh: '关注' }, action: { en: 'Action', zh: '需处理' } },
+  checklist: { en: 'Feature checklist', zh: '特性清单' },
+  checklistHelp: {
+    en: 'The badge shows what the fork decided. Change “My pick” to plan a different choice; picks stay in this browser and export as text you can hand to the agent.',
+    zh: '徽标是 fork 的既定决定。可以修改“我的选择”来规划不同方案；选择只保存在本浏览器，可导出为文本交给 agent。',
+  },
+  all: { en: 'All', zh: '全部' },
+  search: { en: 'Filter by name, package, or text', zh: '按名称、包名或内容筛选' },
+  cat: {
+    A: { name: { en: 'A · Not shipped', zh: 'A · 未随包发布' },
+         desc: { en: 'The code arrives with the merge, but no shipped profile or the plugin manager loads it. No action needed.', zh: '代码随合并进入仓库，但任何 shipped profile 和插件管理器都不会加载，无需处理。' } },
+    B: { name: { en: 'B · Optional, off by default', zh: 'B · 可选，默认关闭' },
+         desc: { en: 'Shipped bundles that a person switches on in the plugin manager. Check what they send once enabled.', zh: '随包提供、需要在插件管理器中手动开启的 bundle。要检查开启后会发送什么。' } },
+    C: { name: { en: 'C · Loaded by default', zh: 'C · 默认加载' },
+         desc: { en: 'Rows the shipped profiles load after the merge. Turn one off with a disabled: true row or a config key.', zh: '合并后 shipped profile 会加载的行。可以用 disabled: true 行或配置项关闭。' } },
+  },
+  decision: {
+    adopt: { en: 'Adopt as upstream', zh: '随上游采用' },
+    disable: { en: 'Disable in fork config', zh: 'fork 配置中禁用' },
+    'pin-config': { en: 'Adopt, pin fork config', zh: '采用，fork 固定配置' },
+    'not-shipped': { en: 'Not shipped, no action', zh: '未随包发布，无需处理' },
+    undecided: { en: 'Undecided', zh: '待定' },
+  },
+  privacyKind: {
+    none: { en: 'No outbound content', zh: '无外发内容' },
+    metadata: { en: 'Sends metadata', zh: '发送元数据' },
+    'content-cloud': { en: 'Sends content to a cloud service', zh: '内容发往云服务' },
+  },
+  forkDecision: { en: 'Fork decision', zh: 'Fork 决定' },
+  myPick: { en: 'My pick', zh: '我的选择' },
+  packages: { en: 'Packages', zh: '包' },
+  config: { en: 'Fork config', zh: 'Fork 配置' },
+  evidence: { en: 'Evidence', zh: '依据' },
+  exportPicks: { en: 'Copy my picks', zh: '复制我的选择' },
+  resetPicks: { en: 'Reset picks', zh: '重置选择' },
+  copied: { en: 'Copied to the clipboard', zh: '已复制到剪贴板' },
+  changedCount: { en: 'picks differ from the fork decision', zh: '项选择与 fork 决定不同' },
+  noItems: { en: 'No items match.', zh: '没有匹配的条目。' },
+  guidesTitle: { en: 'Upstream upgrade guides', zh: '上游 upgrade guide' },
+  facts: { en: 'Collected facts', zh: '采集到的事实' },
+  factsHelp: { en: 'Generated by the collector script from git; identifiers stay in their original form.', zh: '由采集脚本从 git 生成；标识符保留原文。' },
+  merge: { en: 'Merge check', zh: '合并预演' },
+  clean: { en: 'Clean: no textual conflicts.', zh: '干净：没有文本冲突。' },
+  conflicted: { en: 'Conflicted files', zh: '冲突文件' },
+  bothChanged: { en: 'Files changed by both the fork and upstream', zh: 'fork 与上游都改动过的文件' },
+  marked: { en: 'Fork-marked bundle lines (# privacy fork)', zh: 'fork 标记的 bundle 行（# privacy fork）' },
+  rows: { en: 'Shipped profile row changes', zh: 'shipped profile 行变化' },
+  row: { en: 'Row', zh: '行' }, change: { en: 'Change', zh: '变化' }, before: { en: 'Before', zh: '之前' }, after: { en: 'After', zh: '之后' },
+  noRowChanges: { en: 'No row changes.', zh: '没有行变化。' },
+  catalog: { en: 'Bundle catalog changes', zh: 'bundle 目录变化' },
+  added: { en: 'added', zh: '新增' }, removed: { en: 'removed', zh: '移除' }, changed: { en: 'changed', zh: '变更' },
+  newPackages: { en: 'New workspace packages', zh: '新增 workspace 包' },
+  hint: { en: 'Collector hint', zh: '采集提示' }, bundle: { en: 'Bundle', zh: 'Bundle' }, dir: { en: 'Directory', zh: '目录' },
+  removedPackages: { en: 'Removed packages', zh: '移除的包' },
+  outbound: { en: 'Outbound request audit', zh: '外发请求审计' },
+  registrations: { en: 'Request extension and telemetry registrations', zh: '请求扩展与遥测注册' },
+  pattern: { en: 'Pattern', zh: '模式' }, total: { en: 'Files now', zh: '当前文件数' },
+  hosts: { en: 'Hosts in added source lines', zh: '新增源码行中的主机名' },
+  host: { en: 'Host', zh: '主机' }, filesCol: { en: 'Files', zh: '文件' },
+  calls: { en: 'Added network call sites', zh: '新增网络调用位置' },
+  side: { en: 'Side', zh: '端' }, lines: { en: 'Lines', zh: '行数' },
+  scopes: { en: 'Commits by type and scope', zh: '按类型与范围统计的提交' },
+  breaking: { en: 'Breaking commits', zh: 'Breaking 提交' },
+  features: { en: 'Feature commits', zh: 'Feature 提交' },
+  none: { en: 'None.', zh: '无。' },
+  footer: { en: 'Upstream repository', zh: '上游仓库' },
+};
+
+let lang = store.get('fork-sync:lang') || (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+let filterCat = 'all', query = '';
+let picks = JSON.parse(store.get(STORE) || '{}');
+
+const t = v => (v && typeof v === 'object' && 'en' in v) ? (v[lang] || v.en) : v;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const h = (tag, attrs, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'html') el.innerHTML = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false && kid !== '') el.append(kid instanceof Node ? kid : document.createTextNode(kid));
+  return el;
+};
+// Curated text may use `code` spans; everything else is escaped.
+const rich = s => esc(t(s)).replace(/`([^`]+)`/g, '<code>$1</code>');
+const para = s => h('p', { html: rich(s) });
+const table = (head, rows) => rows.length ? h('table', {}, h('thead', {}, h('tr', {}, head.map(x => h('th', {}, t(x))))),
+  h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', {}, c)))))) : h('p', { class: 'empty' }, t(T.none));
+const code = s => h('code', {}, s);
+const toast = msg => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1600); };
+const pickOf = item => picks[item.id] || item.decision;
+
+function header() {
+  const st = C.outcome?.status || 'proposed';
+  const sev = st === 'merged' ? 'ok' : 'watch';
+  return h('header', { class: 'top' },
+    h('div', {},
+      h('h1', {}, t(T.title), ' · ', U.target),
+      h('div', { class: 'sub' }, `${t(T.from)} ${U.base} (${U.baseDate}) → ${t(T.to)} ${U.target} (${t(T.released)} ${U.targetDate}) · ${t(T.collected)} ${R.collectedOn}`),
+      h('div', { class: 'sub' }, h('span', { class: `badge sev-${sev}` }, t(T.status[st])), ' ',
+        `${t(T.forkTag)}: `, code(C.outcome?.forkTag || '—'),
+        C.outcome?.pr ? [' · ', h('a', { href: `https://github.com/${R.fork.repo || ''}/pull/${C.outcome.pr}` }, `${t(T.pr)} #${C.outcome.pr}`)] : '')),
+    h('div', { class: 'toggle', role: 'group', 'aria-label': 'Language' },
+      ['en', 'zh'].map(l => h('button', { 'aria-pressed': String(lang === l), onclick: () => { lang = l; store.set('fork-sync:lang', l); render(); } }, l === 'en' ? 'English' : '中文'))));
+}
+
+function cards() {
+  const actions = (C.privacyFindings || []).filter(f => f.severity === 'action').length;
+  const data = [
+    [`${F.commits.total} (${F.commits.nonMerge})`, T.commits],
+    [F.stats.files.toLocaleString(), T.files],
+    [F.merge.conflicts.length, T.conflicts],
+    [F.newPackages.length, T.newPkgs],
+    [F.upgradeGuides.length, T.guides],
+    [actions, T.actionFindings],
+  ];
+  return h('section', { class: 'cards' }, data.map(([n, l]) => h('div', { class: 'card' }, h('div', { class: 'n' }, String(n)), h('div', { class: 'l' }, t(l)))));
+}
+
+function prose() {
+  const out = [h('h2', {}, t(T.summary)), h('div', { class: 'panel' }, para(C.summary)),
+    h('h2', {}, t(T.recommendation)), h('div', { class: 'panel' }, para(C.recommendation))];
+  if (t(C.outcome?.notes)) out.push(h('h2', {}, t(T.outcomeNotes)), h('div', { class: 'panel' }, para(C.outcome.notes)));
+  return out;
+}
+
+function privacy() {
+  const list = C.privacyFindings || [];
+  return [h('h2', {}, t(T.privacy)), h('div', { class: 'panel' }, list.length ? list.map(f => h('div', { class: 'finding' },
+    h('div', {}, h('span', { class: `badge sev-${f.severity}` }, t(T.sev[f.severity]))),
+    h('div', {}, h('div', { html: `<strong>${rich(f.title)}</strong>` }), para(f.detail)))) : h('p', { class: 'empty' }, t(T.noFindings)))];
+}
+
+function checklist() {
+  const items = C.items || [];
+  const counts = { all: items.length, A: 0, B: 0, C: 0 };
+  items.forEach(i => counts[i.category]++);
+  const q = query.toLowerCase();
+  const shown = items.filter(i => (filterCat === 'all' || i.category === filterCat) &&
+    (!q || [i.id, t(i.title), t(i.detail), ...(i.packages || [])].join(' ').toLowerCase().includes(q)));
+  const differing = items.filter(i => pickOf(i) !== i.decision).length;
+  const search = h('input', { type: 'search', placeholder: t(T.search), value: query, oninput: e => { query = e.target.value; const pos = e.target.selectionStart; render(); const el = document.querySelector('input[type=search]'); el.focus(); el.setSelectionRange(pos, pos); } });
+  return [
+    h('h2', {}, t(T.checklist)),
+    h('p', { class: 'sub' }, t(T.checklistHelp)),
+    h('div', { class: 'catdesc' }, ['A', 'B', 'C'].map(c => h('div', { class: `cat-${c}` }, h('strong', {}, t(T.cat[c].name)), h('p', {}, t(T.cat[c].desc))))),
+    h('div', { class: 'controls' },
+      h('div', { class: 'toggle', role: 'group' }, ['all', 'A', 'B', 'C'].map(c => h('button', { 'aria-pressed': String(filterCat === c), onclick: () => { filterCat = c; render(); } }, `${c === 'all' ? t(T.all) : c} (${counts[c]})`))),
+      search,
+      h('div', { class: 'actions' },
+        h('button', { class: 'primary', onclick: exportPicks }, t(T.exportPicks)),
+        h('button', { onclick: () => { picks = {}; store.remove(STORE); render(); } }, t(T.resetPicks)))),
+    differing ? h('p', { class: 'sub' }, `${differing} ${t(T.changedCount)}`) : '',
+    shown.length ? shown.map(item) : h('p', { class: 'empty' }, t(T.noItems)),
+  ];
+}
+
+function item(i) {
+  const pick = pickOf(i);
+  const options = Object.keys(T.decision).map(d => h('option', { value: d, selected: d === pick }, t(T.decision[d])));
+  return h('article', { class: 'item' + (pick !== i.decision ? ' changed' : ''), id: `item-${i.id}` },
+    h('div', { class: 'head' },
+      h('span', { class: `badge cat-${i.category}` }, i.category),
+      h('span', { class: 'title', html: rich(i.title) }),
+      h('span', { class: `badge ${i.privacy === 'content-cloud' ? 'sev-action' : i.privacy === 'metadata' ? 'sev-watch' : 'sev-ok'}` }, t(T.privacyKind[i.privacy])),
+      h('span', { class: 'badge' }, `${t(T.forkDecision)}: ${t(T.decision[i.decision])}`)),
+    para(i.detail),
+    i.packages?.length ? h('div', { class: 'chips' }, i.packages.map(p => h('span', { class: 'chip' }, p))) : '',
+    i.config ? [h('div', { class: 'meta' }, t(T.config)), h('pre', {}, i.config)] : '',
+    i.evidence?.length ? h('div', { class: 'meta' }, `${t(T.evidence)}: `, i.evidence.map((e, n) => [n ? ', ' : '', code(e)])) : '',
+    h('div', { class: 'pick', style: 'margin-top:8px' }, h('label', { for: `pick-${i.id}` }, t(T.myPick)),
+      h('select', { id: `pick-${i.id}`, onchange: e => { if (e.target.value === i.decision) delete picks[i.id]; else picks[i.id] = e.target.value; store.set(STORE, JSON.stringify(picks)); render(); } }, options)));
+}
+
+function exportPicks() {
+  const lines = [`# ${U.target} — ${t(T.myPick)}`];
+  for (const i of C.items || []) {
+    const pick = pickOf(i);
+    lines.push(`- [${i.category}] ${t(i.title).replace(/`/g, '')} (${i.id}): ${t(T.decision[pick])}${pick !== i.decision ? `  ← ${t(T.forkDecision)}: ${t(T.decision[i.decision])}` : ''}`);
+  }
+  const text = lines.join('\n');
+  (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => toast(t(T.copied)), () => window.prompt('', text));
+}
+
+function guides() {
+  return [h('h2', {}, t(T.guidesTitle)), h('div', { class: 'panel' }, table([T.dir, T.change, T.summary],
+    F.upgradeGuides.map(g => [code(g.path.replace('docs/upgrade-guide/', '')), t(T[g.status] || g.status), (lang === 'zh' && g.zh) ? g.zh : g.en])))];
+}
+
+function facts() {
+  const m = F.merge, o = F.outbound;
+  const maxScope = Math.max(1, ...F.commits.topScopes.map(s => s.count));
+  const rowTables = Object.entries(F.profileRows).map(([profile, rows]) => [h('h3', {}, profile),
+    rows.length ? table([T.row, T.change, T.before, T.after], rows.map(r => [code(r.row), t(T[r.change]), r.before, r.after])) : h('p', { class: 'empty' }, t(T.noRowChanges))]);
+  return [
+    h('h2', {}, t(T.facts)), h('p', { class: 'sub' }, t(T.factsHelp)),
+    h('details', { open: true }, h('summary', {}, t(T.merge)),
+      m.clean ? h('p', {}, t(T.clean)) : [h('h3', {}, t(T.conflicted)), h('ul', {}, m.conflicts.map(f => h('li', {}, code(f))))],
+      h('h3', {}, t(T.bothChanged)), m.bothChanged.length ? h('ul', {}, m.bothChanged.map(f => h('li', {}, code(f)))) : h('p', { class: 'empty' }, t(T.none)),
+      h('h3', {}, t(T.marked)), h('ul', {}, m.forkMarkedLines.map(f => h('li', {}, code(f))))),
+    h('details', {}, h('summary', {}, t(T.rows)), rowTables),
+    h('details', {}, h('summary', {}, t(T.catalog)),
+      table(['List', T.added, T.removed], Object.entries(F.catalog.changes).map(([k, v]) => [code(k), v.added.join(', '), v.removed.join(', ')]))),
+    h('details', {}, h('summary', {}, `${t(T.newPackages)} (${F.newPackages.length})`),
+      table([T.packages, T.hint, T.bundle, T.dir], F.newPackages.map(p => [code(p.name), p.hint, p.bundle, code(p.dir)])),
+      h('h3', {}, t(T.removedPackages)), F.removedPackages.length ? h('ul', {}, F.removedPackages.map(p => h('li', {}, code(p)))) : h('p', { class: 'empty' }, t(T.none))),
+    h('details', {}, h('summary', {}, t(T.outbound)),
+      h('h3', {}, t(T.registrations)), table([T.pattern, T.added, T.removed, T.total], o.registrations.map(r => [code(r.pattern), r.added.join(', '), r.removed.join(', '), String(r.total)])),
+      h('h3', {}, t(T.hosts)), table([T.host, T.filesCol], o.hosts.map(x => [code(x.host), x.files.join(', ')])),
+      h('h3', {}, t(T.calls)), table([T.filesCol, T.side, T.lines], o.networkCalls.map(x => [code(x.file), x.side, String(x.lines)]))),
+    h('details', {}, h('summary', {}, t(T.scopes)),
+      table(['type(scope)', '#', ''], F.commits.topScopes.map(s => [code(s.scope), String(s.count), h('div', { class: 'bar', style: `width:${Math.round(100 * s.count / maxScope)}%` })]))),
+    h('details', {}, h('summary', {}, `${t(T.breaking)} (${F.commits.breaking.length})`), F.commits.breaking.length ? h('ul', {}, F.commits.breaking.map(s => h('li', {}, s))) : h('p', { class: 'empty' }, t(T.none))),
+    h('details', {}, h('summary', {}, `${t(T.features)} (${F.commits.features.length})`), h('ul', {}, F.commits.features.map(s => h('li', {}, s)))),
+  ];
+}
+
+function render() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = `${t(T.title)} · ${U.target}`;
+  const app = document.getElementById('app');
+  app.replaceChildren(...[header(), cards(), prose(), privacy(), checklist(), guides(), facts(),
+    h('footer', {}, `${t(T.footer)}: `, h('a', { href: `https://github.com/${U.repo}/releases/tag/${U.target}` }, `${U.repo} ${U.target}`))].flat(Infinity).filter(kid => kid instanceof Node));
+}
+render();
+</script>
+</body>
+</html>

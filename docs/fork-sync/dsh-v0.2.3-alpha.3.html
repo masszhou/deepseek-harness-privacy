@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upstream sync report · dsh-v0.2.3-alpha.3</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e3e0;
+  --accent: #2f5bd3; --ok: #1f8a4c; --watch: #b07800; --action: #c0392b;
+  --a: #6b6b70; --b: #2f5bd3; --c: #1f8a4c; --code: #f0f0ed; --chip: #eef1f8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618; --panel: #1f1f22; --text: #ececef; --muted: #9a9aa2; --line: #313136;
+    --accent: #7b9cff; --ok: #4cc38a; --watch: #e0b040; --action: #ff7a6b;
+    --a: #9a9aa2; --b: #7b9cff; --c: #4cc38a; --code: #2a2a2e; --chip: #262c3d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+header.top { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 36px 0 12px; }
+h3 { font-size: 15px; margin: 18px 0 8px; }
+.sub { color: var(--muted); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code); padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin: 8px 0 0; }
+button, select, input { font: inherit; color: inherit; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.toggle button { border: 0; background: transparent; padding: 6px 14px; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.card .n { font-size: 22px; font-weight: 600; }
+.card .l { color: var(--muted); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.sev-ok { color: var(--ok); } .sev-watch { color: var(--watch); } .sev-action { color: var(--action); }
+.cat-A { color: var(--a); } .cat-B { color: var(--b); } .cat-C { color: var(--c); }
+.finding { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.finding:first-child { border-top: 0; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.controls input[type=search] { flex: 1; min-width: 200px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.catdesc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.catdesc div { border-left: 3px solid currentColor; padding: 4px 10px; }
+.catdesc p { color: var(--text); margin: 2px 0 0; font-size: 13.5px; }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+.item.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.item .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.item .title { font-weight: 600; flex: 1; min-width: 200px; }
+.item p { margin: 6px 0 0; }
+.panel > p { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: var(--chip); border-radius: 6px; padding: 1px 7px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.pick { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.pick select { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; border-top: 0; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; }
+.bar { height: 8px; background: var(--accent); border-radius: 4px; opacity: .75; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+.empty { color: var(--muted); font-style: italic; }
+footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="report-data">{
+ "schema": 1,
+ "upstream": {
+  "repo": "deepseek-ai/deepseek-harness",
+  "base": "dsh-v0.2.3-alpha.2",
+  "target": "dsh-v0.2.3-alpha.3",
+  "baseDate": "2026-11-22",
+  "targetDate": "2026-11-28"
+ },
+ "fork": {
+  "repo": "masszhou/deepseek-harness-privacy",
+  "ref": "origin/master"
+ },
+ "collectedOn": "2026-12-03",
+ "facts": {
+  "stats": {
+   "files": 6033,
+   "insertions": 249458,
+   "deletions": 32204
+  },
+  "commits": {
+   "total": 1150,
+   "nonMerge": 934,
+   "topScopes": [
+    {
+     "scope": "fix(im)",
+     "count": 68
+    },
+    {
+     "scope": "im(-)",
+     "count": 54
+    },
+    {
+     "scope": "other",
+     "count": 44
+    },
+    {
+     "scope": "docs(im)",
+     "count": 31
+    },
+    {
+     "scope": "fix(cua)",
+     "count": 24
+    },
+    {
+     "scope": "test(web)",
+     "count": 24
+    },
+    {
+     "scope": "fix(cua-macos)",
+     "count": 21
+    },
+    {
+     "scope": "test(im)",
+     "count": 21
+    },
+    {
+     "scope": "docs(-)",
+     "count": 17
+    },
+    {
+     "scope": "fix(schedule)",
+     "count": 16
+    },
+    {
+     "scope": "test(cua)",
+     "count": 15
+    },
+    {
+     "scope": "fix(vendor/im-core)",
+     "count": 12
+    },
+    {
+     "scope": "feat(cua)",
+     "count": 11
+    },
+    {
+     "scope": "fix(client)",
+     "count": 11
+    },
+    {
+     "scope": "fix(web)",
+     "count": 11
+    },
+    {
+     "scope": "feat(forge)",
+     "count": 11
+    },
+    {
+     "scope": "fix(cua-windows)",
+     "count": 10
+    },
+    {
+     "scope": "test(sdk)",
+     "count": 10
+    },
+    {
+     "scope": "test(schedule)",
+     "count": 9
+    },
+    {
+     "scope": "fix(vendor/qq)",
+     "count": 9
+    },
+    {
+     "scope": "vendor(-)",
+     "count": 9
+    },
+    {
+     "scope": "feat(client)",
+     "count": 8
+    },
+    {
+     "scope": "fix(session)",
+     "count": 8
+    },
+    {
+     "scope": "docs(core-guidelines)",
+     "count": 8
+    },
+    {
+     "scope": "fix(sidechat)",
+     "count": 8
+    }
+   ],
+   "breaking": [
+    "refactor(environment)!: pass the environment handle to each runner call",
+    "refactor(session)!: report a locked database on every platform instead of replacing it",
+    "feat(session)!: store SQLite events as rows with derived tables",
+    "fix(app-boot)!: load bundle plugin rows from the packages their bundles select (#9038)",
+    "feat(ui-renderer)!: expose a DOM root for each rendered list item",
+    "feat(ui-renderer)!: expose rendered Factory and local replacement roots",
+    "feat(ui-renderer)!: expose HOC children outlets"
+   ],
+   "features": [
+    "feat(scripts): require /client where the package root reuses ./client types",
+    "feat(client): load three Client packages as immediately dynamic plugins",
+    "feat(scripts): read SlotMap merges under both ui-slots module names",
+    "feat(client): expose the /client subpath of three Client packages",
+    "feat(client): leave <request>/client to the module table at build time",
+    "feat(client): publish dependency stylesheet assets from dynamic bundles",
+    "feat(office): add experimental office preview by frame forwarding bundle (#8441)",
+    "feat(ui-tool): show the current sub-call under a collapsed running program call",
+    "feat(todo): remind agents to reconcile stale task lists",
+    "feat(ui-tool): fold run_code subcalls  (#8834)",
+    "feat(session): archive idle SQLite Sessions and add on-demand store compaction (#9362)",
+    "feat(subagent): choose a default Subagent model on the Plugins page (#9373)",
+    "feat(frame-forwarding): video-frame forwarding support (#8440)",
+    "feat(session): record a side conversation's source as parentSession and classify consumers by origin",
+    "feat(sandbox): accept a weaker sandbox_permissions request as a no-op",
+    "feat(cua): link PTC mode recommendation to Settings Agent presets",
+    "feat(cua): overhaul Windows permission panel warnings and guidance",
+    "feat(ui-plugin-manager): show a contributed tab's own page under a crumb",
+    "feat(desktop): add shared texture interface and transport (#8439)",
+    "feat(cli): leave heap diagnostics when a source launch runs out of memory",
+    "feat(agent-loop): recover inbox claims before step start (#9145)",
+    "feat(llm): 在 DeepSeek 推理请求头中标记子代理和直接父会话 (#9298)",
+    "feat(client): load package-local chunk dependencies (#9286)",
+    "feat(forge): open one commit's changes from its line in the review page activity",
+    "feat(forge): compare another branch with the Session's own HEAD by default",
+    "feat(forge): show other branches by branch, in their worktrees, and keep the local changes row",
+    "feat(client-ui-connectors): draw custom MCP server rows like connector rows",
+    "feat(ptc): tell the model what inspecting a tool result shows",
+    "feat(cua): match application consent by permission attributes",
+    "feat(client-ui-connectors): offer \"Add MCP server\" in the Connectors tab's actions slot",
+    "feat(mcp-manager): declare a managed server as its own row beside the servers dictionary",
+    "feat(ui-settings-general): hide channel selector until 5-click version confirmation",
+    "feat(desktop): migrate settings to v1, lock un-unlocked channel to stable, and send feed headers",
+    "feat(desktop-publisher): decouple target channels from packaged channel",
+    "feat(session)!: store SQLite events as rows with derived tables",
+    "feat(forge): show related Sessions' checkouts and other branches in the local changes view",
+    "feat(forge): stage, unstage, and restore files in the local changes view (#9166)",
+    "feat(webworker-preview): start the Preview on a keyless mock model",
+    "feat(sidechat): record side origin and hide side conversations",
+    "feat(sidechat): fork /side at the latest completed Turn like the ordinary fork",
+    "feat(sidechat): fork /side at the newest event on screen",
+    "feat(web): optional side conversations in the right Sidebar",
+    "feat(ui-settings-models): report a refused save at the field that caused it",
+    "feat(plugin-recommendations): offer the connector card when an enabled connector lacks its account",
+    "feat(client-ui-connectors): keep custom MCP servers as MCP server rows of the profile patch",
+    "feat(plugin-recommendations): recommend official connectors and install them from the card",
+    "feat(plugin-manager): count refresh checks on the Refresh button",
+    "feat(plugin-manager): show refresh progress beside the Refresh button",
+    "feat(cua-windows): 支持按应用跨会话授权",
+    "feat(ui-responsive): add document portal and viewport hooks",
+    "feat(ui-renderer): scope opted-in package styles on existing slot roots (#9033)",
+    "feat(client): run script-isolated package bundles in iframe Realms",
+    "feat(ui-layout): use the solid web sidebar fill in macOS fullscreen",
+    "feat(ui): align retry and delivery rows with tool rows",
+    "feat(read-aloud): match the speaker glyph to its row and open the details with a feature preview",
+    "feat(web): select models for continuable subagents",
+    "feat(subagent): select cold child models through maintenance restoration",
+    "feat(subagent): persist model choices outside descriptors",
+    "feat(ui-settings-models): show a pi-ai provider row as a pi-ai route",
+    "feat(llm-pi-ai): leave the Models page and settings as they are for provider rows",
+    "feat(llm-pi-ai): add provider rows for routes that another layer supplies",
+    "feat(read-aloud): choose the voice and hear a sample in the bundle details",
+    "feat(read-aloud): read replies aloud with segment-paced synthesis",
+    "feat(sdk): let each client request the MCP startup wait in initialize",
+    "feat(web): offer Copy Session ID in the Session Header menu",
+    "feat(sdk): hold initialize until MCP servers finish their first attempt",
+    "feat(office-kit): render PDFs with Poppler before LibreOffice",
+    "feat(ci): check whitespace in each pull request's changes (#9049)",
+    "feat(client): group general settings and expose group slots",
+    "feat(ui-renderer)!: expose a DOM root for each rendered list item",
+    "feat(client-ui-connectors): switch installed connectors on the Connectors tab",
+    "feat(fs): write exact bytes through the filesystem seam",
+    "feat(ui-renderer)!: expose rendered Factory and local replacement roots",
+    "feat(sdk): mount the MCP manager in the SDK profile",
+    "feat(client-ui-connectors): manage custom MCP servers on the Connectors tab",
+    "feat(ui-connector-account): render one account through the `connector.account` Factory",
+    "feat(mcp-account): register an MCP account without a bundle package",
+    "feat(config-editor): insert, remove, and edit rows of the profile patch",
+    "feat(ui-settings-models): mark a draggable model row with six dots on hover",
+    "feat(client-ui-connectors): list the Connectors bundle under Experimental plugins",
+    "feat(client-ui-connectors): list DingTalk on the Connectors tab",
+    "feat(ui-renderer)!: expose HOC children outlets",
+    "feat(fs): default apply_patch to the edit switch",
+    "feat(sdk): expose cordis_inspect in the SDK profile",
+    "feat(fs): enable apply_patch in the ptc and cordis presets and the PTC overlay",
+    "feat(cua): choose the default session mode from a menu",
+    "feat(cua-bundle): redesign feature preview SVGs with platform-agnostic multi-window layout",
+    "feat(cua-windows): 限制差分通知条数并说明返回当前树的原因",
+    "feat(cua): 展示 Windows 窗口的 UI Automation 变更通知",
+    "feat(cua): share a position anchor across inserted branches",
+    "feat(cua): make numbered AX differences reconstruct the ordered tree",
+    "feat(cua-macos): share setter definitions across discovery, schema and dispatch",
+    "feat(cua-macos): disclose element actions and live setter arguments",
+    "feat(cua): align application discovery and add app.launch (#8913)",
+    "feat(cli-account): prepare step for CLI and skills downloads",
+    "feat(ui-trajectory): present system updates as Update, System Prompt, and Tools",
+    "feat(client): present incremental system messages by section",
+    "feat(cua): reset numbered trees on full reads and expose focus separately",
+    "feat(cua): render numbered AX changes and removed ID ranges",
+    "feat(im): include quote-from and quote-text attributes in im-message XML",
+    "feat(ci): pilot machine-user approvals alongside the required status",
+    "feat(workspace-files): browse directory links that resolve outside the workspace",
+    "feat(ui-settings-models): fold model rows to text and split the editor into sections",
+    "feat(forge): keep the review detail's link actions visible, add the automatic merge, and draw a loading skeleton",
+    "feat(forge): declare a change request's automatic merge",
+    "feat(feishu): download lark-cli in the account check when it is missing",
+    "feat(forge): show a change request's activity on the Code review page and add comments from it",
+    "feat(forge): declare the activity read and the comment action of a change request",
+    "feat(forge): list GitLab merge requests on the Code review page and redraw its list card",
+    "feat(cua): support opt-in macOS accessibility tree differences",
+    "feat(connectors): list Tencent Meeting on the Connectors tab",
+    "feat(im): surface inbound reactions as im/reaction events",
+    "feat(forge): edit the hosts of the GitHub and GitLab providers on the Plugins page",
+    "feat(ci): approve weighted pull requests instead of gating CI",
+    "feat(sandbox-policy-git): grant a linked worktree's repository Git directory to the Session working in it",
+    "feat(web): reference plugins from the @ menu",
+    "feat(web): match plugin row filters in all declared languages",
+    "feat(source): compose typed source instances and deliver task input",
+    "feat(voice-input): recognize speech with DeepSeek cloud ASR after sign-in",
+    "feat(connectors): leave the bundle off the Plugins lists until enabled",
+    "feat(connectors): show a feature preview on the Connectors bundle's page",
+    "feat(connectors): show brand icons and the Installed list switch in the Connectors tab",
+    "feat(ui-plugin-manager): give contributed tabs the Installed list switch",
+    "feat(connectors): add the experimental Connectors tab",
+    "feat(ui-plugin-manager): leave the official connectors to the Connectors tab",
+    "feat(im): ship IM as an experimental bundle",
+    "feat(im): add the chat command plugin",
+    "feat(im): host IM intake, sessions and publication",
+    "feat(vendor): add the QQ adapter",
+    "feat(vendor): add the Feishu adapter",
+    "feat(vendor): add the IM core engine",
+    "feat(vendor): replace satori-element with the typed element vocabulary"
+   ]
+  },
+  "merge": {
+   "clean": true,
+   "conflicts": [],
+   "bothChanged": [
+    "apps/web/tests/scaffold.ts",
+    "packages/bundle/base/cordis.patch.yml",
+    "packages/bundle/sdk-minimal/cordis.patch.yml",
+    "packages/bundle/sdk-minimal/tests/sdk-minimal.spec.ts",
+    "packages/bundle/web-app/cordis.patch.yml",
+    "snapshots/sdk/sdk.snapshot.ts"
+   ],
+   "forkMarkedLines": [
+    "packages/bundle/base/cordis.patch.yml:45",
+    "packages/bundle/base/cordis.patch.yml:88",
+    "packages/bundle/base/cordis.patch.yml:223",
+    "packages/bundle/base/cordis.patch.yml:340",
+    "packages/bundle/sdk-minimal/cordis.patch.yml:22",
+    "packages/bundle/sdk-minimal/cordis.patch.yml:26",
+    "packages/bundle/web-app/cordis.patch.yml:63",
+    "packages/bundle/web-app/cordis.patch.yml:489",
+    "packages/bundle/web-app/cordis.patch.yml:510"
+   ]
+  },
+  "upgradeGuides": [
+   {
+    "path": "docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools",
+    "status": "modified",
+    "en": "The `office-render`, `office-recalculate`, and `office-export-pdf` skills, the skill-office `node` and `cli` keys, and two Office CLI environment variables are removed; Office operations use skill-activated tools.",
+    "zh": "删除 `office-render`、`office-recalculate` 和 `office-export-pdf` 技能、skill-office 的 `node` 和 `cli` 配置键，以及两个 Office CLI 环境变量；Office 操作改用由技能激活的工具。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.2-rc.4/workspace-write-boundary-follows-root",
+    "status": "modified",
+    "en": "The workspace-write boundary follows the Session's working directory instead of its original project, so a Session in a worktree can no longer write its original project.",
+    "zh": "workspace-write 边界跟随 Session 的工作目录而不是原始项目，因此 worktree 中的 Session 不再能写入原始项目。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.2-rc.5/office-single-skill",
+    "status": "modified",
+    "en": "The bundled office-docx, office-pptx, and office-xlsx skills are removed; the office skill now carries concise inline Word, PowerPoint, and Excel guidance, and tool-office activates only on office by default.",
+    "zh": "内置的 office-docx、office-pptx 和 office-xlsx 技能已移除；office 技能内联承载精简的 Word、PowerPoint 和 Excel 指导，tool-office 默认只在加载 office 时激活。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on",
+    "status": "added",
+    "en": "tool-fs.applyPatch now defaults to the edit value, so every tool-fs row that keeps edit and states no applyPatch offers apply_patch.",
+    "zh": "tool-fs.applyPatch 现在默认取 edit 的值，因此每个保留 edit 且未写 applyPatch 的 tool-fs 行都会提供 apply_patch。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/bundle-row-package-selection",
+    "status": "added",
+    "en": "A package installed into a profile no longer replaces the package of a plugin row that a bundle inserts under the same name.",
+    "zh": "安装进 profile 的包不再替换 bundle 以同名插入的插件行所加载的包。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/client-packages-dynamic-plugins",
+    "status": "added",
+    "en": "ui-slots, ui-primitives, and ui-dockkit become dynamic plugin packages with immediately: true: `<package>/client` is the recommended specifier, the package root in Node is an empty Host entry, and a full Web composition must list their rows.",
+    "zh": "ui-slots、ui-primitives、ui-dockkit 改为带 immediately: true 的动态插件包：推荐写法是 `<包名>/client`，包根在 Node 中是空的 Host 入口，完整 Web 组合必须列出它们的 row。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/conversation-focus-kinds",
+    "status": "added",
+    "en": "Conversation View focus is now a value tagged by kind, and View Definitions list accepted kinds instead of translating ids.",
+    "zh": "Conversation View 焦点改为以 kind 区分的值，View Definition 改为列出接受的类型，不再转换 id。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/cordis-inspect-providers-host-runner",
+    "status": "added",
+    "en": "The @deepseek-ai/dsh-tool-cordis/host plugin entry is removed; cordis-host-runner registers the Host inspect providers.",
+    "zh": "@deepseek-ai/dsh-tool-cordis/host 插件入口被移除，改由 cordis-host-runner 注册 Host 检查提供方。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/cua-macos-show",
+    "status": "added",
+    "en": "macOS CUA show() distinguishes displaying an application from restoring a specific window.",
+    "zh": "macOS CUA 的 show() 区分显示应用和恢复指定窗口。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/cua-windows-partial-observations",
+    "status": "added",
+    "en": "Windows getState returns a marked partial accessibility tree when a descendant disappears during a read.",
+    "zh": "读取期间有后代元素消失时，Windows getState 返回部分辅助功能树，并标记未读到的位置。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/desktop-channel-convergence",
+    "status": "added",
+    "en": "Desktop upgrades migrate unversioned settings.json files to version 1, reset unversioned nightly preferences to stable while hiding Update channel until unlocked, and switch packaging and publication workflows to stable defaults and explicit channel checkboxes.",
+    "zh": "Desktop 升级会将无版本的 settings.json 迁移至版本 1，在未解锁前隐藏“更新渠道”并将无版本 nightly 偏好重置为 stable，同时将打包与发布工作流改为默认 stable 与显式渠道复选框。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/factory-content-roots",
+    "status": "added",
+    "en": "Component Factories now wrap their output and caller-selected local components in DOM elements, changing which nodes match direct-child and empty selectors.",
+    "zh": "Component Factory 现在用 DOM 元素包裹自身输出和调用方选中的局部组件，直接子元素选择器和空元素选择器的匹配结果随之改变。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/forge-local-changes-head",
+    "status": "added",
+    "en": "forgePanel.diffBases and forgePanel.localCommits take a head argument after the Session.",
+    "zh": "forgePanel.diffBases 与 forgePanel.localCommits 在 Session 之后新增 head 参数。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/forge-review-lists-host-scope",
+    "status": "added",
+    "en": "forgePanel.reviewLists takes the repository's host, and ForgeReviewHost gains the required signIn.",
+    "zh": "forgePanel.reviewLists 的仓库参数要带主机，ForgeReviewHost 新增必填的 signIn。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/forge-viewer-list-rows",
+    "status": "added",
+    "en": "ChangeRequestSummary loses closingIssues and closingIssuesTruncated.",
+    "zh": "ChangeRequestSummary 去掉 closingIssues 与 closingIssuesTruncated。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/general-settings-group-slots",
+    "status": "added",
+    "en": "Third-party replacements of built-in General Settings rows must target the row’s group item slot instead of settings.general.item.",
+    "zh": "第三方替换通用设置内置行时，必须改为注册到该行所属分组的设置行 slot，而不是 settings.general.item。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/headless-session-preset",
+    "status": "added",
+    "en": "Custom headless profiles need the agent preset registry to resume a Session by ID.",
+    "zh": "自定义 headless profile 按 ID 恢复 Session 时需要 agent preset 注册表。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/hoc-slot-children-outlet",
+    "status": "added",
+    "en": "A Web Client hoc layer's forwarded children now sit inside a DOM element, which changes direct-child and sibling selectors.",
+    "zh": "Web Client 的 hoc 层转发的 children 现在位于一个 DOM 元素内，影响直接子元素与兄弟元素选择器。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/invalid-tool-arguments-code",
+    "status": "added",
+    "en": "Invalid completed tool arguments from pi-ai routes fail with INVALID_TOOL_ARGUMENTS instead of MALFORMED_RESPONSE, and the default retry policy retries them.",
+    "zh": "pi-ai 路由返回的无效工具参数改为以 INVALID_TOOL_ARGUMENTS 而不是 MALFORMED_RESPONSE 失败，默认重试策略会重试它。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/list-item-roots",
+    "status": "added",
+    "en": "List slot output now sits inside item roots, changing direct-child selectors, sibling relationships, and empty-state checks.",
+    "zh": "list slot 的输出现在位于行根内，直接子元素选择器、兄弟关系和空态判断都会受到影响。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/office-tools-renamed-document",
+    "status": "added",
+    "en": "The dsh-tool-office package and its office_render, office_convert, and office_recalculate tools are renamed to dsh-tool-document and document_render, document_convert, and document_recalculate.",
+    "zh": "dsh-tool-office 包及其 office_render、office_convert、office_recalculate 工具改名为 dsh-tool-document 和 document_render、document_convert、document_recalculate。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/react-19-client-runtime",
+    "status": "added",
+    "en": "The Web and Desktop clients run React 19 instead of React 18, so client plugins receive React 19 from the browser module table and compile against React 19 types.",
+    "zh": "Web 与 Desktop 客户端由 React 18 改为运行 React 19，客户端插件从浏览器模块表拿到 React 19，并按 React 19 的类型编译。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/responsive-standard-props",
+    "status": "added",
+    "en": "Hand-built Web Client Slot props must supply the responsive and document hooks.",
+    "zh": "手工构造 Web Client Slot props 时必须提供响应式钩子和文档钩子。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/sdk-cordis-inspect",
+    "status": "added",
+    "en": "The SDK profile adds the cordis_inspect runtime inspection tool.",
+    "zh": "SDK profile 新增 cordis_inspect 运行时检查工具。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/session-panel-indicators",
+    "status": "added",
+    "en": "Plugins that relied on the Session panel toggle to turn their output into a dot must now style the indicator themselves.",
+    "zh": "原先依靠会话面板开关把输出元素画成圆点的插件，升级后需要自行设置角标样式。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/slot-class-name-props",
+    "status": "added",
+    "en": "The contextMenu.button Factory and the conversation.hero.brand.mark slot no longer accept a className from the caller; the menu button takes a size instead.",
+    "zh": "contextMenu.button Factory 与 conversation.hero.brand.mark slot 不再接受调用方传入的 className；菜单按钮改为接受 size。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/sqlite-event-rows",
+    "status": "added",
+    "en": "The opt-in SQLite Session store now holds one row per event: the frameEvents setting is removed, and an existing database is upgraded on first open and can no longer be opened by earlier releases.",
+    "zh": "需手动启用的 SQLite Session 存储改为每个事件一行：frameEvents 设置已移除，现有数据库在首次打开时升级，且早期版本无法再打开。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/theme-standard-prop",
+    "status": "added",
+    "en": "Every Slot component now receives a required useTheme standard prop, so hand-built complete props need it and plugins drop their private theme sources.",
+    "zh": "每个 Slot 组件现在都会收到必需的 useTheme 标准 prop，手工构造的完整 props 需要补上它，插件也不再注入私有主题源。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/time-context-reminder",
+    "status": "added",
+    "en": "Time-context log text gains a system-reminder frame.",
+    "zh": "time-context 的日志文本加上 system-reminder 外框。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots",
+    "status": "added",
+    "en": "Tool executor packages become root tool registries that ctx.tools routes to, and step-time tool conditions are replaced by tools that providers add for each Agent.",
+    "zh": "工具执行器包改为根注册表，ctx.tools 以其为送达目标；步骤时的工具条件改由提供方为每个 Agent 添加的工具取代。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default",
+    "status": "added",
+    "en": "The voice input bundle's recognizer default changes from local SenseVoice to Automatic, which uses DeepSeek cloud recognition when a DeepSeek account or API key is available.",
+    "zh": "语音输入 Bundle 的识别服务默认值由本地 SenseVoice 改为“自动”：有 DeepSeek 账号或 API Key 时使用 DeepSeek 云端识别。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/windows-cua-identities",
+    "status": "added",
+    "en": "Windows Computer Use shares application consent between selections that report a common AUMID or executable path, without changing application IDs.",
+    "zh": "Windows 自动电脑操作在报告共同 AUMID 或可执行文件路径的选择之间共享应用授权，不改变应用 ID。"
+   },
+   {
+    "path": "docs/upgrade-guide/v0.2.3-alpha.2/workspace-changes-timeout",
+    "status": "added",
+    "en": "workspace-changes.timeoutMs now defaults to 3000 instead of 30000, so a turn whose git command runs longer than 3 seconds gets no changed-files card.",
+    "zh": "workspace-changes.timeoutMs 默认值由 30000 改为 3000，单条 git 命令超过 3 秒的轮次不再显示改动文件卡片。"
+   }
+  ],
+  "catalog": {
+   "changes": {
+    "CONNECTOR_BUNDLES": {
+     "added": [
+      "@deepseek-ai/dsh-feishu",
+      "@deepseek-ai/dsh-wecom",
+      "@deepseek-ai/dsh-dingtalk",
+      "@deepseek-ai/dsh-tencent-meeting",
+      "@deepseek-ai/dsh-notion",
+      "@deepseek-ai/dsh-tencent-docs",
+      "@deepseek-ai/dsh-linear"
+     ],
+     "removed": []
+    },
+    "OPTIONAL_BUNDLES": {
+     "added": [
+      "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+      "@deepseek-ai/dsh-read-aloud-bundle",
+      "@deepseek-ai/dsh-client-ui-connectors"
+     ],
+     "removed": []
+    }
+   },
+   "optional": [
+    "@deepseek-ai/dsh-cua-bundle",
+    "@deepseek-ai/dsh-cua-mcp",
+    "@deepseek-ai/dsh-timeline",
+    "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+    "@deepseek-ai/dsh-experimental-session-search",
+    "@deepseek-ai/dsh-experimental-ralph-bundle",
+    "@deepseek-ai/dsh-experimental-terminal-bundle",
+    "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+    "@deepseek-ai/dsh-experimental-session-titles-bundle",
+    "@deepseek-ai/dsh-experimental-voice-input-bundle",
+    "@deepseek-ai/dsh-read-aloud-bundle",
+    "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+    "@deepseek-ai/dsh-experimental-auto-review",
+    "@deepseek-ai/dsh-experimental-inspector-profile",
+    "@deepseek-ai/dsh-experimental-liveshare",
+    "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+    "@deepseek-ai/dsh-experimental-tool-worktree",
+    "@deepseek-ai/dsh-experimental-forge-bundle",
+    "@deepseek-ai/dsh-deepseek-chat-import",
+    "@deepseek-ai/dsh-client-ui-connectors"
+   ],
+   "onDemand": [
+    "@deepseek-ai/dsh-subagent-claude-code",
+    "@deepseek-ai/dsh-subagent-codex",
+    "@deepseek-ai/dsh-feishu",
+    "@deepseek-ai/dsh-wecom",
+    "@deepseek-ai/dsh-dingtalk",
+    "@deepseek-ai/dsh-tencent-meeting",
+    "@deepseek-ai/dsh-notion",
+    "@deepseek-ai/dsh-tencent-docs",
+    "@deepseek-ai/dsh-linear"
+   ]
+  },
+  "profileRows": {
+   "acp": [
+    {
+     "row": "agent-preset-registry",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-agent-preset-registry disabled=true"
+    },
+    {
+     "row": "tool-executor-native",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+     "after": ""
+    },
+    {
+     "row": "tool-executor-ptc",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+     "after": ""
+    },
+    {
+     "row": "tool-registry-native",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+    },
+    {
+     "row": "tool-registry-ptc",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+    }
+   ],
+   "web": [
+    {
+     "row": "cordis-inspect-providers",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-cordis disabled=false",
+     "after": ""
+    },
+    {
+     "row": "preset-ptc/tool-document",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-document disabled=false"
+    },
+    {
+     "row": "preset-ptc/tool-executor-ptc",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=false",
+     "after": ""
+    },
+    {
+     "row": "preset-ptc/tool-office",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-office disabled=false",
+     "after": ""
+    },
+    {
+     "row": "preset-ptc/tool-registry-ptc",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=false"
+    },
+    {
+     "row": "preset-standard/tool-document",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-document disabled=false"
+    },
+    {
+     "row": "preset-standard/tool-office",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-office disabled=false",
+     "after": ""
+    },
+    {
+     "row": "script-realm",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-client-script-realm disabled=false"
+    },
+    {
+     "row": "script-realm-iframe",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-client-script-realm-iframe disabled=false"
+    },
+    {
+     "row": "shared-texture",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-shared-texture disabled=false"
+    },
+    {
+     "row": "tool-executor-native",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+     "after": ""
+    },
+    {
+     "row": "tool-executor-ptc",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+     "after": ""
+    },
+    {
+     "row": "tool-registry-native",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+    },
+    {
+     "row": "tool-registry-ptc",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+    },
+    {
+     "row": "ui-dockkit",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-client-ui-dockkit disabled=false"
+    },
+    {
+     "row": "ui-primitives",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-client-ui-primitives disabled=false"
+    },
+    {
+     "row": "ui-responsive",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-client-ui-responsive disabled=false"
+    },
+    {
+     "row": "ui-slots",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-client-ui-slots disabled=false"
+    }
+   ],
+   "headless": [
+    {
+     "row": "agent-preset-registry",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-agent-preset-registry disabled=false"
+    },
+    {
+     "row": "tool-executor-native",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+     "after": ""
+    },
+    {
+     "row": "tool-executor-ptc",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+     "after": ""
+    },
+    {
+     "row": "tool-registry-native",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+    },
+    {
+     "row": "tool-registry-ptc",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+    }
+   ],
+   "sdk": [
+    {
+     "row": "agent-preset-registry",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-agent-preset-registry disabled=true"
+    },
+    {
+     "row": "cordis-host-runner",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-cordis-host-runner disabled=false"
+    },
+    {
+     "row": "mcp-manager",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-mcp-manager disabled=false"
+    },
+    {
+     "row": "tool-cordis",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-cordis disabled=false"
+    },
+    {
+     "row": "tool-document",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-document disabled=false"
+    },
+    {
+     "row": "tool-executor-native",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+     "after": ""
+    },
+    {
+     "row": "tool-executor-ptc",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+     "after": ""
+    },
+    {
+     "row": "tool-office",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-office disabled=false",
+     "after": ""
+    },
+    {
+     "row": "tool-registry-native",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+    },
+    {
+     "row": "tool-registry-ptc",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+    }
+   ],
+   "sdk-minimal": [
+    {
+     "row": "tool-executor-native",
+     "change": "removed",
+     "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+     "after": ""
+    },
+    {
+     "row": "tool-registry-native",
+     "change": "added",
+     "before": "",
+     "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+    }
+   ]
+  },
+  "newPackages": [
+   {
+    "name": "@deepseek-ai/cordis-element",
+    "dir": "vendor/element",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/cordis-fetch-file",
+    "dir": "vendor/fetch-file",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/cordis-plugin-http",
+    "dir": "vendor/http",
+    "bundle": "@deepseek-ai/dsh-im-bundle",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/cordis-plugin-im-adapter-qq",
+    "dir": "vendor/im/adapter-qq",
+    "bundle": "@deepseek-ai/dsh-im-bundle",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/cordis-plugin-im-core",
+    "dir": "vendor/im/core",
+    "bundle": "@deepseek-ai/dsh-im-bundle",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/cordis-plugin-im-markdown",
+    "dir": "vendor/im/markdown",
+    "bundle": "@deepseek-ai/dsh-im-bundle",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-client-ui-connectors",
+    "dir": "packages/experimental/client-ui-connectors",
+    "bundle": "",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+    "dir": "packages/experimental/client-ui-office-frame-forwarding",
+    "bundle": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-client-ui-read-aloud",
+    "dir": "packages/experimental/client-ui-read-aloud",
+    "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-client-ui-responsive",
+    "dir": "packages/client/ui-responsive",
+    "bundle": "@deepseek-ai/dsh-web-app",
+    "hint": "C"
+   },
+   {
+    "name": "@deepseek-ai/dsh-client-ui-sidechat",
+    "dir": "packages/experimental/client-ui-sidechat",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-environment",
+    "dir": "packages/experimental/environment",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-environment-local",
+    "dir": "packages/experimental/environment-local",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-environment-ssh",
+    "dir": "packages/experimental/environment-ssh",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-environment-ssh-config",
+    "dir": "packages/experimental/environment-ssh-config",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-frame-forwarding",
+    "dir": "packages/experimental/frame-forwarding",
+    "bundle": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-im",
+    "dir": "packages/experimental/im",
+    "bundle": "@deepseek-ai/dsh-im-bundle",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-im-bundle",
+    "dir": "packages/experimental/im-bundle",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-im-session-commands",
+    "dir": "packages/experimental/im-session-commands",
+    "bundle": "@deepseek-ai/dsh-im-bundle",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-llm-mock",
+    "dir": "packages/experimental/llm-mock",
+    "bundle": "",
+    "hint": "A"
+   },
+   {
+    "name": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+    "dir": "packages/experimental/office-frame-forwarding-bundle",
+    "bundle": "",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-read-aloud",
+    "dir": "packages/experimental/read-aloud",
+    "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-read-aloud-bundle",
+    "dir": "packages/experimental/read-aloud-bundle",
+    "bundle": "",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-sandbox-policy-git",
+    "dir": "packages/experimental/sandbox-policy-git",
+    "bundle": "",
+    "hint": "shipped dependency"
+   },
+   {
+    "name": "@deepseek-ai/dsh-shared-texture",
+    "dir": "packages/shared-texture/shared-texture",
+    "bundle": "@deepseek-ai/dsh-web-app",
+    "hint": "C"
+   },
+   {
+    "name": "@deepseek-ai/dsh-speech-to-text-deepseek",
+    "dir": "packages/experimental/speech-to-text-deepseek",
+    "bundle": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-text-to-speech",
+    "dir": "packages/experimental/text-to-speech",
+    "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-text-to-speech-deepseek",
+    "dir": "packages/experimental/text-to-speech-deepseek",
+    "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+    "hint": "B"
+   },
+   {
+    "name": "@deepseek-ai/dsh-tool-document",
+    "dir": "packages/document/tool-document",
+    "bundle": "@deepseek-ai/dsh-sdk-app",
+    "hint": "C"
+   },
+   {
+    "name": "@deepseek-ai/dsh-tool-registry-native",
+    "dir": "packages/core/tool-registry-native",
+    "bundle": "@deepseek-ai/dsh-base",
+    "hint": "C"
+   },
+   {
+    "name": "@deepseek-ai/dsh-tool-registry-ptc",
+    "dir": "packages/core/tool-registry-ptc",
+    "bundle": "@deepseek-ai/dsh-base",
+    "hint": "C"
+   },
+   {
+    "name": "@deepseek-ai/satori-element",
+    "dir": "vendor/im/element",
+    "bundle": "",
+    "hint": "A"
+   }
+  ],
+  "removedPackages": [
+   "@deepseek-ai/dsh-tool-executor-native",
+   "@deepseek-ai/dsh-tool-executor-ptc",
+   "@deepseek-ai/dsh-tool-office"
+  ],
+  "outbound": {
+   "registrations": [
+    {
+     "pattern": "deepseekLlmApiExtensions.register(",
+     "added": [],
+     "removed": [],
+     "total": 3
+    },
+    {
+     "pattern": "deepseekLlmApiExtensions.registerHeader(",
+     "added": [
+      "packages/llm/deepseek-llm-api-extensions/src/index.ts",
+      "packages/session/session-log-deepseek/src/index.ts"
+     ],
+     "removed": [],
+     "total": 2
+    },
+    {
+     "pattern": "otel.create",
+     "added": [],
+     "removed": [],
+     "total": 2
+    }
+   ],
+   "hosts": [
+    {
+     "host": "api-docs.deepseek.com",
+     "files": [
+      "packages/experimental/client-ui-read-aloud/src/client/locales.ts",
+      "packages/experimental/client-ui-voice-input/src/client/locales.ts"
+     ]
+    },
+    {
+     "host": "api.sgroup.qq.com",
+     "files": [
+      "vendor/im/adapter-qq/src/config.ts"
+     ]
+    },
+    {
+     "host": "bots.qq.com",
+     "files": [
+      "vendor/im/adapter-qq/src/config.ts"
+     ]
+    },
+    {
+     "host": "github.com",
+     "files": [
+      "packages/experimental/client-ui-forge/src/client/glyphs.tsx"
+     ]
+    },
+    {
+     "host": "gitlab.com",
+     "files": [
+      "packages/experimental/client-ui-forge/src/client/glyphs.tsx"
+     ]
+    },
+    {
+     "host": "open.feishu.cn",
+     "files": [
+      "vendor/im/adapter-lark/src/config.ts"
+     ]
+    },
+    {
+     "host": "open.larksuite.com",
+     "files": [
+      "vendor/im/adapter-lark/src/config.ts"
+     ]
+    }
+   ],
+   "networkCalls": [
+    {
+     "file": "packages/experimental/im/src/media.ts",
+     "lines": 2,
+     "side": "host"
+    },
+    {
+     "file": "packages/experimental/speech-to-text-deepseek/src/request.ts",
+     "lines": 1,
+     "side": "host"
+    },
+    {
+     "file": "packages/experimental/text-to-speech-deepseek/src/request.ts",
+     "lines": 1,
+     "side": "host"
+    },
+    {
+     "file": "packages/extensions/cordis-host-runner/src/api-catalog.ts",
+     "lines": 1,
+     "side": "host"
+    },
+    {
+     "file": "vendor/http/src/index.ts",
+     "lines": 3,
+     "side": "host"
+    },
+    {
+     "file": "vendor/im/adapter-lark/src/prepare.ts",
+     "lines": 1,
+     "side": "host"
+    },
+    {
+     "file": "vendor/im/adapter-qq/src/prepare.ts",
+     "lines": 1,
+     "side": "host"
+    },
+    {
+     "file": "vendor/im/core/src/resource.ts",
+     "lines": 2,
+     "side": "host"
+    }
+   ]
+  }
+ },
+ "curated": {
+  "summary": {
+   "en": "Upstream `dsh-v0.2.3-alpha.3` adds 1150 commits over `dsh-v0.2.3-alpha.2`. Most of the volume is the React 19 client migration, IM bridges for QQ and Lark, and Desktop and Computer Use work. A trial merge into the fork has no textual conflicts. No new caller uploads Session content; the only new default that sends content to a cloud service is the optional voice input bundle.",
+   "zh": "上游 `dsh-v0.2.3-alpha.3` 在 `dsh-v0.2.3-alpha.2` 之上新增 1150 个提交。大部分改动量来自 React 19 client 迁移、QQ 与 Lark 的 IM 接入，以及 Desktop 和 Computer Use 相关工作。合并预演显示与 fork 没有文本冲突。没有新增上传 Session 内容的调用；唯一一个会把内容发往云服务的新默认值来自可选的语音输入 bundle。"
+  },
+  "recommendation": {
+   "en": "Merge the whole tag and keep feature selection in configuration. Pin voice input to local recognition, update the five privacy allowlists for the renamed and added rows, and add `registerHeader(` to the post-merge search. Everything else follows upstream.",
+   "zh": "整体合并该 tag，特性取舍只在配置层完成。把语音输入固定为本地识别，按改名和新增的行更新五份隐私 allowlist，并在合并后的检索项中加入 `registerHeader(`。其余全部随上游。"
+  },
+  "outcome": {
+   "status": "proposed",
+   "forkTag": "dsh-v0.2.3-alpha.3-privacy.1",
+   "pr": null,
+   "notes": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  "privacyFindings": [
+   {
+    "severity": "ok",
+    "title": {
+     "en": "No new Session-log, plugin-inventory, or telemetry callers",
+     "zh": "没有新增 Session 日志、插件清单或遥测调用"
+    },
+    "detail": {
+     "en": "The files that call `deepseekLlmApiExtensions.register(` and `otel.create` are the same at both tags.",
+     "zh": "两个 tag 中调用 `deepseekLlmApiExtensions.register(` 和 `otel.create` 的文件完全相同。"
+    }
+   },
+   {
+    "severity": "ok",
+    "title": {
+     "en": "New DeepSeek request headers come from a disabled row",
+     "zh": "新增的 DeepSeek 请求头来自已禁用的行"
+    },
+    "detail": {
+     "en": "`registerHeader` callers exist only in `session-log-deepseek`, which the fork disables in `base` and `sdk-minimal`.",
+     "zh": "`registerHeader` 只在 `session-log-deepseek` 中被调用，而 fork 已在 `base` 和 `sdk-minimal` 中禁用了这一行。"
+    }
+   },
+   {
+    "severity": "action",
+    "title": {
+     "en": "Pin voice input to local recognition",
+     "zh": "把语音输入固定为本地识别"
+    },
+    "detail": {
+     "en": "Upstream now sends recordings to DeepSeek by default once a DeepSeek credential exists. See the `voice-input-cloud-default` item for the fork configuration.",
+     "zh": "只要存在 DeepSeek 凭据，上游现在默认会把录音发给 DeepSeek。fork 的配置见 `voice-input-cloud-default` 条目。"
+    }
+   },
+   {
+    "severity": "action",
+    "title": {
+     "en": "Extend the post-merge search in PRIVACY-FORK.md",
+     "zh": "扩展 PRIVACY-FORK.md 中合并后的检索项"
+    },
+    "detail": {
+     "en": "Add `deepseekLlmApiExtensions.registerHeader(` to step 3 of “After merging upstream”, next to `register(` and `otel.create`.",
+     "zh": "在“After merging upstream”第 3 步中，于 `register(` 和 `otel.create` 旁边加入 `deepseekLlmApiExtensions.registerHeader(`。"
+    }
+   },
+   {
+    "severity": "watch",
+    "title": {
+     "en": "Read aloud sends message text to DeepSeek once enabled",
+     "zh": "朗读功能开启后会把消息文本发给 DeepSeek"
+    },
+    "detail": {
+     "en": "The bundle is off by default and has no local provider.",
+     "zh": "该 bundle 默认关闭，也没有本地 provider。"
+    }
+   },
+   {
+    "severity": "watch",
+    "title": {
+     "en": "New chat-platform hosts in source",
+     "zh": "源码中出现新的聊天平台主机名"
+    },
+    "detail": {
+     "en": "QQ and Lark/Feishu hosts arrive with the IM packages, which the installation does not ship.",
+     "zh": "QQ 与 Lark/飞书的主机名随 IM 包进入仓库，而安装包并不包含这些包。"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "im-bridges",
+    "category": "A",
+    "decision": "not-shipped",
+    "privacy": "content-cloud",
+    "title": {
+     "en": "IM bridges for QQ and Lark/Feishu",
+     "zh": "QQ 与 Lark/飞书的 IM 接入"
+    },
+    "detail": {
+     "en": "Relays Sessions to chat platforms. `dsh-im-bundle` is neither a dependency of the installation nor listed in the bundle catalog, so the fork container never loads it. The new hosts `api.sgroup.qq.com`, `bots.qq.com`, `open.feishu.cn`, and `open.larksuite.com` all come from these packages.",
+     "zh": "把 Session 转发到聊天平台。`dsh-im-bundle` 既不是安装包的依赖，也不在 bundle 目录里，所以 fork 容器永远不会加载它。新出现的主机名 `api.sgroup.qq.com`、`bots.qq.com`、`open.feishu.cn`、`open.larksuite.com` 都来自这些包。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-im-bundle",
+     "@deepseek-ai/dsh-im",
+     "@deepseek-ai/dsh-im-session-commands",
+     "@deepseek-ai/cordis-plugin-im-core",
+     "@deepseek-ai/cordis-plugin-im-adapter-qq",
+     "@deepseek-ai/cordis-plugin-im-markdown",
+     "@deepseek-ai/cordis-plugin-http"
+    ],
+    "evidence": [
+     "apps/cli/package.json",
+     "packages/util/official-bundles/src/bundles.ts"
+    ]
+   },
+   {
+    "id": "connector-bundles",
+    "category": "A",
+    "decision": "not-shipped",
+    "privacy": "content-cloud",
+    "title": {
+     "en": "Official connector bundles (Feishu, WeCom, DingTalk, Tencent Meeting, Tencent Docs, Notion, Linear)",
+     "zh": "官方连接器 bundle（飞书、企业微信、钉钉、腾讯会议、腾讯文档、Notion、Linear）"
+    },
+    "detail": {
+     "en": "Listed in the new `CONNECTOR_BUNDLES` catalog list: published separately and installed only when a person installs one, for example from the Connectors tab or a plugin recommendation card. The installation does not carry them.",
+     "zh": "列在新的 `CONNECTOR_BUNDLES` 目录中：单独发布，只有在用户主动安装时才会装上，例如从 Connectors 标签页或插件推荐卡片安装。安装包本身不包含它们。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-feishu",
+     "@deepseek-ai/dsh-wecom",
+     "@deepseek-ai/dsh-dingtalk",
+     "@deepseek-ai/dsh-tencent-meeting",
+     "@deepseek-ai/dsh-tencent-docs",
+     "@deepseek-ai/dsh-notion",
+     "@deepseek-ai/dsh-linear"
+    ],
+    "evidence": [
+     "packages/util/official-bundles/src/bundles.ts"
+    ]
+   },
+   {
+    "id": "environments",
+    "category": "A",
+    "decision": "not-shipped",
+    "privacy": "none",
+    "title": {
+     "en": "Execution environments (local, SSH, SSH config)",
+     "zh": "执行环境（本地、SSH、SSH config）"
+    },
+    "detail": {
+     "en": "Experimental environment packages that no shipped bundle references yet.",
+     "zh": "实验性的执行环境包，目前没有任何 shipped bundle 引用它们。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-environment",
+     "@deepseek-ai/dsh-environment-local",
+     "@deepseek-ai/dsh-environment-ssh",
+     "@deepseek-ai/dsh-environment-ssh-config"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "sidechat",
+    "category": "A",
+    "decision": "not-shipped",
+    "privacy": "none",
+    "title": {
+     "en": "Side conversations in the right Sidebar",
+     "zh": "右侧栏的侧边对话（sidechat）"
+    },
+    "detail": {
+     "en": "The Client package exists, but no shipped bundle or catalog list loads it.",
+     "zh": "Client 包已存在，但没有 shipped bundle 或目录列表加载它。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-client-ui-sidechat"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "unshipped-helpers",
+    "category": "A",
+    "decision": "not-shipped",
+    "privacy": "none",
+    "title": {
+     "en": "Other packages outside the installation",
+     "zh": "安装包之外的其他新包"
+    },
+    "detail": {
+     "en": "Helper and test packages that the installation does not depend on: element renderers, a file fetch helper, and a mock model provider for previews and tests.",
+     "zh": "安装包不依赖的辅助和测试包：元素渲染器、文件获取辅助包，以及用于预览和测试的 mock 模型 provider。"
+    },
+    "packages": [
+     "@deepseek-ai/cordis-element",
+     "@deepseek-ai/satori-element",
+     "@deepseek-ai/cordis-fetch-file",
+     "@deepseek-ai/dsh-llm-mock"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "voice-input-cloud-default",
+    "category": "B",
+    "decision": "pin-config",
+    "privacy": "content-cloud",
+    "title": {
+     "en": "Voice input now recognizes in the DeepSeek cloud by default",
+     "zh": "语音输入默认改为 DeepSeek 云端识别"
+    },
+    "detail": {
+     "en": "The bundle default changes from local SenseVoice to `auto` with `autoOrder: [deepseek-asr, sensevoice-local]`: once a DeepSeek account or API key exists, recordings go to the DeepSeek speech recognition API. The fork pins local recognition and disables the cloud provider row, so enabling voice input keeps recordings in the container. This adds a fourth fork-owned bundle patch file to the merge checklist. After the merge, check that `auto` with a disabled `deepseek-asr` row still loads.",
+     "zh": "bundle 默认值从本地 SenseVoice 改为 `auto`，并带 `autoOrder: [deepseek-asr, sensevoice-local]`：只要存在 DeepSeek 账号或 API key，录音就会发往 DeepSeek 语音识别 API。fork 固定使用本地识别并禁用云端 provider 行，这样即使开启语音输入，录音也只留在容器里。这会让合并清单多出第四个 fork 改动的 bundle patch 文件。合并后要检查：`deepseek-asr` 行被禁用时，`auto` 仍能正常加载。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-experimental-voice-input-bundle",
+     "@deepseek-ai/dsh-speech-to-text-deepseek"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default/guide.md"
+    ],
+    "config": "# packages/experimental/voice-input-bundle/cordis.patch.yml\n- insert:\n    - id: speech-to-text\n      name: '@deepseek-ai/dsh-experimental-speech-to-text'\n      config:\n        defaultProvider: sensevoice-local # privacy fork\n    # ...\n    - id: speech-to-text-deepseek\n      name: '@deepseek-ai/dsh-speech-to-text-deepseek'\n      disabled: true # privacy fork"
+   },
+   {
+    "id": "read-aloud",
+    "category": "B",
+    "decision": "adopt",
+    "privacy": "content-cloud",
+    "title": {
+     "en": "Read aloud (text to speech)",
+     "zh": "朗读（文字转语音）"
+    },
+    "detail": {
+     "en": "New optional bundle that reads messages aloud. Its only provider is `deepseek-tts`, which sends the message text to DeepSeek. It stays off until a person enables it, and enabling it is an explicit choice of a cloud feature, so the fork leaves it as upstream.",
+     "zh": "新的可选 bundle，用来朗读消息。它唯一的 provider 是 `deepseek-tts`，会把消息文本发送给 DeepSeek。在用户开启之前它一直是关闭的，开启本身就是明确选择了一个云功能，因此 fork 保持上游行为。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-read-aloud-bundle",
+     "@deepseek-ai/dsh-read-aloud",
+     "@deepseek-ai/dsh-text-to-speech",
+     "@deepseek-ai/dsh-text-to-speech-deepseek",
+     "@deepseek-ai/dsh-client-ui-read-aloud"
+    ],
+    "evidence": [
+     "packages/experimental/read-aloud-bundle/cordis.patch.yml"
+    ]
+   },
+   {
+    "id": "connectors-tab",
+    "category": "B",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Connectors tab and custom MCP servers",
+     "zh": "Connectors 标签页与自定义 MCP 服务器"
+    },
+    "detail": {
+     "en": "New optional bundle that adds a Connectors tab to the Plugins page. It installs official connector bundles at the running version and manages custom MCP server rows. Nothing is installed or contacted until a person acts in the tab.",
+     "zh": "新的可选 bundle，在插件页加入 Connectors 标签页。它可以按当前版本安装官方连接器 bundle，并管理自定义 MCP 服务器行。只有用户在标签页里操作时才会安装或连接任何东西。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-client-ui-connectors"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "office-frame-forwarding",
+    "category": "B",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Office preview by frame forwarding",
+     "zh": "通过帧转发实现的 Office 预览"
+    },
+    "detail": {
+     "en": "New optional bundle for Desktop. It forwards rendered frames through the Desktop shared-texture bridge, so it has no effect in the Web container.",
+     "zh": "新的 Desktop 可选 bundle，通过 Desktop 的 shared-texture 桥转发渲染帧，在 Web 容器中不起作用。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+     "@deepseek-ai/dsh-frame-forwarding",
+     "@deepseek-ai/dsh-client-ui-office-frame-forwarding"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "forge-cua-updates",
+    "category": "B",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Forge and Computer Use improvements",
+     "zh": "Forge 与 Computer Use 改进"
+    },
+    "detail": {
+     "en": "Existing optional bundles gain features: Forge can stage, unstage, and restore files and compare branches against the Session HEAD; CUA reworks Windows and macOS consent. Both stay off unless enabled.",
+     "zh": "已有的可选 bundle 增加了功能：Forge 支持 stage、unstage、restore 文件，以及与 Session HEAD 比较分支；CUA 重做了 Windows 和 macOS 的授权流程。两者在开启前都保持关闭。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-experimental-forge-bundle",
+     "@deepseek-ai/dsh-cua-bundle"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "sqlite-event-rows",
+    "category": "B",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "SQLite Session store: one row per event",
+     "zh": "SQLite Session 存储：每个事件一行"
+    },
+    "detail": {
+     "en": "Affects only profiles that replaced the default JSONL store with SQLite. The schema moves to version 3, which earlier releases cannot open. The fork container uses JSONL.",
+     "zh": "只影响把默认 JSONL 存储替换为 SQLite 的 profile。schema 升级到版本 3，旧版本无法打开。fork 容器使用 JSONL。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-session-persistence-sqlite"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/sqlite-event-rows/guide.md"
+    ]
+   },
+   {
+    "id": "client-runtime",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Client runtime: React 19 and new UI infrastructure rows",
+     "zh": "Client 运行时：React 19 与新的 UI 基础设施行"
+    },
+    "detail": {
+     "en": "The Web client moves to React 19 and loads new rows: `ui-primitives`, `ui-slots`, `ui-dockkit`, `ui-responsive`, `script-realm`, `script-realm-iframe`, and `shared-texture` (which provides a service only under the Desktop preload). Every other client feature depends on them; none makes outbound requests.",
+     "zh": "Web client 升级到 React 19，并加载新行：`ui-primitives`、`ui-slots`、`ui-dockkit`、`ui-responsive`、`script-realm`、`script-realm-iframe` 和 `shared-texture`（只在 Desktop preload 下提供服务）。其他 client 功能都依赖它们；它们都不发起外部请求。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-client-ui-primitives",
+     "@deepseek-ai/dsh-client-ui-slots",
+     "@deepseek-ai/dsh-client-ui-dockkit",
+     "@deepseek-ai/dsh-client-ui-responsive",
+     "@deepseek-ai/dsh-client-script-realm",
+     "@deepseek-ai/dsh-client-script-realm-iframe",
+     "@deepseek-ai/dsh-shared-texture"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/react-19-client-runtime/guide.md"
+    ]
+   },
+   {
+    "id": "tool-registry-rename",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Tool executors become tool registries; Office tools become document tools",
+     "zh": "工具执行器改为工具注册表；Office 工具改名为 document 工具"
+    },
+    "detail": {
+     "en": "`tool-executor-native` and `tool-executor-ptc` are replaced by `tool-registry-native` and `tool-registry-ptc`, and `tool-office` by `tool-document`. The privacy allowlists need the renamed rows.",
+     "zh": "`tool-executor-native` 和 `tool-executor-ptc` 被 `tool-registry-native` 和 `tool-registry-ptc` 取代，`tool-office` 被 `tool-document` 取代。隐私 allowlist 需要更新为新的行名。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-tool-registry-native",
+     "@deepseek-ai/dsh-tool-registry-ptc",
+     "@deepseek-ai/dsh-tool-document"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.md",
+     "docs/upgrade-guide/v0.2.3-alpha.2/office-tools-renamed-document/guide.md"
+    ]
+   },
+   {
+    "id": "apply-patch-default",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "`apply_patch` is offered beside `edit` by default",
+     "zh": "`apply_patch` 默认与 `edit` 一起提供"
+    },
+    "detail": {
+     "en": "`tool-fs.applyPatch` now follows `edit`, so the standard presets and the headless, SDK, and ACP profiles expose `apply_patch`. Set `applyPatch: false` on the `tool-fs` row to keep the earlier tool set.",
+     "zh": "`tool-fs.applyPatch` 现在跟随 `edit`，所以标准 preset 以及 headless、SDK、ACP profile 都会提供 `apply_patch`。如需保持原来的工具集，在 `tool-fs` 行设置 `applyPatch: false`。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-tool-fs"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on/guide.md"
+    ]
+   },
+   {
+    "id": "sdk-profile-tools",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "SDK profile adds the MCP manager and `cordis_inspect`",
+     "zh": "SDK profile 新增 MCP manager 与 `cordis_inspect`"
+    },
+    "detail": {
+     "en": "The `sdk` profile mounts `mcp-manager`, which connects only the MCP servers the profile configures, and the runtime inspection tool. The Web container is unaffected.",
+     "zh": "`sdk` profile 挂载了 `mcp-manager`（只连接 profile 中配置的 MCP 服务器）和运行时检查工具。Web 容器不受影响。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-mcp-manager",
+     "@deepseek-ai/dsh-tool-cordis",
+     "@deepseek-ai/dsh-cordis-host-runner"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/sdk-cordis-inspect/guide.md"
+    ]
+   },
+   {
+    "id": "agent-preset-registry-base",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Agent preset registry moves into the base bundle",
+     "zh": "Agent preset registry 移入 base bundle"
+    },
+    "detail": {
+     "en": "`base` declares the registry disabled; `web-app` and `headless` enable it. The composed Web rows are unchanged.",
+     "zh": "`base` 中声明该 registry 为禁用；`web-app` 和 `headless` 再启用它。组合后的 Web 行没有变化。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-agent-preset-registry"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/headless-session-preset/guide.md"
+    ]
+   },
+   {
+    "id": "deepseek-request-headers",
+    "category": "C",
+    "decision": "disable",
+    "privacy": "metadata",
+    "title": {
+     "en": "New DeepSeek request headers for Session type and subagent parent",
+     "zh": "新增 DeepSeek 请求头：Session 类型与子代理父会话"
+    },
+    "detail": {
+     "en": "`deepseekLlmApiExtensions.registerHeader` is new. Only `session-log-deepseek` registers headers (`x-deepseek-harness-session-type`, `x-deepseek-harness-subagent-parent-session-id`), and the fork already disables that row, so official DeepSeek requests do not carry them.",
+     "zh": "`deepseekLlmApiExtensions.registerHeader` 是新 API。只有 `session-log-deepseek` 注册请求头（`x-deepseek-harness-session-type`、`x-deepseek-harness-subagent-parent-session-id`），而 fork 已经禁用了这一行，所以官方 DeepSeek 请求不会带上它们。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-session-log-deepseek",
+     "@deepseek-ai/dsh-deepseek-llm-api-extensions"
+    ],
+    "evidence": [
+     "packages/session/session-log-deepseek/src/index.ts"
+    ],
+    "config": "# packages/bundle/base/cordis.patch.yml (existing fork row)\n- id: session-log-deepseek\n  name: '@deepseek-ai/dsh-session-log-deepseek'\n  disabled: true # privacy fork"
+   },
+   {
+    "id": "agent-guidance",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Agent guidance and timing defaults",
+     "zh": "Agent 引导与超时默认值"
+    },
+    "detail": {
+     "en": "Todo lists get a reconcile reminder, the repeated-tool reminder ignores bookkeeping tools, time-context readings gain a `<system-reminder>` frame, and `workspace-changes.timeoutMs` drops to 3000.",
+     "zh": "Todo 列表增加了对账提醒，重复工具提醒会忽略记账类工具，time-context 读数加上 `<system-reminder>` 包裹，`workspace-changes.timeoutMs` 降为 3000。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-tool-todo",
+     "@deepseek-ai/dsh-repeat-tool-reminder",
+     "@deepseek-ai/dsh-time-context"
+    ],
+    "evidence": [
+     "docs/upgrade-guide/v0.2.3-alpha.2/time-context-reminder/guide.md",
+     "docs/upgrade-guide/v0.2.3-alpha.2/workspace-changes-timeout/guide.md"
+    ]
+   },
+   {
+    "id": "subagent-and-fixes",
+    "category": "C",
+    "decision": "adopt",
+    "privacy": "none",
+    "title": {
+     "en": "Subagent model choice and runtime fixes",
+     "zh": "子代理模型选择与运行时修复"
+    },
+    "detail": {
+     "en": "The Plugins page chooses a default subagent model, continuable subagents keep their model, and the release carries many fixes to schedule, Session persistence, and the agent loop.",
+     "zh": "插件页可以选择默认子代理模型，可续跑的子代理会保留模型选择，此外还有大量 schedule、Session 持久化和 agent loop 的修复。"
+    },
+    "packages": [
+     "@deepseek-ai/dsh-tool-subagent",
+     "@deepseek-ai/dsh-schedule",
+     "@deepseek-ai/dsh-agent-loop"
+    ],
+    "evidence": []
+   }
+  ]
+ }
+}</script>
+<script>
+'use strict';
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const C = R.curated, F = R.facts, U = R.upstream;
+const STORE = 'fork-sync:' + U.target;
+// Storage is unavailable in some contexts (data: URLs, locked-down browsers); picks then last for the page view only.
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (error) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (error) { /* page-view only */ } },
+  remove(key) { try { localStorage.removeItem(key); } catch (error) { /* page-view only */ } },
+};
+
+const T = {
+  title: { en: 'Upstream sync report', zh: '上游同步报告' },
+  from: { en: 'from', zh: '基线' }, to: { en: 'to', zh: '目标' },
+  released: { en: 'released', zh: '发布于' }, collected: { en: 'collected', zh: '采集于' },
+  forkTag: { en: 'Fork tag', zh: 'Fork tag' }, pr: { en: 'PR', zh: 'PR' },
+  status: { proposed: { en: 'Proposed', zh: '待合并' }, merged: { en: 'Merged', zh: '已合并' }, skipped: { en: 'Skipped', zh: '未跟进' } },
+  commits: { en: 'commits (non-merge)', zh: '提交（非 merge）' },
+  files: { en: 'files changed', zh: '文件变更' },
+  conflicts: { en: 'merge conflicts', zh: '合并冲突' },
+  newPkgs: { en: 'new packages', zh: '新增包' },
+  guides: { en: 'upgrade guides', zh: 'upgrade guide' },
+  actionFindings: { en: 'privacy actions', zh: '需处理的隐私项' },
+  summary: { en: 'Summary', zh: '摘要' },
+  recommendation: { en: 'Recommendation', zh: '建议' },
+  outcomeNotes: { en: 'Outcome', zh: '结果' },
+  privacy: { en: 'Privacy review', zh: '隐私审查' },
+  noFindings: { en: 'No privacy findings recorded.', zh: '没有记录隐私审查结果。' },
+  sev: { ok: { en: 'OK', zh: '无影响' }, watch: { en: 'Watch', zh: '关注' }, action: { en: 'Action', zh: '需处理' } },
+  checklist: { en: 'Feature checklist', zh: '特性清单' },
+  checklistHelp: {
+    en: 'The badge shows what the fork decided. Change “My pick” to plan a different choice; picks stay in this browser and export as text you can hand to the agent.',
+    zh: '徽标是 fork 的既定决定。可以修改“我的选择”来规划不同方案；选择只保存在本浏览器，可导出为文本交给 agent。',
+  },
+  all: { en: 'All', zh: '全部' },
+  search: { en: 'Filter by name, package, or text', zh: '按名称、包名或内容筛选' },
+  cat: {
+    A: { name: { en: 'A · Not shipped', zh: 'A · 未随包发布' },
+         desc: { en: 'The code arrives with the merge, but no shipped profile or the plugin manager loads it. No action needed.', zh: '代码随合并进入仓库，但任何 shipped profile 和插件管理器都不会加载，无需处理。' } },
+    B: { name: { en: 'B · Optional, off by default', zh: 'B · 可选，默认关闭' },
+         desc: { en: 'Shipped bundles that a person switches on in the plugin manager. Check what they send once enabled.', zh: '随包提供、需要在插件管理器中手动开启的 bundle。要检查开启后会发送什么。' } },
+    C: { name: { en: 'C · Loaded by default', zh: 'C · 默认加载' },
+         desc: { en: 'Rows the shipped profiles load after the merge. Turn one off with a disabled: true row or a config key.', zh: '合并后 shipped profile 会加载的行。可以用 disabled: true 行或配置项关闭。' } },
+  },
+  decision: {
+    adopt: { en: 'Adopt as upstream', zh: '随上游采用' },
+    disable: { en: 'Disable in fork config', zh: 'fork 配置中禁用' },
+    'pin-config': { en: 'Adopt, pin fork config', zh: '采用，fork 固定配置' },
+    'not-shipped': { en: 'Not shipped, no action', zh: '未随包发布，无需处理' },
+    undecided: { en: 'Undecided', zh: '待定' },
+  },
+  privacyKind: {
+    none: { en: 'No outbound content', zh: '无外发内容' },
+    metadata: { en: 'Sends metadata', zh: '发送元数据' },
+    'content-cloud': { en: 'Sends content to a cloud service', zh: '内容发往云服务' },
+  },
+  forkDecision: { en: 'Fork decision', zh: 'Fork 决定' },
+  myPick: { en: 'My pick', zh: '我的选择' },
+  packages: { en: 'Packages', zh: '包' },
+  config: { en: 'Fork config', zh: 'Fork 配置' },
+  evidence: { en: 'Evidence', zh: '依据' },
+  exportPicks: { en: 'Copy my picks', zh: '复制我的选择' },
+  resetPicks: { en: 'Reset picks', zh: '重置选择' },
+  copied: { en: 'Copied to the clipboard', zh: '已复制到剪贴板' },
+  changedCount: { en: 'picks differ from the fork decision', zh: '项选择与 fork 决定不同' },
+  noItems: { en: 'No items match.', zh: '没有匹配的条目。' },
+  guidesTitle: { en: 'Upstream upgrade guides', zh: '上游 upgrade guide' },
+  facts: { en: 'Collected facts', zh: '采集到的事实' },
+  factsHelp: { en: 'Generated by the collector script from git; identifiers stay in their original form.', zh: '由采集脚本从 git 生成；标识符保留原文。' },
+  merge: { en: 'Merge check', zh: '合并预演' },
+  clean: { en: 'Clean: no textual conflicts.', zh: '干净：没有文本冲突。' },
+  conflicted: { en: 'Conflicted files', zh: '冲突文件' },
+  bothChanged: { en: 'Files changed by both the fork and upstream', zh: 'fork 与上游都改动过的文件' },
+  marked: { en: 'Fork-marked bundle lines (# privacy fork)', zh: 'fork 标记的 bundle 行（# privacy fork）' },
+  rows: { en: 'Shipped profile row changes', zh: 'shipped profile 行变化' },
+  row: { en: 'Row', zh: '行' }, change: { en: 'Change', zh: '变化' }, before: { en: 'Before', zh: '之前' }, after: { en: 'After', zh: '之后' },
+  noRowChanges: { en: 'No row changes.', zh: '没有行变化。' },
+  catalog: { en: 'Bundle catalog changes', zh: 'bundle 目录变化' },
+  added: { en: 'added', zh: '新增' }, removed: { en: 'removed', zh: '移除' }, changed: { en: 'changed', zh: '变更' },
+  newPackages: { en: 'New workspace packages', zh: '新增 workspace 包' },
+  hint: { en: 'Collector hint', zh: '采集提示' }, bundle: { en: 'Bundle', zh: 'Bundle' }, dir: { en: 'Directory', zh: '目录' },
+  removedPackages: { en: 'Removed packages', zh: '移除的包' },
+  outbound: { en: 'Outbound request audit', zh: '外发请求审计' },
+  registrations: { en: 'Request extension and telemetry registrations', zh: '请求扩展与遥测注册' },
+  pattern: { en: 'Pattern', zh: '模式' }, total: { en: 'Files now', zh: '当前文件数' },
+  hosts: { en: 'Hosts in added source lines', zh: '新增源码行中的主机名' },
+  host: { en: 'Host', zh: '主机' }, filesCol: { en: 'Files', zh: '文件' },
+  calls: { en: 'Added network call sites', zh: '新增网络调用位置' },
+  side: { en: 'Side', zh: '端' }, lines: { en: 'Lines', zh: '行数' },
+  scopes: { en: 'Commits by type and scope', zh: '按类型与范围统计的提交' },
+  breaking: { en: 'Breaking commits', zh: 'Breaking 提交' },
+  features: { en: 'Feature commits', zh: 'Feature 提交' },
+  none: { en: 'None.', zh: '无。' },
+  footer: { en: 'Upstream repository', zh: '上游仓库' },
+};
+
+let lang = store.get('fork-sync:lang') || (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+let filterCat = 'all', query = '';
+let picks = JSON.parse(store.get(STORE) || '{}');
+
+const t = v => (v && typeof v === 'object' && 'en' in v) ? (v[lang] || v.en) : v;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const h = (tag, attrs, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'html') el.innerHTML = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false && kid !== '') el.append(kid instanceof Node ? kid : document.createTextNode(kid));
+  return el;
+};
+// Curated text may use `code` spans; everything else is escaped.
+const rich = s => esc(t(s)).replace(/`([^`]+)`/g, '<code>$1</code>');
+const para = s => h('p', { html: rich(s) });
+const table = (head, rows) => rows.length ? h('table', {}, h('thead', {}, h('tr', {}, head.map(x => h('th', {}, t(x))))),
+  h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', {}, c)))))) : h('p', { class: 'empty' }, t(T.none));
+const code = s => h('code', {}, s);
+const toast = msg => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1600); };
+const pickOf = item => picks[item.id] || item.decision;
+
+function header() {
+  const st = C.outcome?.status || 'proposed';
+  const sev = st === 'merged' ? 'ok' : 'watch';
+  return h('header', { class: 'top' },
+    h('div', {},
+      h('h1', {}, t(T.title), ' · ', U.target),
+      h('div', { class: 'sub' }, `${t(T.from)} ${U.base} (${U.baseDate}) → ${t(T.to)} ${U.target} (${t(T.released)} ${U.targetDate}) · ${t(T.collected)} ${R.collectedOn}`),
+      h('div', { class: 'sub' }, h('span', { class: `badge sev-${sev}` }, t(T.status[st])), ' ',
+        `${t(T.forkTag)}: `, code(C.outcome?.forkTag || '—'),
+        C.outcome?.pr ? [' · ', h('a', { href: `https://github.com/${R.fork.repo || ''}/pull/${C.outcome.pr}` }, `${t(T.pr)} #${C.outcome.pr}`)] : '')),
+    h('div', { class: 'toggle', role: 'group', 'aria-label': 'Language' },
+      ['en', 'zh'].map(l => h('button', { 'aria-pressed': String(lang === l), onclick: () => { lang = l; store.set('fork-sync:lang', l); render(); } }, l === 'en' ? 'English' : '中文'))));
+}
+
+function cards() {
+  const actions = (C.privacyFindings || []).filter(f => f.severity === 'action').length;
+  const data = [
+    [`${F.commits.total} (${F.commits.nonMerge})`, T.commits],
+    [F.stats.files.toLocaleString(), T.files],
+    [F.merge.conflicts.length, T.conflicts],
+    [F.newPackages.length, T.newPkgs],
+    [F.upgradeGuides.length, T.guides],
+    [actions, T.actionFindings],
+  ];
+  return h('section', { class: 'cards' }, data.map(([n, l]) => h('div', { class: 'card' }, h('div', { class: 'n' }, String(n)), h('div', { class: 'l' }, t(l)))));
+}
+
+function prose() {
+  const out = [h('h2', {}, t(T.summary)), h('div', { class: 'panel' }, para(C.summary)),
+    h('h2', {}, t(T.recommendation)), h('div', { class: 'panel' }, para(C.recommendation))];
+  if (t(C.outcome?.notes)) out.push(h('h2', {}, t(T.outcomeNotes)), h('div', { class: 'panel' }, para(C.outcome.notes)));
+  return out;
+}
+
+function privacy() {
+  const list = C.privacyFindings || [];
+  return [h('h2', {}, t(T.privacy)), h('div', { class: 'panel' }, list.length ? list.map(f => h('div', { class: 'finding' },
+    h('div', {}, h('span', { class: `badge sev-${f.severity}` }, t(T.sev[f.severity]))),
+    h('div', {}, h('div', { html: `<strong>${rich(f.title)}</strong>` }), para(f.detail)))) : h('p', { class: 'empty' }, t(T.noFindings)))];
+}
+
+function checklist() {
+  const items = C.items || [];
+  const counts = { all: items.length, A: 0, B: 0, C: 0 };
+  items.forEach(i => counts[i.category]++);
+  const q = query.toLowerCase();
+  const shown = items.filter(i => (filterCat === 'all' || i.category === filterCat) &&
+    (!q || [i.id, t(i.title), t(i.detail), ...(i.packages || [])].join(' ').toLowerCase().includes(q)));
+  const differing = items.filter(i => pickOf(i) !== i.decision).length;
+  const search = h('input', { type: 'search', placeholder: t(T.search), value: query, oninput: e => { query = e.target.value; const pos = e.target.selectionStart; render(); const el = document.querySelector('input[type=search]'); el.focus(); el.setSelectionRange(pos, pos); } });
+  return [
+    h('h2', {}, t(T.checklist)),
+    h('p', { class: 'sub' }, t(T.checklistHelp)),
+    h('div', { class: 'catdesc' }, ['A', 'B', 'C'].map(c => h('div', { class: `cat-${c}` }, h('strong', {}, t(T.cat[c].name)), h('p', {}, t(T.cat[c].desc))))),
+    h('div', { class: 'controls' },
+      h('div', { class: 'toggle', role: 'group' }, ['all', 'A', 'B', 'C'].map(c => h('button', { 'aria-pressed': String(filterCat === c), onclick: () => { filterCat = c; render(); } }, `${c === 'all' ? t(T.all) : c} (${counts[c]})`))),
+      search,
+      h('div', { class: 'actions' },
+        h('button', { class: 'primary', onclick: exportPicks }, t(T.exportPicks)),
+        h('button', { onclick: () => { picks = {}; store.remove(STORE); render(); } }, t(T.resetPicks)))),
+    differing ? h('p', { class: 'sub' }, `${differing} ${t(T.changedCount)}`) : '',
+    shown.length ? shown.map(item) : h('p', { class: 'empty' }, t(T.noItems)),
+  ];
+}
+
+function item(i) {
+  const pick = pickOf(i);
+  const options = Object.keys(T.decision).map(d => h('option', { value: d, selected: d === pick }, t(T.decision[d])));
+  return h('article', { class: 'item' + (pick !== i.decision ? ' changed' : ''), id: `item-${i.id}` },
+    h('div', { class: 'head' },
+      h('span', { class: `badge cat-${i.category}` }, i.category),
+      h('span', { class: 'title', html: rich(i.title) }),
+      h('span', { class: `badge ${i.privacy === 'content-cloud' ? 'sev-action' : i.privacy === 'metadata' ? 'sev-watch' : 'sev-ok'}` }, t(T.privacyKind[i.privacy])),
+      h('span', { class: 'badge' }, `${t(T.forkDecision)}: ${t(T.decision[i.decision])}`)),
+    para(i.detail),
+    i.packages?.length ? h('div', { class: 'chips' }, i.packages.map(p => h('span', { class: 'chip' }, p))) : '',
+    i.config ? [h('div', { class: 'meta' }, t(T.config)), h('pre', {}, i.config)] : '',
+    i.evidence?.length ? h('div', { class: 'meta' }, `${t(T.evidence)}: `, i.evidence.map((e, n) => [n ? ', ' : '', code(e)])) : '',
+    h('div', { class: 'pick', style: 'margin-top:8px' }, h('label', { for: `pick-${i.id}` }, t(T.myPick)),
+      h('select', { id: `pick-${i.id}`, onchange: e => { if (e.target.value === i.decision) delete picks[i.id]; else picks[i.id] = e.target.value; store.set(STORE, JSON.stringify(picks)); render(); } }, options)));
+}
+
+function exportPicks() {
+  const lines = [`# ${U.target} — ${t(T.myPick)}`];
+  for (const i of C.items || []) {
+    const pick = pickOf(i);
+    lines.push(`- [${i.category}] ${t(i.title).replace(/`/g, '')} (${i.id}): ${t(T.decision[pick])}${pick !== i.decision ? `  ← ${t(T.forkDecision)}: ${t(T.decision[i.decision])}` : ''}`);
+  }
+  const text = lines.join('\n');
+  (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => toast(t(T.copied)), () => window.prompt('', text));
+}
+
+function guides() {
+  return [h('h2', {}, t(T.guidesTitle)), h('div', { class: 'panel' }, table([T.dir, T.change, T.summary],
+    F.upgradeGuides.map(g => [code(g.path.replace('docs/upgrade-guide/', '')), t(T[g.status] || g.status), (lang === 'zh' && g.zh) ? g.zh : g.en])))];
+}
+
+function facts() {
+  const m = F.merge, o = F.outbound;
+  const maxScope = Math.max(1, ...F.commits.topScopes.map(s => s.count));
+  const rowTables = Object.entries(F.profileRows).map(([profile, rows]) => [h('h3', {}, profile),
+    rows.length ? table([T.row, T.change, T.before, T.after], rows.map(r => [code(r.row), t(T[r.change]), r.before, r.after])) : h('p', { class: 'empty' }, t(T.noRowChanges))]);
+  return [
+    h('h2', {}, t(T.facts)), h('p', { class: 'sub' }, t(T.factsHelp)),
+    h('details', { open: true }, h('summary', {}, t(T.merge)),
+      m.clean ? h('p', {}, t(T.clean)) : [h('h3', {}, t(T.conflicted)), h('ul', {}, m.conflicts.map(f => h('li', {}, code(f))))],
+      h('h3', {}, t(T.bothChanged)), m.bothChanged.length ? h('ul', {}, m.bothChanged.map(f => h('li', {}, code(f)))) : h('p', { class: 'empty' }, t(T.none)),
+      h('h3', {}, t(T.marked)), h('ul', {}, m.forkMarkedLines.map(f => h('li', {}, code(f))))),
+    h('details', {}, h('summary', {}, t(T.rows)), rowTables),
+    h('details', {}, h('summary', {}, t(T.catalog)),
+      table(['List', T.added, T.removed], Object.entries(F.catalog.changes).map(([k, v]) => [code(k), v.added.join(', '), v.removed.join(', ')]))),
+    h('details', {}, h('summary', {}, `${t(T.newPackages)} (${F.newPackages.length})`),
+      table([T.packages, T.hint, T.bundle, T.dir], F.newPackages.map(p => [code(p.name), p.hint, p.bundle, code(p.dir)])),
+      h('h3', {}, t(T.removedPackages)), F.removedPackages.length ? h('ul', {}, F.removedPackages.map(p => h('li', {}, code(p)))) : h('p', { class: 'empty' }, t(T.none))),
+    h('details', {}, h('summary', {}, t(T.outbound)),
+      h('h3', {}, t(T.registrations)), table([T.pattern, T.added, T.removed, T.total], o.registrations.map(r => [code(r.pattern), r.added.join(', '), r.removed.join(', '), String(r.total)])),
+      h('h3', {}, t(T.hosts)), table([T.host, T.filesCol], o.hosts.map(x => [code(x.host), x.files.join(', ')])),
+      h('h3', {}, t(T.calls)), table([T.filesCol, T.side, T.lines], o.networkCalls.map(x => [code(x.file), x.side, String(x.lines)]))),
+    h('details', {}, h('summary', {}, t(T.scopes)),
+      table(['type(scope)', '#', ''], F.commits.topScopes.map(s => [code(s.scope), String(s.count), h('div', { class: 'bar', style: `width:${Math.round(100 * s.count / maxScope)}%` })]))),
+    h('details', {}, h('summary', {}, `${t(T.breaking)} (${F.commits.breaking.length})`), F.commits.breaking.length ? h('ul', {}, F.commits.breaking.map(s => h('li', {}, s))) : h('p', { class: 'empty' }, t(T.none))),
+    h('details', {}, h('summary', {}, `${t(T.features)} (${F.commits.features.length})`), h('ul', {}, F.commits.features.map(s => h('li', {}, s)))),
+  ];
+}
+
+function render() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = `${t(T.title)} · ${U.target}`;
+  const app = document.getElementById('app');
+  app.replaceChildren(...[header(), cards(), prose(), privacy(), checklist(), guides(), facts(),
+    h('footer', {}, `${t(T.footer)}: `, h('a', { href: `https://github.com/${U.repo}/releases/tag/${U.target}` }, `${U.repo} ${U.target}`))].flat(Infinity).filter(kid => kid instanceof Node));
+}
+render();
+</script>
+</body>
+</html>
