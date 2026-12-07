@@ -1,5 +1,5 @@
 # Runtime cell template for rootless Podman with podman-compose: one project, one dsh Web UI,
-# and a private home, state, and cache directory beside this file. README.md#runtime-cells
+# and a private home, state, and cache directory beside this file. README.md#start-a-cell
 # describes the layout and the data and credential locations.
 #
 # Copy this file to ~/runtime-cells/<cell>/compose.yaml and create ./home, ./state, and ./cache.
@@ -16,19 +16,15 @@ services:
     # Maps your host user to the image's `node` user (uid 1000), so files written in the
     # project and in ./home, ./state, and ./cache stay owned by you.
     userns_mode: keep-id:uid=1000,gid=1000
-    working_dir: /workspace
+    network_mode: pasta
     environment:
-      HOME: /home/agent
-      # Sessions, settings, and .credentials.yaml live here, in ./state/dsh on the host.
-      DSH_HOME: /state/dsh
-      XDG_CACHE_HOME: /cache
       DSH_PUBLIC_URL: http://127.0.0.1:${DSH_PORT:-3080}/
     ports:
       - 127.0.0.1:${DSH_PORT:-3080}:3080
     volumes:
       - ${PROJECT_DIR:?set PROJECT_DIR in .env}:/workspace:rw
-      - ./home:/home/agent:rw
-      - ./state:/state:rw
+      - ./home:/home/node:rw
+      - ./state:/state/dsh:rw
       - ./cache:/cache:rw
     tmpfs:
       - /tmp

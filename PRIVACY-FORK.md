@@ -1,6 +1,6 @@
 # Privacy fork
 
-This fork of DeepSeek Harness never sends conversation content anywhere except the model provider request that the conversation itself requires. It differs from upstream only in bundle configuration: nine `disabled: true` lines in three `cordis.patch.yml` files, each marked `# privacy fork`. No package under `packages/` changes its source.
+This fork disables the built-in conversation uploads listed below. The privacy patches set nine bundle rows to `disabled: true` in three `cordis.patch.yml` files, each marked `# privacy fork`. The [Runtime Cell](README.md#run) applies these defaults and permits agent and plugin network access.
 
 ## What upstream sends
 
@@ -49,7 +49,7 @@ The dump lists the seven Web rows above as disabled. The three bundle tests fail
 
 This fork runs as a container image that users build from a source checkout, as [README.md](README.md#run) describes; it publishes no npm package or prebuilt image, and `@deepseek-ai/dsh` on npm is the upstream build. A fork release is an annotated tag on `master` named `<upstream tag>-privacy.<n>`, for example `dsh-v0.2.3-alpha.2-privacy.1`. Upstream tags are never moved.
 
-For a new upstream release, merge the upstream tag, not upstream `master`, into this fork's `master`, complete the steps under [After merging upstream](#after-merging-upstream), update the tag named in the README, and tag the result. Increase `<n>` for a later fork change on the same upstream release.
+For a new upstream release, merge the upstream tag, not upstream `master`, into this fork's `master`, complete the steps under [After merging upstream](#after-merging-upstream), then tag the result. Increase `<n>` for a later fork change on the same upstream release.
 
 The fork follows every feature of a merged release unless its bundle configuration turns that feature off; it never cherry-picks upstream commits or deletes upstream code. Before merging, record the release in a [sync report](docs/fork-sync/README.md) with the [dsh-fork-upstream-sync](.agents/skills/dsh-fork-upstream-sync/SKILL.md) skill, which classifies each new feature as not shipped, optional, or loaded by default and records the fork's decision for it.
 
