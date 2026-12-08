@@ -20,7 +20,7 @@ This affects Runtime Cells created from the previous [compose template](../../..
 ## Migration
 
 1. Rebuild the image from this checkout as [README.md](../../../../README.md#build-the-image) describes.
-2. For a Runtime Cell, stop it, move its DSH data up one level, and replace its template copy. `rmdir` fails if `./state` held anything besides `dsh`; move that content before continuing.
+2. For a Runtime Cell, stop it, move its DSH data up one level, and replace its template copy. `rmdir` fails if `./state` held anything besides `dsh`; move that content before continuing. The new template also needs the Cell's internal network and the shared services: complete steps 1 to 3 of the [network upgrade guide](../privacy-runtime-cell-network/guide.md) before `podman-compose up -d`.
 
    ```sh
    cd ~/runtime-cells/<cell>

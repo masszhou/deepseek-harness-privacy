@@ -17,6 +17,6 @@ This affects every Cell created from the template. `podman-compose up` stops wit
 1. Prepare both services as described in [Prepare the services](../../../../README.md#prepare-the-services).
 2. For each Cell, create its network, for example `podman network create --internal net-project-a`, and add `CELL_NETWORK=net-project-a` to the Cell's `.env`.
 3. List the network under `networks:` in `~/runtime-services/litellm/compose.yaml` and `~/runtime-services/egress-proxy/compose.yaml`, then run `podman-compose up -d` in both directories.
-4. Copy the new `container/runtime-cell/compose.yaml` into the Cell directory and run `podman-compose up -d` there.
+4. Copy the new `container/runtime-cell/compose.yaml` into the Cell directory and run `podman-compose up -d` there. A Cell whose data is still in `./state/dsh` first moves it as step 2 of the [mounts upgrade guide](../privacy-runtime-cell-mounts/guide.md) describes.
 5. In the Web UI, point each model provider at LiteLLM with the Cell's virtual key: `http://litellm:4000/v1` for OpenAI Responses models or `http://litellm:4000` for Anthropic Messages models. Change Git remotes that use SSH to HTTPS.
 6. Confirm the setup: `podman network inspect net-project-a --format '{{.Internal}}'` prints `true`, and inside the Cell `curl -sI https://registry.npmjs.org/` succeeds while `curl -sI http://host.containers.internal:4000/` is refused by the proxy.
