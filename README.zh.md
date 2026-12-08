@@ -84,7 +84,7 @@ printf 'PROJECT_DIR=%s\nDSH_PORT=3080\nCELL_NETWORK=net-project-a\n' "$PROJECT" 
 cd "$CELL" && podman-compose up -d && podman-compose logs
 ```
 
-用 master key 在 LiteLLM 管理界面 `http://127.0.0.1:4000/ui` 中为该 Cell 创建一个 virtual key。在宿主机浏览器中打开 Cell 日志里的登录链接，选择 `/workspace` 作为工作区，并用这个 virtual key 把 LiteLLM 添加为模型 provider：OpenAI Responses 模型的 base URL 是 `http://litellm:4000/v1`，Anthropic Messages 模型的是 `http://litellm:4000`。`podman-compose down` 停止并移除容器。再次运行 `podman-compose up -d` 会用原有的绑定挂载重新创建容器。
+LiteLLM 启动需要大约一分钟；就绪后 `curl http://127.0.0.1:4000/health/liveliness` 返回 HTTP 200。用 master key 在 LiteLLM 管理界面 `http://127.0.0.1:4000/ui` 中为该 Cell 创建一个 virtual key。在宿主机浏览器中打开 Cell 日志里的登录链接，选择 `/workspace` 作为工作区，并用这个 virtual key 把 LiteLLM 添加为模型 provider：OpenAI Responses 模型的 base URL 是 `http://litellm:4000/v1`，Anthropic Messages 模型的是 `http://litellm:4000`。`podman-compose down` 停止并移除容器。再次运行 `podman-compose up -d` 会用原有的绑定挂载重新创建容器。
 
 ### 持久化数据与权限
 

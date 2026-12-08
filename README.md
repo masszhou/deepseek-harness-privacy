@@ -76,7 +76,7 @@ List the Cell's network under `networks:` in both `~/runtime-services/litellm/co
 cd "$CELL" && podman-compose up -d && podman-compose logs
 ```
 
-Create a virtual key for the Cell in the LiteLLM admin UI at `http://127.0.0.1:4000/ui` with the master key. Open the login URL from the Cell's logs in a host browser, choose `/workspace` as the workspace, and add LiteLLM as a model provider with the virtual key: base URL `http://litellm:4000/v1` for OpenAI Responses models or `http://litellm:4000` for Anthropic Messages models. `podman-compose down` stops and removes the container. `podman-compose up -d` recreates it with the same bind mounts.
+LiteLLM needs about a minute to start; `curl http://127.0.0.1:4000/health/liveliness` returns HTTP 200 once it is ready. Create a virtual key for the Cell in the LiteLLM admin UI at `http://127.0.0.1:4000/ui` with the master key. Open the login URL from the Cell's logs in a host browser, choose `/workspace` as the workspace, and add LiteLLM as a model provider with the virtual key: base URL `http://litellm:4000/v1` for OpenAI Responses models or `http://litellm:4000` for Anthropic Messages models. `podman-compose down` stops and removes the container. `podman-compose up -d` recreates it with the same bind mounts.
 
 ### Persistent data and permissions
 

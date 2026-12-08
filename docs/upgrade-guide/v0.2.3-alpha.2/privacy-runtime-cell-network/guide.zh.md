@@ -17,6 +17,6 @@ description: "Runtime Cell 模板要求 `CELL_NETWORK`、一个 internal Podman 
 1. 按[准备服务](../../../../README.zh.md#prepare-the-services)一节准备两个服务。
 2. 为每个 Cell 创建网络，例如 `podman network create --internal net-project-a`，并在 Cell 的 `.env` 中加入 `CELL_NETWORK=net-project-a`。
 3. 把该网络加到 `~/runtime-services/litellm/compose.yaml` 和 `~/runtime-services/egress-proxy/compose.yaml` 的 `networks:` 下，然后在这两个目录中运行 `podman-compose up -d`。
-4. 把新的 `container/runtime-cell/compose.yaml` 复制到 Cell 目录，并在其中运行 `podman-compose up -d`。
+4. 把新的 `container/runtime-cell/compose.yaml` 复制到 Cell 目录，并在其中运行 `podman-compose up -d`。数据仍在 `./state/dsh` 中的 Cell，先按[挂载升级指南](../privacy-runtime-cell-mounts/guide.zh.md)第 2 步移动数据。
 5. 在 Web UI 中，用该 Cell 的 virtual key 把每个模型 provider 指向 LiteLLM：OpenAI Responses 模型用 `http://litellm:4000/v1`，Anthropic Messages 模型用 `http://litellm:4000`。把使用 SSH 的 Git 远程地址改为 HTTPS。
 6. 确认配置：`podman network inspect net-project-a --format '{{.Internal}}'` 输出 `true`；在 Cell 内，`curl -sI https://registry.npmjs.org/` 成功，而 `curl -sI http://host.containers.internal:4000/` 被代理拒绝。

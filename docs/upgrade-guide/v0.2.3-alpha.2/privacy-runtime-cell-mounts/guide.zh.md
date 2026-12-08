@@ -20,7 +20,7 @@ description: "隐私分支镜像把 `DSH_HOME` 移到 `/state/dsh`、`HOME` 移�
 ## 迁移
 
 1. 按 [README.zh.md](../../../../README.zh.md#build-the-image) 的说明，从当前检出目录重新构建镜像。
-2. 对于 Runtime Cell，先停止它，把 DSH 数据上移一层，再替换模板副本。如果 `./state` 中除了 `dsh` 还有其他内容，`rmdir` 会失败；先移走这些内容再继续。
+2. 对于 Runtime Cell，先停止它，把 DSH 数据上移一层，再替换模板副本。如果 `./state` 中除了 `dsh` 还有其他内容，`rmdir` 会失败；先移走这些内容再继续。新模板还需要该 Cell 的 internal 网络和共享服务：在运行 `podman-compose up -d` 之前，先完成[网络升级指南](../privacy-runtime-cell-network/guide.zh.md)的第 1 到 3 步。
 
    ```sh
    cd ~/runtime-cells/<cell>
