@@ -18,6 +18,12 @@ for c in ~/runtime-cells/*/; do [ -f "$c/compose.yaml" ] && (cd "$c" && podman-c
 podman ps --format '{{.Names}}  {{.Status}}'
 ```
 
+然后确认每个 Cell 网络仍然是 internal 的，每一行都必须以 `true` 结尾。单个 Cell 的完整检查见[手动安全检查](security-check.zh.md)。
+
+```sh
+for n in $(podman network ls --format '{{.Name}}' | grep '^net-'); do echo "$n $(podman network inspect "$n" --format '{{.Internal}}')"; done
+```
+
 ## 停止
 
 ```sh

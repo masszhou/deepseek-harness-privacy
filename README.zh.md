@@ -41,6 +41,7 @@ macOS host ── browser at 127.0.0.1:<DSH_PORT>
 | 了解挂载、用户和权限 | [持久化数据与权限](#persistent-data-and-permissions) |
 | 让 agent 安装工具 | [安装工具和插件](#install-tools-and-plugins) |
 | 检查 Cell 能访问什么 | [网络可达性](#network-reachability) |
+| 确认 Cell 是隔离的 | [手动安全检查](docs/runtime-cell/security-check.zh.md) |
 | 把 Cell 升级到新的 fork 版本 | [fork 版本](PRIVACY-FORK.md#releases)和[升级指南](docs/upgrade-guide/v0.2.3-alpha.2/) |
 
 <a id="privacy-patches"></a>
@@ -76,6 +77,7 @@ macOS 宿主机上的操作命令，每页一个主题：
 - [LiteLLM 网关](docs/runtime-cell/litellm.zh.md)：密钥、ChatGPT 登录、模型、virtual key 和测试。
 - [启动 Cell](docs/runtime-cell/cell.zh.md)：网络、服务、Cell 目录，以及 DSH 里的模型提供商。
 - [日常运维](docs/runtime-cell/operations.zh.md)：重启、日志、升级、更换 key、备份和故障排查。
+- [手动安全检查](docs/runtime-cell/security-check.zh.md)：按顺序检查宿主机访问、挂载、文件权限、网络和 key，并写明每一步的期望结果。
 
 下面各节说明同一套配置，以及每个部分的作用。
 

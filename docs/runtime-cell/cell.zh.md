@@ -4,6 +4,8 @@
 
 为一个项目启动一个 Cell，并接到 LiteLLM。前提是已完成[镜像构建](host-setup.zh.md#build-the-image)和 [LiteLLM 配置](litellm.zh.md)。每个项目换一个名字和端口，重复这些步骤。之后：[日常运维](operations.zh.md)。
 
+<a id="name-the-cell"></a>
+
 ## 给 Cell 起名
 
 在终端里设置这些变量，后面的命令都会用到。
@@ -72,6 +74,8 @@ podman-compose logs | grep 'dsh web: http'       # login URL with its token
 
 在 Mac 的浏览器里打开登录链接，选择 `/workspace` 作为工作区。
 
+<a id="connect-the-models"></a>
+
 ## 接入模型
 
 在 DSH 里打开 设置 → 模型 → 添加模型提供商 → 自定义模型 API。每种协议加一个提供商，API 密钥都填这个 Cell 的 virtual key。
@@ -85,13 +89,14 @@ podman-compose logs | grep 'dsh web: http'       # login URL with its token
 
 在 Cell 里 `127.0.0.1` 指的是 Cell 自己，要用 `litellm`。每个模型的 模型选项 → 推理等级 里只保留该模型支持的等级。DSH 把 key 存在 `state/.credentials.yaml`，agent 能读到它，所以每个 Cell 要用自己的 key。
 
+<a id="check-the-cell"></a>
+
 ## 检查 Cell
 
 ```sh
 C="${CELL_NAME}_dsh_1"
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/                 # 200
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://litellm:4000/health/liveliness       # 200
-podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://host.containers.internal:4000/       # 403
 ```
 
-最后一个请求访问的是 Mac 本机，会被出口代理拒绝。然后在 DSH 里用每个提供商的模型各发一条消息。
+Cell 经过出口代理访问 npm，直接访问 LiteLLM。在 DSH 里用每个提供商的模型各发一条消息。然后执行[手动安全检查](security-check.zh.md)，确认 Cell 与 Mac、局域网和 LiteLLM 的 secrets 隔离。

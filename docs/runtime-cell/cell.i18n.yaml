@@ -4,7 +4,7 @@
 #   pnpm run verify-translation-pairing --write docs/runtime-cell/cell.md
 /cheatsheet-start-a-cell:
   en: f3a7480363e6f2ce
-  zh: 9ed0e87b22caa3fb
+  zh: 1bdcffb3bb451bc0
 /cheatsheet-start-a-cell/name-the-cell:
   en: f8ab452dbf1be891
   zh: 5e083009434da79b
@@ -19,10 +19,10 @@
   zh: d46079e63782972a
 /cheatsheet-start-a-cell/create-and-start-the-cell:
   en: bb73870ed6e45af3
-  zh: 0e11df80b785c285
+  zh: 59356e09841f1f6d
 /cheatsheet-start-a-cell/connect-the-models:
   en: 9dda5b8ae9da029a
-  zh: bc51b953f633273b
+  zh: ec1299bc74cdca67
 /cheatsheet-start-a-cell/check-the-cell:
-  en: 82a3723c81229dbf
-  zh: a524085e7d8c467f
+  en: 9c7fff98fead9dae
+  zh: 236dd2a0bdbd4f0b

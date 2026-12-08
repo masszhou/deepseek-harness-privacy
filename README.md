@@ -39,6 +39,7 @@ macOS host ── browser at 127.0.0.1:<DSH_PORT>
 | Understand mounts, users, and access | [Persistent data and permissions](#persistent-data-and-permissions) |
 | Let the agent install tools | [Install tools and plugins](#install-tools-and-plugins) |
 | Check what a Cell can reach | [Network reachability](#network-reachability) |
+| Verify that a Cell is isolated | [Manual security check](docs/runtime-cell/security-check.md) |
 | Upgrade a Cell to a new fork release | [Fork releases](PRIVACY-FORK.md#releases) and the [upgrade guides](docs/upgrade-guide/v0.2.3-alpha.2/) |
 
 ### Privacy patches
@@ -68,6 +69,7 @@ Command sequences for a macOS host, one topic per page:
 - [LiteLLM gateway](docs/runtime-cell/litellm.md): secrets, ChatGPT sign-in, models, virtual keys, and tests.
 - [Start a Cell](docs/runtime-cell/cell.md): the network, the services, the Cell directory, and model providers in DSH.
 - [Daily operations](docs/runtime-cell/operations.md): restarts, logs, upgrades, key replacement, backups, and troubleshooting.
+- [Manual security check](docs/runtime-cell/security-check.md): ordered checks with expected results for host access, mounts, file permissions, the network, and keys.
 
 The sections below describe the same setup and what each part does.
 

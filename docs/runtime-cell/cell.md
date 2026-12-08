@@ -89,7 +89,6 @@ Inside a Cell, `127.0.0.1` is the Cell itself; use `litellm`. In each model's Mo
 C="${CELL_NAME}_dsh_1"
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/                 # 200
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://litellm:4000/health/liveliness       # 200
-podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://host.containers.internal:4000/       # 403
 ```
 
-The last request targets the Mac; the egress proxy refuses it. Then send a message in DSH with each provider's model.
+The Cell reaches npm through the egress proxy and LiteLLM directly. Send a message in DSH with each provider's model. Then run the [manual security check](security-check.md) to confirm that the Cell is isolated from the Mac, the LAN, and the LiteLLM secrets.

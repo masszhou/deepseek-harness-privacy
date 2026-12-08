@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for security-check.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/runtime-cell/security-check.md
+/checklist-manual-security-check:
+  en: 5fb3a8c6c8ed1a94
+  zh: 0f91a9f313b758dc
+/checklist-manual-security-check/1-set-the-variables:
+  en: 1e52cdf33ce90bd3
+  zh: 3d33fe0318ff2c0e
+/checklist-manual-security-check/2-podman-runs-rootless:
+  en: fbbf15cc44934c3f
+  zh: 0f96fbcde89a9de8
+/checklist-manual-security-check/3-the-web-ui-listens-on-loopback-only:
+  en: c479c65a3638e959
+  zh: 6b983fc7ef8b5f23
+/checklist-manual-security-check/4-the-cell-mounts-only-four-host-directories:
+  en: f454bd5659e2d266
+  zh: da30ebdbb163c6d3
+/checklist-manual-security-check/5-the-container-has-no-privileges:
+  en: cf3c931bc12ce3fa
+  zh: 84a8b12e44275c57
+/checklist-manual-security-check/6-the-cell-cannot-see-the-host:
+  en: 1119d624769c0d78
+  zh: fd450aa6afa57a68
+/checklist-manual-security-check/7-secret-files-on-the-mac-are-private:
+  en: b913bcce014a363d
+  zh: 9fac79cb562f2ffa
+/checklist-manual-security-check/8-the-cell-network-is-internal:
+  en: 09b427f5f8077cf0
+  zh: 6b438dc45c43977c
+/checklist-manual-security-check/9-the-proxy-reaches-the-internet-but-not-the-mac-or-the-lan:
+  en: 6326328741aa983b
+  zh: 34bc267e2b51860b
+/checklist-manual-security-check/10-the-cell-holds-only-virtual-keys:
+  en: 77969f69c0403a3a
+  zh: 0c2b01eeec90ca27
+/checklist-manual-security-check/what-the-check-does-not-cover:
+  en: 8a08ff9789372ba9
+  zh: 46ba5d61cd8c4843
