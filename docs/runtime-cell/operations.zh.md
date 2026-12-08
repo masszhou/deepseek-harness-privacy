@@ -2,7 +2,7 @@
 
 [English](operations.md) | 中文
 
-按[启动 Cell](cell.zh.md) 完成配置后，运行 Cell 常用的命令：启动和停止、日志、升级、key、备份和常见故障。
+按[启动 Cell](cell.zh.md) 完成配置后，运行 Cell 常用的命令：启动和停止、打开 Cell 的 Web UI、日志、升级、key、备份和常见故障。
 
 <a id="start-everything-after-a-restart"></a>
 
@@ -23,6 +23,27 @@ podman ps --format '{{.Names}}  {{.Status}}'
 ```sh
 for n in $(podman network ls --format '{{.Name}}' | grep '^net-'); do echo "$n $(podman network inspect "$n" --format '{{.Internal}}')"; done
 ```
+
+<a id="open-a-cells-web-ui"></a>
+
+## 打开某个 Cell 的 Web UI
+
+每个 Cell 在 `127.0.0.1` 上用自己的 `DSH_PORT` 提供 Web UI。列出所有 Cell 的地址：
+
+```sh
+for c in ~/runtime-cells/*/; do [ -f "$c/.env" ] && echo "$(basename "$c")  http://127.0.0.1:$(sed -n 's/^DSH_PORT=//p' "$c/.env")/"; done
+```
+
+在浏览器里打开某个 Cell 的地址，或者把它加入书签。浏览器对这个 Cell 的登录保持 30 天，Cell 重启后也仍然有效。登录一个 Cell 不会让其他 Cell 退出登录，所以每个 Cell 可以各开一个标签页同时使用。
+
+第一次打开、超过 30 天或换了浏览器时，页面会返回 `401`。这时用这个 Cell 当前进程的登录链接登录；链接里的令牌每次容器启动都会变。下面的命令在默认浏览器里打开它，不会把令牌打印出来：
+
+```sh
+CELL_NAME=project-a
+open "$(podman logs "${CELL_NAME}_dsh_1" 2>&1 | grep -o 'http://127\.0\.0\.1:[0-9]*/?token=[^ ]*' | tail -1)"
+```
+
+请用 `127.0.0.1`，不要用 `localhost`：浏览器对这两个名字分别保存登录状态。
 
 ## 停止
 
@@ -95,6 +116,7 @@ tar -czf "$B/cells.tgz" -C ~/runtime-cells .
 |---|---|
 | 刚启动时 `127.0.0.1:4000` 没有响应 | LiteLLM 大约需要一分钟；等 `/health/liveliness` 返回 200 |
 | Cell 解析不到 `litellm` 或 `egress-proxy` | 该服务的 `compose.yaml` 里缺少这个 Cell 的网络；加上后在那个目录运行 `podman-compose up -d` |
+| Cell 的 Web UI 返回 401 | 浏览器对这个地址没有有效的登录；重新[打开这个 Cell 的登录链接](#open-a-cells-web-ui) |
 | 代理返回 403 | 目标是私有地址、回环地址或宿主机；这是代理有意拒绝的 |
 | `git clone git@…` 失败 | Cell 里的 SSH 没有出网路由；改用 HTTPS remote |
 | 某个工具不走代理 | 让它读取 `HTTPS_PROXY`；Node 需要 `NODE_USE_ENV_PROXY=1`，curl 读小写的 `http_proxy` |

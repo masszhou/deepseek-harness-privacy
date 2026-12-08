@@ -2,7 +2,7 @@
 
 English | [中文](operations.zh.md)
 
-Commands for running Cells after the setup in [start a Cell](cell.md): starting and stopping, logs, upgrades, keys, backups, and common failures.
+Commands for running Cells after the setup in [start a Cell](cell.md): starting and stopping, opening a Cell's Web UI, logs, upgrades, keys, backups, and common failures.
 
 ## Start everything after a restart
 
@@ -21,6 +21,25 @@ Then check that every Cell network is still internal; each line must end in `tru
 ```sh
 for n in $(podman network ls --format '{{.Name}}' | grep '^net-'); do echo "$n $(podman network inspect "$n" --format '{{.Internal}}')"; done
 ```
+
+## Open a Cell's Web UI
+
+Each Cell serves its Web UI on its own `DSH_PORT` at `127.0.0.1`. List the address of every Cell:
+
+```sh
+for c in ~/runtime-cells/*/; do [ -f "$c/.env" ] && echo "$(basename "$c")  http://127.0.0.1:$(sed -n 's/^DSH_PORT=//p' "$c/.env")/"; done
+```
+
+Open a Cell's address in the browser, or bookmark it. The browser stays signed in to that Cell for 30 days, also after the Cell restarts. Signing in to one Cell keeps you signed in to the others, so each Cell can stay open in its own tab.
+
+The first time, after 30 days, or in another browser, the page answers `401`. Sign in with the login URL of that Cell's current process; the URL carries a token that changes each time the container starts. This command opens it in the default browser without printing the token:
+
+```sh
+CELL_NAME=project-a
+open "$(podman logs "${CELL_NAME}_dsh_1" 2>&1 | grep -o 'http://127\.0\.0\.1:[0-9]*/?token=[^ ]*' | tail -1)"
+```
+
+Use `127.0.0.1`, not `localhost`: the browser keeps separate sign-ins for the two names.
 
 ## Stop
 
@@ -89,6 +108,7 @@ The backup contains the master key and every Cell's virtual key; keep it outside
 |---|---|
 | `127.0.0.1:4000` does not answer right after a start | LiteLLM needs about a minute; wait for `/health/liveliness` to return 200 |
 | The Cell cannot resolve `litellm` or `egress-proxy` | The Cell's network is missing from that service's `compose.yaml`; add it and run `podman-compose up -d` there |
+| A Cell's Web UI answers 401 | The browser has no valid sign-in for that address; [open the Cell's login URL](#open-a-cells-web-ui) again |
 | The proxy answers 403 | The address is private, loopback, or the host; the proxy refuses it on purpose |
 | `git clone git@…` fails | SSH has no route out of the Cell; use an HTTPS remote |
 | A tool ignores the proxy | Configure it from `HTTPS_PROXY`; Node needs `NODE_USE_ENV_PROXY=1`, curl the lowercase `http_proxy` |

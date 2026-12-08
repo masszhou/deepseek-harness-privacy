@@ -72,7 +72,7 @@ cd "$CELL" && podman-compose up -d
 podman-compose logs | grep 'dsh web: http'       # login URL with its token
 ```
 
-在 Mac 的浏览器里打开登录链接，选择 `/workspace` 作为工作区。
+在 Mac 的浏览器里打开登录链接，选择 `/workspace` 作为工作区。之后再打开这个 Cell，见[打开某个 Cell 的 Web UI](operations.zh.md#open-a-cells-web-ui)。
 
 <a id="connect-the-models"></a>
 
