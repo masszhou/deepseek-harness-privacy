@@ -3,11 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/runtime-cell/operations.md
 /cheatsheet-daily-operations:
-  en: 75d816346d5f5515
-  zh: f73f4f09c290da41
+  en: 5928b73e265a4130
+  zh: 0891901f258a50bf
 /cheatsheet-daily-operations/start-everything-after-a-restart:
   en: 3fb242d4102a659d
-  zh: 0b180bf855c58903
+  zh: 79156ea87c293836
+/cheatsheet-daily-operations/open-a-cell-s-web-ui:
+  en: 43df0cefc46ffa70
+  zh: 9a2f8ade2cd2b6bc
 /cheatsheet-daily-operations/stop:
   en: 93e6a28f895cd59a
   zh: 4cb67d26c0b73cf0
@@ -27,5 +30,5 @@
   en: 40a242f3bf03c9a5
   zh: ad857710b5687753
 /cheatsheet-daily-operations/troubleshooting:
-  en: a0f68327c8dfeb91
-  zh: 86c0d394b808825f
+  en: 7c061d97aa78534c
+  zh: 186644e9e37aa2f2

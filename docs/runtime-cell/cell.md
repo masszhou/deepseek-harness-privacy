@@ -68,7 +68,7 @@ cd "$CELL" && podman-compose up -d
 podman-compose logs | grep 'dsh web: http'       # login URL with its token
 ```
 
-Open the login URL in a browser on the Mac and choose `/workspace` as the workspace.
+Open the login URL in a browser on the Mac and choose `/workspace` as the workspace. To open the Cell later, see [open a Cell's Web UI](operations.md#open-a-cells-web-ui).
 
 ## Connect the models
 
