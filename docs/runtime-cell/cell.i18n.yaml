@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for cell.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/runtime-cell/cell.md
+/cheatsheet-start-a-cell:
+  en: f3a7480363e6f2ce
+  zh: 9ed0e87b22caa3fb
+/cheatsheet-start-a-cell/name-the-cell:
+  en: f8ab452dbf1be891
+  zh: 5e083009434da79b
+/cheatsheet-start-a-cell/create-the-network:
+  en: 44526479fe9b3018
+  zh: e911b7c4016b4445
+/cheatsheet-start-a-cell/add-the-network-to-both-services:
+  en: 87a0eff8f109b121
+  zh: 5fd944b92f7a672e
+/cheatsheet-start-a-cell/start-the-services:
+  en: 4895c7701a2dfe33
+  zh: d46079e63782972a
+/cheatsheet-start-a-cell/create-and-start-the-cell:
+  en: bb73870ed6e45af3
+  zh: 0e11df80b785c285
+/cheatsheet-start-a-cell/connect-the-models:
+  en: 9dda5b8ae9da029a
+  zh: bc51b953f633273b
+/cheatsheet-start-a-cell/check-the-cell:
+  en: 82a3723c81229dbf
+  zh: a524085e7d8c467f

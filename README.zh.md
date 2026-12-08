@@ -31,6 +31,19 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 DSH Runtime Cell 通过 rootless Podman 运行此分支的 Web UI。每个 Cell 给 agent 提供一个项目目录，以及独立的主目录、DSH 状态和缓存。两个共享服务为所有 Cell 服务：[LiteLLM](container/services/litellm/compose.yaml) 用每个 Cell 自己的 virtual key 处理模型请求，[出口代理](container/services/egress-proxy/compose.yaml) 只把网络请求转发到公网地址。使用 [Compose 模板](container/runtime-cell/compose.yaml) 创建 Cell。
 
+<a id="cheatsheets"></a>
+
+### 速查
+
+macOS 宿主机上的操作命令，每页一个主题：
+
+- [宿主机准备与镜像构建](docs/runtime-cell/host-setup.zh.md)：Podman、目录结构、fork 版本和镜像版本。
+- [LiteLLM 网关](docs/runtime-cell/litellm.zh.md)：密钥、ChatGPT 登录、模型、virtual key 和测试。
+- [启动 Cell](docs/runtime-cell/cell.zh.md)：网络、服务、Cell 目录，以及 DSH 里的模型提供商。
+- [日常运维](docs/runtime-cell/operations.zh.md)：重启、日志、升级、更换 key、备份和故障排查。
+
+下面各节说明同一套配置，以及每个部分的作用。
+
 <a id="build-the-image"></a>
 
 ### 构建镜像
