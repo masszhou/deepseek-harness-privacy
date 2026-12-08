@@ -12,7 +12,38 @@ Community, contribution, and citation information lives in the [upstream reposit
 
 ## Privacy fork
 
-This repository is a privacy fork of DeepSeek Harness. The privacy patches disable nine bundle rows. See [PRIVACY-FORK.md](PRIVACY-FORK.md) for the full inventory, verification commands, and the upstream-merge checklist.
+This repository is a privacy fork of DeepSeek Harness for running the DSH Web UI as a **Runtime Cell**: one container per project, in which the agent works with full access while the host, the LAN, and the real model credentials stay outside. The fork adds two things to upstream: privacy patches that remove data uploads, and container templates that run each project in its own Cell. It follows upstream releases every one to two months; [the sync reports](docs/fork-sync/README.md) record each evaluated release.
+
+### Runtime Cell architecture
+
+```text
+macOS host ── browser at 127.0.0.1:<DSH_PORT>
+└─ rootless Podman VM
+   ├─ Cell project-a ──┐ internal network net-project-a, no route out
+   │  /workspace, home, state, cache
+   ├─ Cell project-b ──┤ internal network net-project-b
+   ├─ LiteLLM ─────────┼─> model providers; holds the real keys
+   │  └─ PostgreSQL    │   virtual keys and usage
+   └─ egress proxy ────┴─> public internet only
+```
+
+- **Files stay outside.** A Cell mounts only its project directory and its own home, state, and cache. It runs rootless, without capabilities, and without the host home, host credentials, or container sockets.
+- **Credentials stay outside.** Provider API keys and the ChatGPT sign-in stay in LiteLLM. Each Cell holds one revocable virtual key that can call model routes only.
+- **The network stays outside.** A Cell's internal network reaches only LiteLLM and the egress proxy. The proxy forwards to public addresses and refuses the host, the LAN, and other Cells.
+- **The agent is free inside.** DSH runs with Full access; the agent installs tools and plugins with npm, pnpm, uv, or mise, and they persist in the Cell.
+- **What remains.** Anything a Cell can read, including its virtual key, can leave through the internet; keep data that must not leave out of the Cell.
+
+| To | Read |
+|---|---|
+| Set up a host and start a Cell | [Cheatsheets](#cheatsheets) |
+| Understand mounts, users, and access | [Persistent data and permissions](#persistent-data-and-permissions) |
+| Let the agent install tools | [Install tools and plugins](#install-tools-and-plugins) |
+| Check what a Cell can reach | [Network reachability](#network-reachability) |
+| Upgrade a Cell to a new fork release | [Fork releases](PRIVACY-FORK.md#releases) and the [upgrade guides](docs/upgrade-guide/v0.2.3-alpha.2/) |
+
+### Privacy patches
+
+The privacy patches disable nine bundle rows. See [PRIVACY-FORK.md](PRIVACY-FORK.md) for the full inventory, verification commands, and the upstream-merge checklist.
 
 - **No conversation upload after feedback.** Upstream uploads the complete Session log to a DeepSeek collector when a user clicks Like or Dislike or sends `/feedback`, for every model provider. This fork never loads that uploader.
 - **No feedback entry points.** The Like and Dislike buttons, the feedback dialog, and the `/feedback` command are absent from the Web UI.
@@ -27,7 +58,7 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 ## Run
 
-A DSH Runtime Cell runs the Web UI from this fork under rootless Podman. Each Cell gives the agent one project directory and its own home, DSH state, and cache. Two shared services serve every Cell: [LiteLLM](container/services/litellm/compose.yaml) handles model requests with a per-Cell virtual key, and [the egress proxy](container/services/egress-proxy/compose.yaml) forwards web traffic to public addresses only. Use [the Compose template](container/runtime-cell/compose.yaml) to create a Cell.
+These steps build the [Runtime Cell architecture](#runtime-cell-architecture) under rootless Podman. [The Compose template](container/runtime-cell/compose.yaml) creates a Cell; [LiteLLM](container/services/litellm/compose.yaml) and [the egress proxy](container/services/egress-proxy/compose.yaml) are the services that every Cell shares.
 
 ### Cheatsheets
 

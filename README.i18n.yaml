@@ -6,14 +6,20 @@
   en: d6bb4ce85c1c2ff6
   zh: f0ab79321f7d411b
 /deepseek-harness/privacy-fork:
-  en: f374ed7be5956ce0
-  zh: 4349221d1b4d6b51
+  en: 28eda0142d3ac836
+  zh: ed2b76509b68f562
+/deepseek-harness/privacy-fork/runtime-cell-architecture:
+  en: 2f38cd5e91dda00f
+  zh: f22c52faee342cd3
+/deepseek-harness/privacy-fork/privacy-patches:
+  en: 2a8f744a18fcc216
+  zh: cd5357955f4b9e20
 /deepseek-harness/developer-preview:
   en: 4ef4d8a71ac143f0
   zh: 1bfc3149ba8e5543
 /deepseek-harness/run:
-  en: 3657f8f100ddb714
-  zh: c3a058467b989c62
+  en: 27b2e347ee7bbfa5
+  zh: 89c564bf6a423a7c
 /deepseek-harness/run/cheatsheets:
   en: 469eba8c764f6fed
   zh: 7b778f91f816ef6a
@@ -25,10 +31,10 @@
   zh: 4b7dc66d11fb209f
 /deepseek-harness/run/start-a-cell:
   en: 8cebee207ef007ed
-  zh: 3d798d275a81faa9
+  zh: 95d21272f3b4b701
 /deepseek-harness/run/persistent-data-and-permissions:
   en: 6eaf674126ec498a
-  zh: bd987f86d9e2b18d
+  zh: 71d039edb847cf8f
 /deepseek-harness/run/install-tools-and-plugins:
   en: 5500ff74ac813526
   zh: 446fef905fd2929c
