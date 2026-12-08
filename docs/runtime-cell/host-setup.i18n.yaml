@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for host-setup.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/runtime-cell/host-setup.md
+/cheatsheet-host-setup-and-image-build:
+  en: 0e355fcdcebae74d
+  zh: 786997606b81717d
+/cheatsheet-host-setup-and-image-build/folder-layout:
+  en: 13e14a4b9884c7d9
+  zh: 3f9bd659b2c46c0f
+/cheatsheet-host-setup-and-image-build/install-and-start-podman:
+  en: b0151b98bc6cc802
+  zh: 3b7864f21718918e
+/cheatsheet-host-setup-and-image-build/get-the-fork:
+  en: 19bbacd7442bac51
+  zh: 89f505317ead19c1
+/cheatsheet-host-setup-and-image-build/build-the-image:
+  en: 8e75a2d3e0eee9f8
+  zh: e82fdd6c48d5635a
+/cheatsheet-host-setup-and-image-build/check-which-version-runs:
+  en: f3da5b85f5d6a080
+  zh: fbe48aa62f15caba

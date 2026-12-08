@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for operations.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/runtime-cell/operations.md
+/cheatsheet-daily-operations:
+  en: 75d816346d5f5515
+  zh: f73f4f09c290da41
+/cheatsheet-daily-operations/start-everything-after-a-restart:
+  en: d65cf505856412cb
+  zh: e1b276f2dc030e9e
+/cheatsheet-daily-operations/stop:
+  en: 93e6a28f895cd59a
+  zh: 4cb67d26c0b73cf0
+/cheatsheet-daily-operations/logs:
+  en: c8d9d134a246c050
+  zh: 5fa2568600e8a04b
+/cheatsheet-daily-operations/upgrade-the-fork:
+  en: a76c6116bb4d31ac
+  zh: a41ee0e11176454a
+/cheatsheet-daily-operations/change-models-or-litellm-secrets:
+  en: e26abdb3bb448605
+  zh: 4a634571538e9e34
+/cheatsheet-daily-operations/replace-a-virtual-key:
+  en: e9aff57a861f4e0e
+  zh: 35caed475777906a
+/cheatsheet-daily-operations/back-up:
+  en: 40a242f3bf03c9a5
+  zh: ad857710b5687753
+/cheatsheet-daily-operations/troubleshooting:
+  en: a0f68327c8dfeb91
+  zh: 86c0d394b808825f

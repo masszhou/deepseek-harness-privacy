@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for litellm.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/runtime-cell/litellm.md
+/cheatsheet-litellm-gateway:
+  en: 0036c2391f9d2e4f
+  zh: 02d59f136bcfb9dd
+/cheatsheet-litellm-gateway/copy-the-service-files:
+  en: bb3e63edc03e2df4
+  zh: a0f1b4a424a0cc09
+/cheatsheet-litellm-gateway/fill-in-the-secrets:
+  en: 7b3517b10510169b
+  zh: bf92a606687756aa
+/cheatsheet-litellm-gateway/sign-in-to-chatgpt:
+  en: 788228844af10bb3
+  zh: 5e549d4e75ba1df6
+/cheatsheet-litellm-gateway/choose-the-models:
+  en: e9e0015e707b3fcb
+  zh: 9431ac9c548287fa
+/cheatsheet-litellm-gateway/create-a-virtual-key-for-a-cell:
+  en: 7c60c0c256c5b950
+  zh: b129ef60f76fce80
+/cheatsheet-litellm-gateway/test-from-the-mac:
+  en: 8b1903aa665be61b
+  zh: ed794af4231e0b0c

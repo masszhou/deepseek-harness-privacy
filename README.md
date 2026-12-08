@@ -29,6 +29,17 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 A DSH Runtime Cell runs the Web UI from this fork under rootless Podman. Each Cell gives the agent one project directory and its own home, DSH state, and cache. Two shared services serve every Cell: [LiteLLM](container/services/litellm/compose.yaml) handles model requests with a per-Cell virtual key, and [the egress proxy](container/services/egress-proxy/compose.yaml) forwards web traffic to public addresses only. Use [the Compose template](container/runtime-cell/compose.yaml) to create a Cell.
 
+### Cheatsheets
+
+Command sequences for a macOS host, one topic per page:
+
+- [Host setup and image build](docs/runtime-cell/host-setup.md): Podman, the folder layout, fork releases, and image versions.
+- [LiteLLM gateway](docs/runtime-cell/litellm.md): secrets, ChatGPT sign-in, models, virtual keys, and tests.
+- [Start a Cell](docs/runtime-cell/cell.md): the network, the services, the Cell directory, and model providers in DSH.
+- [Daily operations](docs/runtime-cell/operations.md): restarts, logs, upgrades, key replacement, backups, and troubleshooting.
+
+The sections below describe the same setup and what each part does.
+
 ### Build the image
 
 Install rootless Podman and `podman-compose`. On macOS, start the Podman machine before building or starting a Cell. Run these commands in the fork checkout.
