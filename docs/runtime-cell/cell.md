@@ -85,8 +85,20 @@ Inside a Cell, `127.0.0.1` is the Cell itself; use `litellm`. In each model's Mo
 
 ## Check the Cell
 
+Check that the Cell joins only its own network and that the network is internal:
+
 ```sh
 C="${CELL_NAME}_dsh_1"
+podman inspect "$C" --format '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}'     # net-<CELL_NAME> only
+podman network inspect "net-$CELL_NAME" --format '{{.Internal}}'                                # true
+podman exec "$C" curl --noproxy '*' -s -m 5 -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/   # 000
+```
+
+The last request skips the egress proxy, so it must fail with `000`. If it prints `200`, the Cell has a direct route out and bypasses the proxy: stop the Cell, remove the network, and create it again with `--internal`.
+
+Then check what the Cell reaches through the proxy:
+
+```sh
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/                 # 200
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://litellm:4000/health/liveliness       # 200
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://host.containers.internal:4000/       # 403

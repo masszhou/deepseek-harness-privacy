@@ -85,10 +85,24 @@ podman-compose logs | grep 'dsh web: http'       # login URL with its token
 
 在 Cell 里 `127.0.0.1` 指的是 Cell 自己，要用 `litellm`。每个模型的 模型选项 → 推理等级 里只保留该模型支持的等级。DSH 把 key 存在 `state/.credentials.yaml`，agent 能读到它，所以每个 Cell 要用自己的 key。
 
+<a id="check-the-cell"></a>
+
 ## 检查 Cell
+
+确认 Cell 只加入了自己的网络，并且这个网络是 internal 的：
 
 ```sh
 C="${CELL_NAME}_dsh_1"
+podman inspect "$C" --format '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}'     # net-<CELL_NAME> only
+podman network inspect "net-$CELL_NAME" --format '{{.Internal}}'                                # true
+podman exec "$C" curl --noproxy '*' -s -m 5 -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/   # 000
+```
+
+最后一个请求绕过出口代理，必须以 `000` 失败。如果输出 `200`，说明 Cell 有直接出网的路由，可以绕过代理：停掉 Cell，删除这个网络，再用 `--internal` 重新创建。
+
+然后检查 Cell 经过代理能访问到什么：
+
+```sh
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/                 # 200
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://litellm:4000/health/liveliness       # 200
 podman exec "$C" curl -s -o /dev/null -w '%{http_code}\n' http://host.containers.internal:4000/       # 403

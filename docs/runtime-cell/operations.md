@@ -16,6 +16,12 @@ for c in ~/runtime-cells/*/; do [ -f "$c/compose.yaml" ] && (cd "$c" && podman-c
 podman ps --format '{{.Names}}  {{.Status}}'
 ```
 
+Then check that every Cell network is still internal; each line must end in `true`. [Check the Cell](cell.md#check-the-cell) lists the full checks for one Cell.
+
+```sh
+for n in $(podman network ls --format '{{.Name}}' | grep '^net-'); do echo "$n $(podman network inspect "$n" --format '{{.Internal}}')"; done
+```
+
 ## Stop
 
 ```sh
