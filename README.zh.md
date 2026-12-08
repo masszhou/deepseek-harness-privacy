@@ -12,7 +12,42 @@ DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的�
 
 ## 隐私分支
 
-本仓库是 DeepSeek Harness 的隐私分支。隐私补丁禁用了九个 bundle 条目。完整清单、验证命令和合并上游后的检查步骤见 [PRIVACY-FORK.md](PRIVACY-FORK.md)。
+本仓库是 DeepSeek Harness 的隐私分支，用来把 DSH Web UI 作为 **Runtime Cell** 运行：每个项目一个容器，agent 在容器里拥有完全的权限，而宿主机、局域网和真实的模型凭证都在容器之外。本分支在上游之上增加两部分：去掉数据上传的隐私补丁，以及让每个项目运行在独立 Cell 中的容器模板。本分支每一到两个月跟进一次上游版本；[同步报告](docs/fork-sync/README.zh.md)记录了每个评估过的版本。
+
+<a id="runtime-cell-architecture"></a>
+
+### Runtime Cell 架构
+
+```text
+macOS host ── browser at 127.0.0.1:<DSH_PORT>
+└─ rootless Podman VM
+   ├─ Cell project-a ──┐ internal network net-project-a, no route out
+   │  /workspace, home, state, cache
+   ├─ Cell project-b ──┤ internal network net-project-b
+   ├─ LiteLLM ─────────┼─> model providers; holds the real keys
+   │  └─ PostgreSQL    │   virtual keys and usage
+   └─ egress proxy ────┴─> public internet only
+```
+
+- **文件留在外面。** Cell 只挂载它的项目目录和它自己的主目录、状态和缓存。它以 rootless 方式运行，没有任何 capability，也挂载不到宿主机主目录、宿主机凭证或容器 socket。
+- **凭证留在外面。** 模型服务商的 API key 和 ChatGPT 登录都只在 LiteLLM 里。每个 Cell 只持有一个可撤销、只能调用模型接口的 virtual key。
+- **网络留在外面。** Cell 的 internal 网络只能访问 LiteLLM 和出口代理。代理只转发到公网地址，拒绝访问宿主机、局域网和其他 Cell。
+- **里面的 agent 是自由的。** DSH 以 Full access 运行；agent 用 npm、pnpm、uv 或 mise 安装工具和插件，这些安装会保留在 Cell 里。
+- **剩余风险。** Cell 能读到的任何内容，包括它的 virtual key，都可能经互联网发出；不能外传的数据不要放进 Cell。
+
+| 想要 | 阅读 |
+|---|---|
+| 准备宿主机并启动 Cell | [速查](#cheatsheets) |
+| 了解挂载、用户和权限 | [持久化数据与权限](#persistent-data-and-permissions) |
+| 让 agent 安装工具 | [安装工具和插件](#install-tools-and-plugins) |
+| 检查 Cell 能访问什么 | [网络可达性](#network-reachability) |
+| 把 Cell 升级到新的 fork 版本 | [fork 版本](PRIVACY-FORK.md#releases)和[升级指南](docs/upgrade-guide/v0.2.3-alpha.2/) |
+
+<a id="privacy-patches"></a>
+
+### 隐私补丁
+
+隐私补丁禁用了九个 bundle 条目。完整清单、验证命令和合并上游后的检查步骤见 [PRIVACY-FORK.md](PRIVACY-FORK.md)。
 
 - **反馈后不上传对话。** 上游在用户点击 Like、Dislike 或发送 `/feedback` 时，会把完整 Session log 上传到 DeepSeek 的收集端，且与模型 provider 无关。本分支不加载这个上传器。
 - **没有反馈入口。** Web UI 中没有 Like 和 Dislike 按钮、反馈对话框以及 `/feedback` 命令。
@@ -29,7 +64,7 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 ## 运行
 
-DSH Runtime Cell 通过 rootless Podman 运行此分支的 Web UI。每个 Cell 给 agent 提供一个项目目录，以及独立的主目录、DSH 状态和缓存。两个共享服务为所有 Cell 服务：[LiteLLM](container/services/litellm/compose.yaml) 用每个 Cell 自己的 virtual key 处理模型请求，[出口代理](container/services/egress-proxy/compose.yaml) 只把网络请求转发到公网地址。使用 [Compose 模板](container/runtime-cell/compose.yaml) 创建 Cell。
+以下步骤在 rootless Podman 上搭建 [Runtime Cell 架构](#runtime-cell-architecture)。[Compose 模板](container/runtime-cell/compose.yaml)用来创建 Cell；[LiteLLM](container/services/litellm/compose.yaml) 和[出口代理](container/services/egress-proxy/compose.yaml)是所有 Cell 共用的服务。
 
 <a id="cheatsheets"></a>
 
@@ -99,6 +134,8 @@ cd "$CELL" && podman-compose up -d && podman-compose logs
 
 LiteLLM 启动需要大约一分钟；就绪后 `curl http://127.0.0.1:4000/health/liveliness` 返回 HTTP 200。用 master key 在 LiteLLM 管理界面 `http://127.0.0.1:4000/ui` 中为该 Cell 创建一个 virtual key。在宿主机浏览器中打开 Cell 日志里的登录链接，选择 `/workspace` 作为工作区，并用这个 virtual key 把 LiteLLM 添加为模型 provider：OpenAI Responses 模型的 base URL 是 `http://litellm:4000/v1`，Anthropic Messages 模型的是 `http://litellm:4000`。`podman-compose down` 停止并移除容器。再次运行 `podman-compose up -d` 会用原有的绑定挂载重新创建容器。
 
+<a id="persistent-data-and-permissions"></a>
+
 ### 持久化数据与权限
 
 | 宿主机目录 | 容器路径 | 内容 |
@@ -113,6 +150,8 @@ LiteLLM 启动需要大约一分钟；就绪后 `curl http://127.0.0.1:4000/heal
 DSH Web 和 agent 的命令均由 `node`（UID 1000）运行。模板将宿主机用户映射为 `node`，丢弃所有 capability，设置 `no-new-privileges`，并把 `/tmp` 挂载为 tmpfs。Cell 只从宿主机挂载上表中的四个目录。将宿主机凭据、宿主机主目录以及 Podman 和 Docker socket 放在这些目录之外。
 
 新建的 DSH 会话在 Cell 内默认使用 **完全权限**（`danger-full-access`，审批策略为 `never`）。可在输入框的访问模式控件中查看。Agent 可以修改其用户有权写入的所有挂载文件，也可以读取 `.credentials.yaml` 中的 Cell API key。提示词或插件可以将这些数据发送到任何可访问的服务。请按各 Cell 的用途限制凭据授权。
+
+<a id="install-tools-and-plugins"></a>
 
 ### 安装工具和插件
 
