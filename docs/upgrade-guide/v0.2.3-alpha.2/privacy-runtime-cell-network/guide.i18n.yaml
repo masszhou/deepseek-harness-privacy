@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.3-alpha.2/privacy-runtime-cell-network/guide.md
+/:
+  en: fb46a98da1cd494e
+  zh: bad174b4222a0300
+/runtime-cells-use-an-internal-network-an-egress-proxy-and-litellm:
+  en: 6a0061b17e81b0d2
+  zh: dd9c5401ebcbf857
+/runtime-cells-use-an-internal-network-an-egress-proxy-and-litellm/change:
+  en: 355a73bf752faf0f
+  zh: 4fff2ee86418b29a
+/runtime-cells-use-an-internal-network-an-egress-proxy-and-litellm/migration:
+  en: f970a15b8c2a193b
+  zh: 467093a67478cc57

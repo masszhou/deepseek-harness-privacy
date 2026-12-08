@@ -2,10 +2,15 @@
 # and a private home, state, and cache directory beside this file. README.md#start-a-cell
 # describes the layout and the data and credential locations.
 #
+# The Cell joins only its own internal network, which has no route out. On it, LiteLLM serves
+# models and the egress proxy forwards HTTP and HTTPS to public addresses, so the Cell can reach
+# the internet but not the host, the LAN, or another Cell (README.md#network-reachability).
+#
 # Copy this file to ~/runtime-cells/<cell>/compose.yaml and create ./home, ./state, and ./cache.
 # Put the cell's settings in ./.env next to it:
 #   PROJECT_DIR=/home/<user>/devel/<project>   # host directory the agent may change
 #   DSH_PORT=3080                              # host port; unique per running cell
+#   CELL_NETWORK=net-<cell>                    # created with `podman network create --internal`
 # Build the image as localhost/dsh-privacy (README.md#build-the-image), then run
 # `podman-compose up -d` and open the login URL from `podman-compose logs`.
 
@@ -16,9 +21,17 @@ services:
     # Maps your host user to the image's `node` user (uid 1000), so files written in the
     # project and in ./home, ./state, and ./cache stay owned by you.
     userns_mode: keep-id:uid=1000,gid=1000
-    network_mode: pasta
     environment:
       DSH_PUBLIC_URL: http://127.0.0.1:${DSH_PORT:-3080}/
+      # Outbound HTTP and HTTPS go through the egress proxy; LiteLLM is reached directly.
+      # curl reads only the lowercase http_proxy; NODE_USE_ENV_PROXY makes Node's fetch use them.
+      HTTP_PROXY: http://egress-proxy:3128
+      HTTPS_PROXY: http://egress-proxy:3128
+      http_proxy: http://egress-proxy:3128
+      https_proxy: http://egress-proxy:3128
+      NO_PROXY: litellm,localhost,127.0.0.1
+      no_proxy: litellm,localhost,127.0.0.1
+      NODE_USE_ENV_PROXY: "1"
     ports:
       - 127.0.0.1:${DSH_PORT:-3080}:3080
     volumes:
@@ -32,6 +45,13 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    networks:
+      - cell
+
+networks:
+  cell:
+    external: true
+    name: ${CELL_NETWORK:?set CELL_NETWORK in .env}
 
 # podman-compose otherwise puts the service in a pod, which rejects userns_mode.
 x-podman:

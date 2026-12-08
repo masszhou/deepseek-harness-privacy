@@ -29,13 +29,13 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 ## 运行
 
-DSH Runtime Cell 通过 rootless Podman 运行此分支的 Web UI。每个 Cell 给 agent 提供一个项目目录，以及独立的主目录、DSH 状态和缓存。使用 [Compose 模板](container/runtime-cell/compose.yaml) 创建 Cell。
+DSH Runtime Cell 通过 rootless Podman 运行此分支的 Web UI。每个 Cell 给 agent 提供一个项目目录，以及独立的主目录、DSH 状态和缓存。两个共享服务为所有 Cell 服务：[LiteLLM](container/services/litellm/compose.yaml) 用每个 Cell 自己的 virtual key 处理模型请求，[出口代理](container/services/egress-proxy/compose.yaml) 只把网络请求转发到公网地址。使用 [Compose 模板](container/runtime-cell/compose.yaml) 创建 Cell。
 
 <a id="build-the-image"></a>
 
 ### 构建镜像
 
-安装支持 `pasta` 网络的 rootless Podman 和 `podman-compose`。在 macOS 上，先启动 Podman machine，再构建或启动 Cell。在分支的检出目录中执行以下命令。
+安装 rootless Podman 和 `podman-compose`。在 macOS 上，先启动 Podman machine，再构建或启动 Cell。在分支的检出目录中执行以下命令。
 
 ```sh
 podman info --format '{{.Host.Security.Rootless}}'
@@ -44,22 +44,47 @@ podman build --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" -t local
 
 第一条命令应输出 `true`。镜像从检出的源代码构建 DSH 并运行构建产物。宿主机只需安装容器工具。
 
+<a id="prepare-the-services"></a>
+
+### 准备服务
+
+从分支的检出目录中复制这两个服务，只需一次，然后填写 LiteLLM 的模型列表和密钥。
+
+```sh
+mkdir -p ~/runtime-services
+cp -R container/services/litellm container/services/egress-proxy ~/runtime-services/
+cd ~/runtime-services/litellm
+cp config.example.yaml config.yaml
+cp secrets/proxy.env.example secrets/proxy.env && cp secrets/db.env.example secrets/db.env && chmod 600 secrets/*.env
+podman volume create litellm-chatgpt-auth
+```
+
+编辑 `config.yaml` 和两个 `secrets/*.env` 文件。服务和第一个 Cell 一起启动。`secrets/` 中的密钥只留在宿主机上；Cell 只拿到它自己的 virtual key。
+
 <a id="start-a-cell"></a>
 
 ### 启动 Cell
 
-选择一个允许 agent 修改的现有项目目录。为每个 Cell 分配单独的目录和 `DSH_PORT`。在分支的检出目录中执行以下命令。
+选择一个允许 agent 修改的现有项目目录。为每个 Cell 分配单独的目录、`DSH_PORT` 和 internal 网络。在分支的检出目录中执行以下命令。
 
 ```sh
 PROJECT=~/devel/project-a
 CELL=~/runtime-cells/project-a
+podman network create --internal net-project-a
 mkdir -p "$CELL/home" "$CELL/state" "$CELL/cache"
 cp container/runtime-cell/compose.yaml "$CELL/"
-printf 'PROJECT_DIR=%s\nDSH_PORT=3080\n' "$PROJECT" > "$CELL/.env"
+printf 'PROJECT_DIR=%s\nDSH_PORT=3080\nCELL_NETWORK=net-project-a\n' "$PROJECT" > "$CELL/.env"
+```
+
+参照 `~/runtime-services/litellm/compose.yaml` 和 `~/runtime-services/egress-proxy/compose.yaml` 中的 `project-a` 条目，把该 Cell 的网络加到两个文件的 `networks:` 下。然后启动或更新服务，再启动 Cell。对运行中的服务执行 `podman-compose up -d`，会把它接入新列出的网络。
+
+```sh
+(cd ~/runtime-services/litellm && podman-compose up -d)
+(cd ~/runtime-services/egress-proxy && podman-compose up -d)
 cd "$CELL" && podman-compose up -d && podman-compose logs
 ```
 
-在宿主机浏览器中打开日志里的登录链接。在 Web UI 中选择 `/workspace` 作为工作区，并添加此 Cell 专用的 API key。`podman-compose down` 停止并移除容器。再次运行 `podman-compose up -d` 会用原有的绑定挂载重新创建容器。
+用 master key 在 LiteLLM 管理界面 `http://127.0.0.1:4000/ui` 中为该 Cell 创建一个 virtual key。在宿主机浏览器中打开 Cell 日志里的登录链接，选择 `/workspace` 作为工作区，并用这个 virtual key 把 LiteLLM 添加为模型 provider：OpenAI Responses 模型的 base URL 是 `http://litellm:4000/v1`，Anthropic Messages 模型的是 `http://litellm:4000`。`podman-compose down` 停止并移除容器。再次运行 `podman-compose up -d` 会用原有的绑定挂载重新创建容器。
 
 ### 持久化数据与权限
 
@@ -87,21 +112,36 @@ mise use -g jq@1.8.1 && jq --version
 
 在 Web UI 的插件面板中添加 DSH bundle。插件管理器调用 pnpm，并将安装内容保存在 `DSH_HOME` 下。重新创建容器后，工具和插件仍然可用。安装前请审查软件包，因为它们以 Cell 用户的权限运行。
 
+<a id="network-reachability"></a>
+
 ### 网络可达性
 
-模板只在宿主机的 loopback 地址上发布 Web UI。Cell 使用自己的 `pasta` 网络命名空间，可通过宿主机网络访问公网。宿主服务和其他 Cell 是否可达，还取决于 Podman 平台和宿主机网络配置。
+模板只在宿主机的 loopback 地址上发布 Web UI。Cell 只接入自己的 internal 网络，该网络没有出口路由。在这个网络上，LiteLLM 提供模型服务，出口代理转发 HTTP 和 HTTPS 请求。代理在解析域名后拒绝所有私有、loopback、link-local 和 Podman 宿主机地址，所以 Cell 能访问公网，但访问不到宿主机、局域网和其他 Cell。模板设置了 `HTTP_PROXY`、`HTTPS_PROXY` 及其小写形式、`NO_PROXY=litellm` 和 `NODE_USE_ENV_PROXY=1`，npm、pnpm、uv、mise、Git、curl 和 DSH 都会遵循。其他协议（例如通过 SSH 使用 Git）没有路由；请使用 HTTPS 远程地址。
 
-下表来自 macOS 上使用 Podman 6.2.1 的 rootless Linux 虚拟机运行的两个 Cell。宿主机别名或路由允许时，Cell 可以访问宿主服务和其他已发布的端口。
+在 Cell 网络上启动 Cell 之前，先确认该网络是 internal 的；没有 `--internal` 时，Cell 会绕过代理，直接访问宿主机。
+
+```sh
+podman network inspect net-project-a --format '{{.Internal}}'
+```
+
+该命令应输出 `true`。代理日志列出每个被转发和被拒绝的请求：
+
+```sh
+podman exec service-egress-proxy_egress-proxy_1 pebble logs squid
+```
+
+下表来自 macOS 上使用 Podman 6.2.1 的 rootless Linux 虚拟机、按这些模板运行的两个 Cell。
 
 | 测试连接 | 结果 |
 |---|---|
 | macOS loopback → 各 Cell 发布的 Web UI | 到达 DSH 的认证入口 |
-| macOS 局域网地址 → 发布的 Web UI | 连接失败 |
-| Cell → 公网 npm registry 和 PyPI | HTTPS 成功 |
-| Cell → 通过 `host.containers.internal` 访问 macOS loopback 测试服务 | HTTP 成功 |
-| Cell → 通过别名或虚拟机地址访问 Linux 虚拟机 loopback 测试服务 | 连接失败 |
-| Cell → 通过对端报告的地址访问另一个 Cell 的未发布监听端口 | 连接失败 |
-| Cell → 通过 `host.containers.internal` 访问另一个 Cell 发布的 Web 端口 | 到达 HTTP 监听服务 |
+| Cell → npm registry、PyPI、GitHub、纯 HTTP 网站 | 经代理成功 |
+| Cell → `npm install -g`、`pnpm add -g`、`uv tool install`、`uv pip install`、`mise use -g`、通过 HTTPS 的 `git clone`、Node `fetch` | 经代理成功 |
+| Cell → 按名字访问 LiteLLM | 直连成功 |
+| Cell → macOS loopback 或局域网服务，包括通过 `host.containers.internal` | 被代理拒绝 |
+| Cell → 另一个 Cell 发布的端口或容器地址 | 被代理拒绝 |
+| Cell → 局域网路由器，或解析到 loopback 地址的公网域名 | 被代理拒绝 |
+| Cell → 不经代理访问公网地址 | 无路由 |
 
 直接在源代码检出目录中运行 `pnpm dsh web` 可用于[开发](docs/development.zh.md)。
 

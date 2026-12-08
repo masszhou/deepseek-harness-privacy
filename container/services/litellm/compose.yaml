@@ -1,0 +1,68 @@
+# LiteLLM gateway for Runtime Cells (rootless Podman with podman-compose): every model request
+# from a Cell goes through it with that Cell's virtual key. README.md#prepare-the-services describes the setup.
+#
+# Copy this directory to ~/runtime-services/litellm, then create config.yaml from
+# config.example.yaml and the files in secrets/ from their .example files.
+# List every Cell network under `networks:` below, then run `podman-compose up -d`.
+
+name: service-litellm
+
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.112.2
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    env_file:
+      - ./secrets/proxy.env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      # OAuth tokens of `chatgpt/` models; create once with `podman volume create litellm-chatgpt-auth`.
+      - chatgpt-auth:/tokens/chatgpt:rw
+    # The admin UI and API on host loopback, for creating virtual keys.
+    ports:
+      - 127.0.0.1:4000:4000
+    networks:
+      - db
+      - egress
+      - project-a
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: docker.io/library/postgres:18.7
+    restart: unless-stopped
+    env_file:
+      - ./secrets/db.env
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  db:
+    internal: true
+
+  egress:
+    driver: bridge
+
+  # One entry per Cell: the Cell's internal network, created with `podman network create --internal`.
+  project-a:
+    external: true
+    name: net-project-a
+
+volumes:
+  pgdata:
+
+  chatgpt-auth:
+    external: true
+    name: litellm-chatgpt-auth
+
+# podman-compose otherwise puts the services in a pod.
+x-podman:
+  in_pod: false

@@ -12,23 +12,26 @@
   en: 4ef4d8a71ac143f0
   zh: 1bfc3149ba8e5543
 /deepseek-harness/run:
-  en: 6c3ffb89a153f198
-  zh: 70d82870eb6895ca
+  en: 3657f8f100ddb714
+  zh: 1c5fa1b9037448ae
 /deepseek-harness/run/build-the-image:
-  en: 3386f90d438fb306
-  zh: bdd9a14ccb320122
+  en: acc2f82b4dc0766d
+  zh: 635d8bd8268f044e
+/deepseek-harness/run/prepare-the-services:
+  en: 6bf9ed6f3f2d9cec
+  zh: 4b7dc66d11fb209f
 /deepseek-harness/run/start-a-cell:
-  en: 315c56decdcb4d6e
-  zh: 321b28d89154b8da
+  en: 7a87b7afe78856ee
+  zh: 005eabde821475b0
 /deepseek-harness/run/persistent-data-and-permissions:
   en: 87ad037df5b41894
   zh: 883f8f6acb5aa670
 /deepseek-harness/run/install-tools-and-plugins:
   en: 5500ff74ac813526
-  zh: d3e0a894311386b0
+  zh: 446fef905fd2929c
 /deepseek-harness/run/network-reachability:
-  en: d1685eaaf64f2c96
-  zh: e0b9f5a5ab5eeb0b
+  en: 52f568bc825dc31a
+  zh: b23d052fb8435909
 /deepseek-harness/license:
   en: 926995344fc1c72b
   zh: c92fab5abf85932f
