@@ -70,6 +70,8 @@ cd "$CELL" && podman-compose up -d && podman-compose logs
 | `./state` | `/state/dsh`（`DSH_HOME`） | 会话、设置、插件和 `.credentials.yaml` |
 | `./cache` | `/cache`（`XDG_CACHE_HOME`） | 工具缓存 |
 
+在此布局之前创建的 Cell 或容器仍把数据保存在旧路径中；按[升级指南](docs/upgrade-guide/v0.2.3-alpha.2/privacy-runtime-cell-mounts/guide.zh.md)迁移。
+
 DSH Web 和 agent 的命令均由 `node`（UID 1000）运行。模板将宿主机用户映射为 `node`，丢弃所有 capability，设置 `no-new-privileges`，并把 `/tmp` 挂载为 tmpfs。Cell 只从宿主机挂载上表中的四个目录。将宿主机凭据、宿主机主目录以及 Podman 和 Docker socket 放在这些目录之外。
 
 新建的 DSH 会话在 Cell 内默认使用 **完全权限**（`danger-full-access`，审批策略为 `never`）。可在输入框的访问模式控件中查看。Agent 可以修改其用户有权写入的所有挂载文件，也可以读取 `.credentials.yaml` 中的 Cell API key。提示词或插件可以将这些数据发送到任何可访问的服务。请按各 Cell 的用途限制凭据授权。

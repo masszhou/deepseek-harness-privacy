@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.3-alpha.2/privacy-runtime-cell-mounts/guide.md
+/:
+  en: 9f1fe8232cc961b8
+  zh: 52422efd5bc1be2c
+/the-privacy-image-moves-its-data-directories-and-defaults-to-full-access:
+  en: 7bd02479dc1f61fc
+  zh: 52c9940d40718f95
+/the-privacy-image-moves-its-data-directories-and-defaults-to-full-access/change:
+  en: 4ab168fa3fed0bac
+  zh: dd6c6d2724170947
+/the-privacy-image-moves-its-data-directories-and-defaults-to-full-access/migration:
+  en: 6087171551fbcc9b
+  zh: 96f5e31c044c9cb7

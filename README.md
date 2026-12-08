@@ -64,6 +64,8 @@ Open the login URL from the logs in a host browser. In the Web UI, choose `/work
 | `./state` | `/state/dsh` (`DSH_HOME`) | Sessions, settings, plugins, and `.credentials.yaml` |
 | `./cache` | `/cache` (`XDG_CACHE_HOME`) | Tool caches |
 
+A Cell or container created before this layout keeps its data at the earlier paths; follow the [upgrade guide](docs/upgrade-guide/v0.2.3-alpha.2/privacy-runtime-cell-mounts/guide.md) to move it.
+
 DSH Web and the agent's commands run as `node` (UID 1000). The template maps your host user to `node`, drops all capabilities, sets `no-new-privileges`, and mounts `/tmp` as tmpfs. The four mounts above are the Cell's only host file mounts. Keep host credentials, the host home directory, and Podman or Docker sockets outside them.
 
 A fresh DSH session uses **Full access** (`danger-full-access`, approval policy `never`) inside the Cell. Check the access-mode control in the composer. The agent can change any mounted file its user can write and read the Cell's API key in `.credentials.yaml`. A prompt or plugin can send that data to any reachable service. Limit each Cell's credentials to the work it needs.
