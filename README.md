@@ -27,11 +27,11 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 ## Run
 
-A DSH Runtime Cell runs the Web UI from this fork under rootless Podman. Each Cell gives the agent one project directory and its own home, DSH state, and cache. Use [the Compose template](container/runtime-cell/compose.yaml) to create a Cell.
+A DSH Runtime Cell runs the Web UI from this fork under rootless Podman. Each Cell gives the agent one project directory and its own home, DSH state, and cache. Two shared services serve every Cell: [LiteLLM](container/services/litellm/compose.yaml) handles model requests with a per-Cell virtual key, and [the egress proxy](container/services/egress-proxy/compose.yaml) forwards web traffic to public addresses only. Use [the Compose template](container/runtime-cell/compose.yaml) to create a Cell.
 
 ### Build the image
 
-Install rootless Podman with `pasta` networking and `podman-compose`. On macOS, start the Podman machine before building or starting a Cell. Run these commands in the fork checkout.
+Install rootless Podman and `podman-compose`. On macOS, start the Podman machine before building or starting a Cell. Run these commands in the fork checkout.
 
 ```sh
 podman info --format '{{.Host.Security.Rootless}}'
@@ -40,20 +40,43 @@ podman build --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" -t local
 
 The first command should print `true`. The image builds DSH from the checked-out source and runs those artifacts. The host needs only the container tools.
 
+### Prepare the services
+
+Copy both services out of the fork checkout once, then fill in LiteLLM's model list and keys.
+
+```sh
+mkdir -p ~/runtime-services
+cp -R container/services/litellm container/services/egress-proxy ~/runtime-services/
+cd ~/runtime-services/litellm
+cp config.example.yaml config.yaml
+cp secrets/proxy.env.example secrets/proxy.env && cp secrets/db.env.example secrets/db.env && chmod 600 secrets/*.env
+podman volume create litellm-chatgpt-auth
+```
+
+Edit `config.yaml` and the two `secrets/*.env` files. The services start together with the first Cell. Keys in `secrets/` stay on the host; a Cell receives only its own virtual key.
+
 ### Start a Cell
 
-Choose an existing project directory that the agent may change. Use a distinct Cell directory and `DSH_PORT` for each Cell. Run the setup from the fork checkout.
+Choose an existing project directory that the agent may change. Use a distinct Cell directory, `DSH_PORT`, and internal network for each Cell. Run the setup from the fork checkout.
 
 ```sh
 PROJECT=~/devel/project-a
 CELL=~/runtime-cells/project-a
+podman network create --internal net-project-a
 mkdir -p "$CELL/home" "$CELL/state" "$CELL/cache"
 cp container/runtime-cell/compose.yaml "$CELL/"
-printf 'PROJECT_DIR=%s\nDSH_PORT=3080\n' "$PROJECT" > "$CELL/.env"
+printf 'PROJECT_DIR=%s\nDSH_PORT=3080\nCELL_NETWORK=net-project-a\n' "$PROJECT" > "$CELL/.env"
+```
+
+List the Cell's network under `networks:` in both `~/runtime-services/litellm/compose.yaml` and `~/runtime-services/egress-proxy/compose.yaml`, following their `project-a` entries. Then start or update the services, and start the Cell. `podman-compose up -d` attaches a running service to a newly listed network.
+
+```sh
+(cd ~/runtime-services/litellm && podman-compose up -d)
+(cd ~/runtime-services/egress-proxy && podman-compose up -d)
 cd "$CELL" && podman-compose up -d && podman-compose logs
 ```
 
-Open the login URL from the logs in a host browser. In the Web UI, choose `/workspace` as the workspace and add a dedicated API key for the Cell. `podman-compose down` stops and removes the container. `podman-compose up -d` recreates it with the same bind mounts.
+Create a virtual key for the Cell in the LiteLLM admin UI at `http://127.0.0.1:4000/ui` with the master key. Open the login URL from the Cell's logs in a host browser, choose `/workspace` as the workspace, and add LiteLLM as a model provider with the virtual key: base URL `http://litellm:4000/v1` for OpenAI Responses models or `http://litellm:4000` for Anthropic Messages models. `podman-compose down` stops and removes the container. `podman-compose up -d` recreates it with the same bind mounts.
 
 ### Persistent data and permissions
 
@@ -83,19 +106,32 @@ Add a DSH bundle from the Web UI's Plugins panel. The plugin manager invokes pnp
 
 ### Network reachability
 
-The template publishes the Web UI on host loopback only. The Cell uses its own `pasta` network namespace and can reach the public internet through the host's network. Host and peer reachability depend on the Podman platform and host network configuration.
+The template publishes the Web UI on host loopback only. The Cell joins only its own internal network, which has no route out. On that network, LiteLLM serves models and the egress proxy forwards HTTP and HTTPS requests. The proxy refuses every private, loopback, link-local, and Podman host address after resolving the name, so the Cell reaches the public internet but not the host, the LAN, or another Cell. The template sets `HTTP_PROXY`, `HTTPS_PROXY`, their lowercase forms, `NO_PROXY=litellm`, and `NODE_USE_ENV_PROXY=1`, which npm, pnpm, uv, mise, Git, curl, and DSH follow. Other protocols, such as Git over SSH, have no route; use HTTPS remotes.
 
-Two Cells were tested on macOS with Podman 6.2.1 using its rootless Linux VM. Treat host services and other published ports as reachable if the host alias or routing allows it.
+Check that a Cell network is internal before starting a Cell on it; without `--internal`, the Cell bypasses the proxy and reaches the host directly.
+
+```sh
+podman network inspect net-project-a --format '{{.Internal}}'
+```
+
+The command should print `true`. The proxy log lists every forwarded and refused request:
+
+```sh
+podman exec service-egress-proxy_egress-proxy_1 pebble logs squid
+```
+
+Two Cells with these templates were tested on macOS with Podman 6.2.1 using its rootless Linux VM.
 
 | Connection tested | Result |
 |---|---|
 | macOS loopback → each published Web UI | Reached DSH authentication |
-| macOS LAN address → published Web UI | Connection failed |
-| Cell → public npm registry and PyPI | HTTPS succeeded |
-| Cell → macOS loopback test service through `host.containers.internal` | HTTP succeeded |
-| Cell → Linux VM loopback test service through the alias or VM address | Connection failed |
-| Cell → peer's unpublished listener through its advertised address | Connection failed |
-| Cell → peer's published Web port through `host.containers.internal` | Reached the HTTP listener |
+| Cell → npm registry, PyPI, GitHub, plain-HTTP sites | Succeeded through the proxy |
+| Cell → `npm install -g`, `pnpm add -g`, `uv tool install`, `uv pip install`, `mise use -g`, `git clone` over HTTPS, Node `fetch` | Succeeded through the proxy |
+| Cell → LiteLLM by name | Succeeded directly |
+| Cell → macOS loopback or LAN service, including through `host.containers.internal` | Refused by the proxy |
+| Cell → another Cell's published port or container address | Refused by the proxy |
+| Cell → LAN router, or a public name that resolves to a loopback address | Refused by the proxy |
+| Cell → public address without the proxy | No route |
 
 Running `pnpm dsh web` directly from a source checkout is available for [development](docs/development.md).
 

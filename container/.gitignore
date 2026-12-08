@@ -1,0 +1,4 @@
+# Local service copies keep real keys and model choices out of the fork.
+services/*/secrets/*
+!services/*/secrets/*.example
+services/litellm/config.yaml

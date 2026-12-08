@@ -1,0 +1,34 @@
+# Egress proxy service for Runtime Cells (rootless Podman with podman-compose).
+# README.md#prepare-the-services describes the setup.
+#
+# Copy this directory to ~/runtime-services/egress-proxy.
+# List every Cell network under `networks:` below, then run `podman-compose up -d`.
+
+name: service-egress-proxy
+
+services:
+  egress-proxy:
+    image: docker.io/ubuntu/squid:7.2-26.04_stable
+    restart: unless-stopped
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+    security_opt:
+      - no-new-privileges:true
+    # `egress` comes first: Squid resolves names through the first network's DNS server.
+    # The proxy publishes no host port; only Cells on the listed networks can use it.
+    networks:
+      - egress
+      - project-a
+
+networks:
+  egress:
+    driver: bridge
+
+  # One entry per Cell: the Cell's internal network, created with `podman network create --internal`.
+  project-a:
+    external: true
+    name: net-project-a
+
+# podman-compose otherwise puts the service in a pod.
+x-podman:
+  in_pod: false

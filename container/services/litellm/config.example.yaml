@@ -1,0 +1,30 @@
+# LiteLLM model list and settings. Copy to config.yaml next to compose.yaml.
+# Keys come from secrets/proxy.env through `os.environ/<NAME>`; never write them here.
+model_list:
+  # ChatGPT subscription models, signed in through the chatgpt-auth volume.
+  - model_name: gpt-6.2-sol
+    litellm_params:
+      model: chatgpt/gpt-6.2-sol
+    model_info:
+      mode: responses
+
+  # Anthropic API models.
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+
+litellm_settings:
+  # Keep prompts and responses out of LiteLLM's logs and spend records.
+  turn_off_message_logging: true
+  redact_user_api_key_info: true
+  redact_messages_in_exceptions: true
+
+  # Virtual keys handed to Cells can call model routes only, not the admin API.
+  default_key_generate_params:
+    allowed_routes:
+      - llm_api_routes
