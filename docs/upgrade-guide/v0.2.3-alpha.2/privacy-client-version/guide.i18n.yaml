@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.3-alpha.2/privacy-client-version/guide.md
+/:
+  en: 362ac07e51d0b944
+  zh: c27a2f0afa599266
+/privacy-container-builds-require-fork-version-metadata:
+  en: 8a17381ee5c1bc72
+  zh: d9b41feb8a995600
+/privacy-container-builds-require-fork-version-metadata/change:
+  en: 47de431b93436ca7
+  zh: 1f50b305a437aa51
+/privacy-container-builds-require-fork-version-metadata/migration:
+  en: 4827d0261476ae8f
+  zh: 6e5aa9b156e64425

@@ -89,7 +89,10 @@ macOS 宿主机上的操作命令，每页一个主题：
 
 ```sh
 podman info --format '{{.Host.Security.Rootless}}'
-podman build --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" -t localhost/dsh-privacy .
+podman build \
+  --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" \
+  --build-arg DSH_PRIVACY_GIT_DESCRIBE="$(git describe --tags --match 'dsh-v*-privacy.*' --long)" \
+  -t localhost/dsh-privacy .
 ```
 
 第一条命令应输出 `true`。镜像从检出的源代码构建 DSH 并运行构建产物。宿主机只需安装容器工具。

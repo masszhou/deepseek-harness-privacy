@@ -12,6 +12,7 @@ import {
   officialClientBuildEnvironment,
   readClientBuildRecord,
   repositoryClientBuildEnvironment,
+  repositoryClientVersion,
   repositoryCommitHash,
   repositoryGitDirty,
   repositoryVersion,
@@ -81,6 +82,35 @@ function repositoryFixture(version = '1.2.3-rc.4'): string {
 }
 
 describe('client build environment', () => {
+  it('uses the nearest privacy release and counts later commits in development builds', () => {
+    const fixtureRoot = repositoryFixture()
+    git(fixtureRoot, ['tag', 'dsh-v1.2.3-rc.4-privacy.3'])
+    expect(repositoryClientVersion(fixtureRoot, {})).toBe('1.2.3-rc.4-privacy.3')
+    expect(repositoryClientBuildEnvironment(fixtureRoot, {}).DSH_CLIENT_VERSION).toBe('1.2.3-rc.4-privacy.3')
+    expect(officialClientBuildEnvironment(fixtureRoot, {}).DSH_CLIENT_VERSION).toBe('1.2.3-rc.4-privacy.3')
+
+    write(join(fixtureRoot, 'tracked.txt'), 'next commit\n')
+    git(fixtureRoot, ['commit', '-am', 'development'])
+    git(fixtureRoot, ['tag', 'dsh-v9.0.0'])
+    expect(repositoryClientVersion(fixtureRoot, {})).toBe('1.2.3-rc.4-privacy.3-dev.1')
+  })
+
+  it('accepts host privacy metadata without Git and rejects invalid or mismatched tags', () => {
+    const fixtureRoot = mkdtempSync(join(tmpdir(), 'dsh-privacy-version-'))
+    roots.push(fixtureRoot)
+    write(join(fixtureRoot, 'package.json'), '{"version":"0.2.3-alpha.2"}\n')
+    const environment = {
+      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      DSH_PRIVACY_GIT_DESCRIBE: `dsh-v0.2.3-alpha.2-privacy.3-9-g${COMMIT_HASH}`,
+    }
+    expect(repositoryClientBuildEnvironment(fixtureRoot, environment).DSH_CLIENT_VERSION)
+      .toBe('0.2.3-alpha.2-privacy.3-dev.9')
+    for (const description of ['', 'dsh-v0.2.3-alpha.2', 'dsh-v9.0.0-privacy.1-0-gabcdef0']) {
+      expect(() => repositoryClientVersion(fixtureRoot, { DSH_PRIVACY_GIT_DESCRIBE: description }))
+        .toThrow(/DSH_PRIVACY_GIT_DESCRIBE/)
+    }
+  })
+
   it('requires an exact public environment for a named artifact profile', () => {
     const expected = {
       DSH_CLIENT_BUILD_PROFILE: 'official',

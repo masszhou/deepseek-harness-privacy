@@ -12,13 +12,15 @@ RUN apt-get update \
 RUN npm install --global --no-fund --no-audit "pnpm@${PNPM_VERSION}"
 WORKDIR /opt/dsh
 COPY . .
-# The build context excludes .git, so the Web build metadata takes the commit from
-# `--build-arg DSH_CLIENT_COMMIT_HASH=$(git rev-parse HEAD)` and rejects a missing value.
+# The build context excludes .git; the host supplies the commit and privacy tag description.
 ARG DSH_CLIENT_COMMIT_HASH=
-ENV DSH_CLIENT_COMMIT_HASH=${DSH_CLIENT_COMMIT_HASH}
+ARG DSH_PRIVACY_GIT_DESCRIBE=
+ENV DSH_CLIENT_COMMIT_HASH=${DSH_CLIENT_COMMIT_HASH} \
+    DSH_PRIVACY_GIT_DESCRIBE=${DSH_PRIVACY_GIT_DESCRIBE}
 # CI=true keeps pnpm non-interactive and skips the git-hook installer.
 # The final native build adds the static Landlock launcher, so the shell sandbox works inside the container.
-RUN CI=true pnpm install --frozen-lockfile \
+RUN : "${DSH_PRIVACY_GIT_DESCRIBE:?pass --build-arg DSH_PRIVACY_GIT_DESCRIBE from git describe}" \
+ && CI=true pnpm install --frozen-lockfile \
  && pnpm run build:artifacts \
  && node --import tsx/esm native/system/scripts/build.ts
 

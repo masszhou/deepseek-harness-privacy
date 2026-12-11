@@ -85,6 +85,33 @@ export function repositoryVersion(root: string): string {
 }
 
 /**
+ * Resolve a privacy release or development version from its nearest release tag.
+ * Untagged upstream checkouts retain their package version. Container builds supply
+ * the host's Git description through DSH_PRIVACY_GIT_DESCRIBE because they exclude .git.
+ * @param root - repository root containing the package version and optional Git tags.
+ * @param environment - optional explicit privacy Git description.
+ * @returns privacy version with a development distance, or the upstream package version.
+ */
+export function repositoryClientVersion(root: string, environment: NodeJS.ProcessEnv = process.env): string {
+  const upstream = repositoryVersion(root)
+  let description = environment.DSH_PRIVACY_GIT_DESCRIBE
+  if (description === undefined) {
+    const result = spawnSync('git', ['describe', '--tags', '--match', 'dsh-v*-privacy.*', '--long'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+    if (result.status !== 0) return upstream
+    description = result.stdout.trim()
+  }
+  const match = /^dsh-v(.+)-privacy\.(0|[1-9]\d*)-(0|[1-9]\d*)-g[0-9a-f]{7,40}$/.exec(description)
+  if (match === null || match[1] !== upstream) {
+    throw new Error('DSH_PRIVACY_GIT_DESCRIBE must describe a privacy tag for the current package version; use git describe --tags --match \'dsh-v*-privacy.*\' --long')
+  }
+  return `${upstream}-privacy.${match[2]}` + (match[3] === '0' ? '' : `-dev.${match[3]}`)
+}
+
+/**
  * Read whether Git reports any staged, unstaged, untracked, or submodule change.
  * @param root - repository root whose worktree is inspected.
  * @returns true or false inside a Git worktree; undefined without Git metadata.
@@ -129,7 +156,7 @@ export function repositoryClientBuildEnvironment(
     ...inherited,
     DSH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
     ...(dirty === true ? { DSH_CLIENT_GIT_DIRTY: 'true' } : {}),
-    DSH_CLIENT_VERSION: repositoryVersion(root),
+    DSH_CLIENT_VERSION: repositoryClientVersion(root, environment),
   }
 }
 
@@ -145,7 +172,7 @@ export function officialClientBuildEnvironment(
 ): Readonly<Record<`DSH_CLIENT_${string}`, string>> {
   return {
     DSH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
-    DSH_CLIENT_VERSION: repositoryVersion(root),
+    DSH_CLIENT_VERSION: repositoryClientVersion(root, environment),
     ...OFFICIAL_CLIENT_BUILD_ENVIRONMENT,
   }
 }

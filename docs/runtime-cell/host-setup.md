@@ -49,12 +49,15 @@ A fork release tag is `<upstream tag>-privacy.<n>`. The first part names the las
 cd ~/runtime-images/dsh-privacy
 podman build \
   --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" \
+  --build-arg DSH_PRIVACY_GIT_DESCRIBE="$(git describe --tags --match 'dsh-v*-privacy.*' --long)" \
   --label org.opencontainers.image.revision="$(git rev-parse HEAD)" \
   -t localhost/dsh-privacy:latest \
   -t "localhost/dsh-privacy:$(git describe --tags)" .
 ```
 
 Cells run `localhost/dsh-privacy:latest`. The second tag and the label record the fork version and commit that the image contains. A running Cell keeps its old image until it is [recreated](operations.md#upgrade-the-fork).
+
+Both build arguments are required because the container build excludes `.git`. The privacy description supplies the [Web UI version](../../PRIVACY-FORK.md#releases). If `git describe` finds no privacy tag, run `git fetch origin --tags`; a shallow checkout may also need `git fetch --unshallow`.
 
 ## Check which version runs
 

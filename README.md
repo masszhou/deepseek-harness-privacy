@@ -79,7 +79,10 @@ Install rootless Podman and `podman-compose`. On macOS, start the Podman machine
 
 ```sh
 podman info --format '{{.Host.Security.Rootless}}'
-podman build --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" -t localhost/dsh-privacy .
+podman build \
+  --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" \
+  --build-arg DSH_PRIVACY_GIT_DESCRIBE="$(git describe --tags --match 'dsh-v*-privacy.*' --long)" \
+  -t localhost/dsh-privacy .
 ```
 
 The first command should print `true`. The image builds DSH from the checked-out source and runs those artifacts. The host needs only the container tools.

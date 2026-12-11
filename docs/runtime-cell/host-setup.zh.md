@@ -51,12 +51,15 @@ fork 的版本 tag 格式是 `<上游 tag>-privacy.<n>`。前半部分是 fork �
 cd ~/runtime-images/dsh-privacy
 podman build \
   --build-arg DSH_CLIENT_COMMIT_HASH="$(git rev-parse HEAD)" \
+  --build-arg DSH_PRIVACY_GIT_DESCRIBE="$(git describe --tags --match 'dsh-v*-privacy.*' --long)" \
   --label org.opencontainers.image.revision="$(git rev-parse HEAD)" \
   -t localhost/dsh-privacy:latest \
   -t "localhost/dsh-privacy:$(git describe --tags)" .
 ```
 
 Cell 运行的是 `localhost/dsh-privacy:latest`。第二个 tag 和 label 记录镜像对应的 fork 版本和 commit。已在运行的 Cell 会继续用旧镜像，直到[重建](operations.zh.md#upgrade-the-fork)。
+
+容器构建排除了 `.git`，因此两个构建参数都必填。privacy 描述用于生成 [Web UI 版本](../../PRIVACY-FORK.md#releases)。如果 `git describe` 找不到 privacy tag，运行 `git fetch origin --tags`；浅克隆可能还需要 `git fetch --unshallow`。
 
 ## 查看正在运行的版本
 

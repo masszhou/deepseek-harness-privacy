@@ -24,7 +24,7 @@ usePinnedBrowserLanguages('zh-CN')
 beforeEach(() => {
   vi.stubEnv('DSH_CLIENT_COMMIT_HASH', 'abc1234')
   vi.stubEnv('DSH_CLIENT_GIT_DIRTY', 'true')
-  vi.stubEnv('DSH_CLIENT_VERSION', '1.2.3-rc.4')
+  vi.stubEnv('DSH_CLIENT_VERSION', '0.2.3-alpha.2-privacy.3-dev.9')
 })
 
 afterEach(() => {
