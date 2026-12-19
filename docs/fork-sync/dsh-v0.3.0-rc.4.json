@@ -1,0 +1,3928 @@
+{
+  "schema": 1,
+  "upstream": {
+    "repo": "deepseek-ai/deepseek-harness",
+    "base": "dsh-v0.2.3-alpha.2",
+    "target": "dsh-v0.3.0-rc.4",
+    "baseDate": "2026-11-22",
+    "targetDate": "2026-12-17"
+  },
+  "fork": {
+    "repo": "masszhou/deepseek-harness-privacy",
+    "ref": "origin/master"
+  },
+  "collectedOn": "2026-12-20",
+  "facts": {
+    "stats": {
+      "files": 11754,
+      "insertions": 576546,
+      "deletions": 159167
+    },
+    "commits": {
+      "total": 2822,
+      "nonMerge": 2251,
+      "topScopes": [
+        {
+          "scope": "other",
+          "count": 124
+        },
+        {
+          "scope": "fix(im)",
+          "count": 71
+        },
+        {
+          "scope": "fix(cua)",
+          "count": 65
+        },
+        {
+          "scope": "im(-)",
+          "count": 54
+        },
+        {
+          "scope": "fix(cua-macos)",
+          "count": 53
+        },
+        {
+          "scope": "test(cua)",
+          "count": 46
+        },
+        {
+          "scope": "test(web)",
+          "count": 46
+        },
+        {
+          "scope": "feat(cua)",
+          "count": 40
+        },
+        {
+          "scope": "docs(-)",
+          "count": 40
+        },
+        {
+          "scope": "fix(app-cast)",
+          "count": 36
+        },
+        {
+          "scope": "docs(im)",
+          "count": 33
+        },
+        {
+          "scope": "fix(forge)",
+          "count": 30
+        },
+        {
+          "scope": "test(cua-macos)",
+          "count": 25
+        },
+        {
+          "scope": "fix(ci)",
+          "count": 21
+        },
+        {
+          "scope": "fix(sidechat)",
+          "count": 21
+        },
+        {
+          "scope": "test(im)",
+          "count": 21
+        },
+        {
+          "scope": "fix(web)",
+          "count": 20
+        },
+        {
+          "scope": "fix(client)",
+          "count": 20
+        },
+        {
+          "scope": "fix(cua-windows)",
+          "count": 19
+        },
+        {
+          "scope": "feat(sidechat)",
+          "count": 19
+        },
+        {
+          "scope": "docs(cua)",
+          "count": 18
+        },
+        {
+          "scope": "feat(forge)",
+          "count": 17
+        },
+        {
+          "scope": "ci(plugin-compat)",
+          "count": 16
+        },
+        {
+          "scope": "fix(schedule)",
+          "count": 16
+        },
+        {
+          "scope": "docs(core-guidelines)",
+          "count": 15
+        }
+      ],
+      "breaking": [
+        "refactor(experimental)!: remove @deepseek-ai/dsh-client-ui-rewind",
+        "refactor(subagent)!: declare continuable providers and centralize fork creation",
+        "refactor(agent-loop)!: remove declarative agents config",
+        "refactor(exec-host-ssh)!: read binary bootstrap settings only from bootstrap",
+        "refactor(exec-host)!: rename tool execution environment to exec-host (#10038)",
+        "feat(session-panel)!: report Session activities to a service and show the ongoing ones on the toggle",
+        "refactor(environment)!: pass the environment handle to each runner call",
+        "refactor(session)!: report a locked database on every platform instead of replacing it",
+        "feat(session)!: store SQLite events as rows with derived tables",
+        "fix(app-boot)!: load bundle plugin rows from the packages their bundles select (#9038)",
+        "feat(ui-renderer)!: expose a DOM root for each rendered list item",
+        "feat(ui-renderer)!: expose rendered Factory and local replacement roots",
+        "feat(ui-renderer)!: expose HOC children outlets"
+      ],
+      "features": [
+        "feat(cua): show one-time in-composer first-use notice before initial getApp (#10598)",
+        "feat(cua): add optional blocking timeout to user requests and 30s CUA approval auto-reject",
+        "feat(cua): update the built-in computer-use skill and its load instructions",
+        "feat(app-cast): render optional post-effects through Client slots instead of capturing a second window",
+        "feat(app-cast): register independent overlays and track transient geometry without restarting streams",
+        "feat(app-cast): follow Windows pointer windows and isolate native cursor ownership",
+        "feat(app-cast): subscribe to optional native cursor surfaces and present transparent GPU frames",
+        "feat(cua-animations): expose the live macOS pointer panel to subscribed previews",
+        "feat(app-cast): show the CUA virtual pointer in macOS and Windows previews",
+        "feat(cua): offer the computer-use skill by default",
+        "feat(cua): ship cua-mcp as a profile template (#10320)",
+        "feat(cua): move cua from experimental to builtin list (#10309)",
+        "feat(release): sign cua helper for npm release workflow (#10354)",
+        "feat(cua-animations): dispatch drags before slide and delay cooldown past hold or slide (#10356)",
+        "feat(cua): separate preferences, add operation animations toggle, and polish settings copy (#10318)",
+        "feat(cua-animations): fade out window border and cursor after turn end (#10308)",
+        "feat(plugins): list Computer use first in Experimental plugins",
+        "feat(app-cast): remember dismissed preview windows per session in memory",
+        "feat(cua): window borders, entrance animation and a virtual pointer (#9808)",
+        "feat(cua): show active Computer Use apps on the Session island",
+        "feat(sidechat): show running and waiting status dots on side tab titles",
+        "feat(sidechat): hide unused side conversations from Session panel and auto-archive on close",
+        "feat(cua): count launchApp and keep 60s running records across turn restarts",
+        "feat(cua): list a Session's live Computer Use applications in its session panel",
+        "feat(session-panel): render live activity sections from sessionPanelActivities",
+        "feat(cua): offer Computer Use behavior rules as the computer-use skill (#9742)",
+        "feat(remote-connection): add device management to Web settings (#9597)",
+        "feat(authentication): integrate browser logins with Device Hub (#9447)",
+        "feat(device-hub): track authenticated devices and browser presence (#9127)",
+        "feat(sidechat): quote side replies into main draft and exit fullscreen",
+        "feat(sidechat): add Side conversation action to floating text-selection pill",
+        "feat(sidechat): assign localized default side conversation titles on the Host",
+        "feat(sidechat): report running side conversations to Header sessionActivities",
+        "feat(sidechat): add right-sidebar Start entry and Mod+Alt+S shortcut",
+        "feat(sidechat): isolate inherited goal on side fork",
+        "feat(client-ui-sidechat): register sidechat:policy system-prompt section",
+        "feat(web): reference a Session dropped on the composer (#10222)",
+        "feat(tool-exec-host): report whether the model can switch hosts",
+        "feat(device-info): read device details from browser requests",
+        "feat(device-info): collect browser and local system information",
+        "feat(exec-host-ssh): unify Node and ripgrep bootstrap",
+        "feat(exec-host-ssh): bootstrap Node on remote hosts",
+        "feat(exec-host-ssh): copy through the daemon unless scp is configured",
+        "feat(telemetry): attach execution environment facts on feedback uploads (#9862)",
+        "feat(exec-host): return the remote path from a copy",
+        "feat(exec-host): report file copy progress",
+        "feat(exec-host): copy files independently of execution",
+        "feat(sdk): add an sdk-preset profile that mounts the Web agent presets (#10200)",
+        "feat(cua): refine approval copy and keep ask-again non-interrupting",
+        "feat(cua): add remember-choice checkbox and persistent deny list to app approval dialog",
+        "feat(client-ui-connectors): show a connector on its own page before installation",
+        "feat(forge): serve the hosts glab is signed in to (#10185)",
+        "feat(slot-inspector): add Slots tab to Developer tools (#10081)",
+        "feat(session-log): report shell and sandbox facts on requests (#9861)",
+        "feat(forge-panel): remember whether new worktree branch names start with the prefix",
+        "feat(web): use terminal glyph for background-job trigger and tool rows",
+        "feat(web): refine session island border glow and unify agent/job icons",
+        "feat(exec-host): scope the host view and apply it to the skill menu and CLI paths",
+        "feat(exec-host): treat a fixed host as the model's only machine and name hosts in paths",
+        "feat(ptc): add disableNodeApi option to forbid Node APIs in PTC",
+        "feat(forge): keep the review lists of a query for its next stream",
+        "feat(terminal): let the person hand a taken-over agent terminal back",
+        "feat(cua): add a preference that blocks preview windows",
+        "feat(app-cast): give visible previews a fresh timeout at turn end",
+        "feat(app-cast): expire idle document previews across turns",
+        "feat(app-cast): start the macOS capture helper under the Computer Use helper",
+        "feat(app-cast): build the capture helper through Desktop's native package builds",
+        "feat(app-cast): name previews after the CUA consent decision",
+        "feat(app-cast): preview recent CUA windows automatically during a turn",
+        "feat(desktop): retain and publish Linux AppImages to test nightly",
+        "feat(exec-host): expose FileSystem-aligned files API on ExecHostContext",
+        "feat(desktop): build official Linux AppImages without signing",
+        "feat(desktop): build and validate local Linux x64 AppImages",
+        "feat(cua-macos): combine window activity into one reminder per model request",
+        "feat(cua-macos): account for keyboard input on the receiving window",
+        "feat(cua-macos): notify sessions on the first input within a window watch",
+        "feat(inspector): host Developer tools tabs in the bottom panel (#10080)",
+        "feat(forge): open pull request review panel at sidebar right tab (#10048)",
+        "feat(liveshare): manage share ID prefix and source Sessions (#10050)",
+        "feat(infra): reject new deprecated API references (#10045)",
+        "feat(inspector): edit live Inspector settings from the Plugins page",
+        "feat(inspector): capture Host main-thread stalls as CPU profiles",
+        "feat(tool-environment): add list_host for host switching",
+        "feat(deepseek-chat-import): refine ZIP drop and file feedback",
+        "feat(client): add opt-in new file preview editor",
+        "feat(client-ui-rewind): gate retraction behind confirm modal and report no-turn via toast",
+        "feat(client-ui-rewind): retract a sent message from its action row",
+        "feat(client-ui-rewind): rewind a conversation to before one of its sent messages",
+        "feat(deepseek-account): identify requests using DSH account tokens",
+        "feat(ui-layout): keep dragged sidebar and right panel widths after reload (#9868)",
+        "feat(deepseek-chat-import): refine the account source card",
+        "feat(session-projection): report per-key meta/error, stop a throwing unit at its accepted prefix, fall back key by key on restore, and publish a batch once (#9907)",
+        "feat(forge): list change requests by state, order, and author on the Code review page",
+        "feat(forge): name the command-line tool to install when a provider does not find it",
+        "feat(sidechat): show the conversation glyph for side conversations",
+        "feat(sidechat): offer rename, copy ID, and archive from the Session panel",
+        "feat(llm-pi-ai): upgrade the adapter and OAR runtime to pi-ai 1.8.0",
+        "feat(agent-presets): 输入框预设按钮上方显示引导，说明导入的对话可以切换模式",
+        "feat(desktop): automate production nightly-only publication",
+        "feat(desktop): default develop packages to the development feed",
+        "feat(ui-model-selection): hide off in the picker and drop the hidden effort flag",
+        "feat(llm-deepseek): hide the off reasoning effort from model selectors",
+        "feat(cua-macos): explain configured input waits to the model",
+        "feat(cua-macos): configure input gaps per action",
+        "feat(cua-macos): interrupt system input and report window retries by program",
+        "feat(cua-macos): defer foreground actions during desktop input",
+        "feat(remote-config): attach optional identity headers to the fixed configuration endpoint",
+        "feat(remote-config): subscribe to effective configuration changes",
+        "feat(desktop): enable remote configuration by default",
+        "feat(desktop): add persistent remote configuration service",
+        "feat(tools): run tools in remote execution environments (#9358)",
+        "feat(forge): change a change request's state from the review page's state chip",
+        "feat(ui-tool): group the earlier office tool names with edits",
+        "feat(ui-tool): shorten program-call activity titles",
+        "feat(ui-tool): stop previewing the current sub-call under a program row",
+        "feat(ui-tool): title a program call by what its sub-calls do",
+        "feat(deepseek-chat-import): 导入前说明一次最多导入多少个对话",
+        "feat(deepseek-chat-import): 进度条在没有可度量进度时滑动，账号卡片居中并显示真实头像",
+        "feat(deepseek-chat-import): 压缩包暂存到磁盘，用 yauzl 从文件读取",
+        "feat(experimental): ship session auto-resume as an optional bundle (#9088)",
+        "feat(deepseek-chat-import): 默认接收 5 GiB 的导出，并读取 ZIP64 目录",
+        "feat(release): make Python and docs publication opt-in",
+        "feat(session-panel)!: report Session activities to a service and show the ongoing ones on the toggle",
+        "feat(tools): declare each tool's environmentMode",
+        "feat(ui-tool): open program calls by default in Verbose work details",
+        "feat(desktop): add public develop channel and restrict website installers",
+        "feat(session-log): report host facts on deepseek requests (#9550)",
+        "feat(im-connector): follow bots through a watch stream and show platform pages only over HTTPS",
+        "feat(im-adapter-qq): read the bot avatar from its profile after READY",
+        "feat(im-connector): replace ID lists with owner or everyone access and require a bot agent",
+        "feat(im-connector): show bot avatars and products, and report Feishu setups awaiting approval",
+        "feat(im-connector): give IM bots a sidebar page and an add-bot dialog",
+        "feat(im-bundle): ship the IM bundle as an optional plugin with run-time bots",
+        "feat(im-connector): manage IM bots from the plugin page",
+        "feat(im-connector): bind QQ bots by QR code and admit the reported owner",
+        "feat(im-connector): create Feishu/Lark bots by QR code and check their readiness",
+        "feat(im-connector): add run-time bots with platform registration",
+        "feat(im): let plugins provide admission sources with their own dispatchers",
+        "feat(session): fork session data at an inclusive event seq",
+        "feat(session): read session state through projection apply functions",
+        "feat(session): route agent sessions through SessionDataService",
+        "feat(im): add a Telegram adapter over MTProto (#7954)",
+        "feat(sidechat): offer side conversations as an experimental plugin in Plugins → More",
+        "feat(deepseek-chat-import): 导入结果的文字分出层次",
+        "feat(ui-agent-preset): describe the chat preset as close to DeepSeek Chat on the web",
+        "feat(deepseek-chat-import): 导入表单提示再次导入会产生重复的会话",
+        "feat(agent-presets): let a Session without a recorded preset choose one before its next turn",
+        "feat(product-analytics): report the chat preset as its own category",
+        "feat(web): add the chat agent preset",
+        "feat(deepseek-chat-import): 导入对话框优先选中“从账号导入”",
+        "feat(ui-settings-models): offer the xhigh level on Gemini routes",
+        "feat(llm-pi-ai): upgrade pi-ai to 1.7.0",
+        "feat(deepseek-chat-import): 从已登录的 DeepSeek 账号导入聊天记录",
+        "feat(deepseek-account): 账号服务请求聊天记录导出并查询导出任务",
+        "feat(deepseek-chat-import): 导入行放入通用设置的“数据管理”分组",
+        "feat(deepseek-chat-import): 一次性导入的提示前加感叹号图标",
+        "feat(deepseek-chat-import): 导入对话框提示导入是一次性的",
+        "feat(deepseek-chat-import): 转为 Web 默认功能，入口移到通用设置并重做导入弹窗",
+        "feat(adapter-qq): decode merged-forward dumps into native Satori <forward> elements",
+        "feat(packaging): ship the Windows x64 CUA helper in Desktop and npm",
+        "feat(ui-chat): offer a user-actions slot on Turn-opening user messages",
+        "feat(agent-preset): add a skill for upgrading refused profile plugins",
+        "feat(cua): show the captured image when a screenshot row is expanded",
+        "feat(cua): show invoke and performAction rows as Perform action without the action name",
+        "feat(cua): name the app or window that app- and window-only action rows target",
+        "feat(cua): drop requested-content details from tree-read and action-schema rows",
+        "feat(cua): name held clicks, app-wide searches, tree reads, and cursor placement in action rows",
+        "feat(cua): write action row keys, text, and scrolls in readable notation",
+        "feat(cua): mark computer-use action rows with an icon per action group",
+        "feat(ui-primitives): add cursor, keyboard, screenshot, and window icons",
+        "feat(cua): show computer-use calls as action rows in the conversation",
+        "feat(sidechat): open a side conversation at its own content",
+        "feat(ui-conversation): fold inherited history in the Conversation binding",
+        "feat(ui-primitives): read fenced display math on lazily continuing lines",
+        "feat(ui-primitives): leave a formula that KaTeX cannot parse as text",
+        "feat(ui-primitives): fence display math under a sentence and keep a leading formula inline",
+        "feat(ui-primitives): read display math to its closing delimiter and mark unclosed ones",
+        "feat(ui-primitives): parse settled math with a self-owned grammar",
+        "feat(sidechat): fork a side conversation through the plugin's own Remote",
+        "feat(cua): describe four disruption levels before choosing an action",
+        "feat(cua-windows): honor the profile system input switch",
+        "feat(cua): let users turn on requests to use the mouse and keyboard",
+        "feat(cua): let users block explicit system input and prefer background actions",
+        "feat(compaction): simplify checkpoint handoff instruction",
+        "feat(sidechat): record side conversations on their source and project the list",
+        "feat(cua): mark pathless grants unavailable and guarantee macOS launch app icon",
+        "feat(cua): supply platform fallback icons and mark missing targets unavailable",
+        "feat(workspace): 工作区菜单支持一键归档所有会话",
+        "feat(shell): report fresh persistent Bash and PowerShell state",
+        "feat(ptc): remind agents when retained program state starts fresh",
+        "feat(sidechat): list side conversations in the Session panel",
+        "feat(client): provide React from the ui-react row instead of the Web shell (#9466)",
+        "feat(client-ui-connectors): import the MCP servers of Codex and Claude Code from the Connectors tab",
+        "feat(client-ui-connectors): scan and import the MCP servers of Codex and Claude Code on the Host",
+        "feat(sidechat): refuse a side conversation whose source is a side conversation",
+        "feat(ui-layout): reserve no sidebar column while the sidebar slot is empty",
+        "feat(connection): let recovery ignore browser network reports",
+        "feat(mcp-client): report that a failed probe found authorization required",
+        "feat(scripts): require /client where the package root reuses ./client types",
+        "feat(client): load three Client packages as immediately dynamic plugins",
+        "feat(scripts): read SlotMap merges under both ui-slots module names",
+        "feat(client): expose the /client subpath of three Client packages",
+        "feat(client): leave <request>/client to the module table at build time",
+        "feat(client): publish dependency stylesheet assets from dynamic bundles",
+        "feat(office): add experimental office preview by frame forwarding bundle (#8441)",
+        "feat(ui-tool): show the current sub-call under a collapsed running program call",
+        "feat(todo): remind agents to reconcile stale task lists",
+        "feat(ui-tool): fold run_code subcalls  (#8834)",
+        "feat(session): archive idle SQLite Sessions and add on-demand store compaction (#9362)",
+        "feat(cua-windows): add background mouse input and share system-input schema",
+        "feat(subagent): choose a default Subagent model on the Plugins page (#9373)",
+        "feat(frame-forwarding): video-frame forwarding support (#8440)",
+        "feat(session): record a side conversation's source as parentSession and classify consumers by origin",
+        "feat(sandbox): accept a weaker sandbox_permissions request as a no-op",
+        "feat(cua): link PTC mode recommendation to Settings Agent presets",
+        "feat(cua): overhaul Windows permission panel warnings and guidance",
+        "feat(ui-plugin-manager): show a contributed tab's own page under a crumb",
+        "feat(desktop): add shared texture interface and transport (#8439)",
+        "feat(cli): leave heap diagnostics when a source launch runs out of memory",
+        "feat(agent-loop): recover inbox claims before step start (#9145)",
+        "feat(llm): 在 DeepSeek 推理请求头中标记子代理和直接父会话 (#9298)",
+        "feat(client): load package-local chunk dependencies (#9286)",
+        "feat(forge): open one commit's changes from its line in the review page activity",
+        "feat(forge): compare another branch with the Session's own HEAD by default",
+        "feat(cua-windows): add background keyboard event simulation",
+        "feat(forge): show other branches by branch, in their worktrees, and keep the local changes row",
+        "feat(client-ui-connectors): draw custom MCP server rows like connector rows",
+        "feat(ptc): tell the model what inspecting a tool result shows",
+        "feat(cua): match application consent by permission attributes",
+        "feat(client-ui-connectors): offer \"Add MCP server\" in the Connectors tab's actions slot",
+        "feat(mcp-manager): declare a managed server as its own row beside the servers dictionary",
+        "feat(ui-settings-general): hide channel selector until 5-click version confirmation",
+        "feat(desktop): migrate settings to v1, lock un-unlocked channel to stable, and send feed headers",
+        "feat(desktop-publisher): decouple target channels from packaged channel",
+        "feat(session)!: store SQLite events as rows with derived tables",
+        "feat(forge): show related Sessions' checkouts and other branches in the local changes view",
+        "feat(forge): stage, unstage, and restore files in the local changes view (#9166)",
+        "feat(webworker-preview): start the Preview on a keyless mock model",
+        "feat(sidechat): record side origin and hide side conversations",
+        "feat(sidechat): fork /side at the latest completed Turn like the ordinary fork",
+        "feat(sidechat): fork /side at the newest event on screen",
+        "feat(web): optional side conversations in the right Sidebar",
+        "feat(ui-settings-models): report a refused save at the field that caused it",
+        "feat(plugin-recommendations): offer the connector card when an enabled connector lacks its account",
+        "feat(client-ui-connectors): keep custom MCP servers as MCP server rows of the profile patch",
+        "feat(plugin-recommendations): recommend official connectors and install them from the card",
+        "feat(plugin-manager): count refresh checks on the Refresh button",
+        "feat(plugin-manager): show refresh progress beside the Refresh button",
+        "feat(cua-windows): 支持按应用跨会话授权",
+        "feat(ci): make dsh internal release an independent manual workflow",
+        "feat(ui-responsive): add document portal and viewport hooks",
+        "feat(ui-renderer): scope opted-in package styles on existing slot roots (#9033)",
+        "feat(client): run script-isolated package bundles in iframe Realms",
+        "feat(ui-layout): use the solid web sidebar fill in macOS fullscreen",
+        "feat(ui): align retry and delivery rows with tool rows",
+        "feat(ci): run internal release from the Windows helper test branch",
+        "feat(ci): add one entry for dsh internal release",
+        "feat(read-aloud): match the speaker glyph to its row and open the details with a feature preview",
+        "feat(web): select models for continuable subagents",
+        "feat(subagent): select cold child models through maintenance restoration",
+        "feat(subagent): persist model choices outside descriptors",
+        "feat(ui-settings-models): show a pi-ai provider row as a pi-ai route",
+        "feat(llm-pi-ai): leave the Models page and settings as they are for provider rows",
+        "feat(llm-pi-ai): add provider rows for routes that another layer supplies",
+        "feat(read-aloud): choose the voice and hear a sample in the bundle details",
+        "feat(read-aloud): read replies aloud with segment-paced synthesis",
+        "feat(sdk): let each client request the MCP startup wait in initialize",
+        "feat(web): offer Copy Session ID in the Session Header menu",
+        "feat(sdk): hold initialize until MCP servers finish their first attempt",
+        "feat(office-kit): render PDFs with Poppler before LibreOffice",
+        "feat(ci): check whitespace in each pull request's changes (#9049)",
+        "feat(client): group general settings and expose group slots",
+        "feat(ui-renderer)!: expose a DOM root for each rendered list item",
+        "feat(client-ui-connectors): switch installed connectors on the Connectors tab",
+        "feat(fs): write exact bytes through the filesystem seam",
+        "feat(ui-renderer)!: expose rendered Factory and local replacement roots",
+        "feat(sdk): mount the MCP manager in the SDK profile",
+        "feat(client-ui-connectors): manage custom MCP servers on the Connectors tab",
+        "feat(ui-connector-account): render one account through the `connector.account` Factory",
+        "feat(mcp-account): register an MCP account without a bundle package",
+        "feat(config-editor): insert, remove, and edit rows of the profile patch",
+        "feat(ui-settings-models): mark a draggable model row with six dots on hover",
+        "feat(client-ui-connectors): list the Connectors bundle under Experimental plugins",
+        "feat(client-ui-connectors): list DingTalk on the Connectors tab",
+        "feat(ui-renderer)!: expose HOC children outlets",
+        "feat(fs): default apply_patch to the edit switch",
+        "feat(sdk): expose cordis_inspect in the SDK profile",
+        "feat(fs): enable apply_patch in the ptc and cordis presets and the PTC overlay",
+        "feat(cua): choose the default session mode from a menu",
+        "feat(cua-bundle): redesign feature preview SVGs with platform-agnostic multi-window layout",
+        "feat(cua-windows): 限制差分通知条数并说明返回当前树的原因",
+        "feat(cua): 展示 Windows 窗口的 UI Automation 变更通知",
+        "feat(cua): share a position anchor across inserted branches",
+        "feat(cua): make numbered AX differences reconstruct the ordered tree",
+        "feat(cua-macos): share setter definitions across discovery, schema and dispatch",
+        "feat(cua-macos): disclose element actions and live setter arguments",
+        "feat(cua): align application discovery and add app.launch (#8913)",
+        "feat(cli-account): prepare step for CLI and skills downloads",
+        "feat(ui-trajectory): present system updates as Update, System Prompt, and Tools",
+        "feat(client): present incremental system messages by section",
+        "feat(cua): reset numbered trees on full reads and expose focus separately",
+        "feat(cua): render numbered AX changes and removed ID ranges",
+        "feat(im): include quote-from and quote-text attributes in im-message XML",
+        "feat(ci): pilot machine-user approvals alongside the required status",
+        "feat(workspace-files): browse directory links that resolve outside the workspace",
+        "feat(ui-settings-models): fold model rows to text and split the editor into sections",
+        "feat(forge): keep the review detail's link actions visible, add the automatic merge, and draw a loading skeleton",
+        "feat(forge): declare a change request's automatic merge",
+        "feat(feishu): download lark-cli in the account check when it is missing",
+        "feat(forge): show a change request's activity on the Code review page and add comments from it",
+        "feat(cua): list all applications for empty discovery queries",
+        "feat(forge): declare the activity read and the comment action of a change request",
+        "feat(forge): list GitLab merge requests on the Code review page and redraw its list card",
+        "feat(cua-windows): implement application search",
+        "feat(cua): support opt-in macOS accessibility tree differences",
+        "feat(connectors): list Tencent Meeting on the Connectors tab",
+        "feat(im): surface inbound reactions as im/reaction events",
+        "feat(forge): edit the hosts of the GitHub and GitLab providers on the Plugins page",
+        "feat(ci): approve weighted pull requests instead of gating CI",
+        "feat(sandbox-policy-git): grant a linked worktree's repository Git directory to the Session working in it",
+        "feat(web): reference plugins from the @ menu",
+        "feat(web): match plugin row filters in all declared languages",
+        "feat(source): compose typed source instances and deliver task input",
+        "feat(voice-input): recognize speech with DeepSeek cloud ASR after sign-in",
+        "feat(connectors): leave the bundle off the Plugins lists until enabled",
+        "feat(connectors): show a feature preview on the Connectors bundle's page",
+        "feat(connectors): show brand icons and the Installed list switch in the Connectors tab",
+        "feat(ui-plugin-manager): give contributed tabs the Installed list switch",
+        "feat(connectors): add the experimental Connectors tab",
+        "feat(ui-plugin-manager): leave the official connectors to the Connectors tab",
+        "feat(im): ship IM as an experimental bundle",
+        "feat(im): add the chat command plugin",
+        "feat(im): host IM intake, sessions and publication",
+        "feat(vendor): add the QQ adapter",
+        "feat(vendor): add the Feishu adapter",
+        "feat(vendor): add the IM core engine",
+        "feat(vendor): replace satori-element with the typed element vocabulary"
+      ]
+    },
+    "merge": {
+      "clean": false,
+      "conflicts": [
+        "apps/web/tests/scaffold.ts"
+      ],
+      "bothChanged": [
+        "apps/web/tests/scaffold.ts",
+        "lefthook.yml",
+        "packages/bundle/base/cordis.patch.yml",
+        "packages/bundle/sdk-minimal/cordis.patch.yml",
+        "packages/bundle/sdk-minimal/tests/sdk-minimal.spec.ts",
+        "packages/bundle/web-app/cordis.patch.yml",
+        "packages/client/ui-sidebar/tests/__snapshots__/sidebar-snapshot.client.spec.tsx.snap",
+        "packages/client/ui-sidebar/tests/sidebar-root.client.spec.tsx",
+        "packages/client/ui-sidebar/tests/sidebar-snapshot.client.spec.tsx",
+        "snapshots/sdk/sdk.snapshot.ts"
+      ],
+      "forkMarkedLines": [
+        "packages/bundle/base/cordis.patch.yml:45",
+        "packages/bundle/base/cordis.patch.yml:88",
+        "packages/bundle/base/cordis.patch.yml:223",
+        "packages/bundle/base/cordis.patch.yml:340",
+        "packages/bundle/sdk-minimal/cordis.patch.yml:22",
+        "packages/bundle/sdk-minimal/cordis.patch.yml:26",
+        "packages/bundle/web-app/cordis.patch.yml:63",
+        "packages/bundle/web-app/cordis.patch.yml:489",
+        "packages/bundle/web-app/cordis.patch.yml:510"
+      ]
+    },
+    "upgradeGuides": [
+      {
+        "path": "docs/upgrade-guide/v0.2.1-rc.3/computer-use-helper-permissions",
+        "status": "modified",
+        "en": "Computer Use needs permission for its own helper application instead of the terminal that launches DSH.",
+        "zh": "Computer Use 需要给自己的 helper 应用授权，启动 DSH 的终端授权不再适用。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools",
+        "status": "modified",
+        "en": "The `office-render`, `office-recalculate`, and `office-export-pdf` skills, the skill-office `node` and `cli` keys, and two Office CLI environment variables are removed; Office operations use skill-activated tools.",
+        "zh": "删除 `office-render`、`office-recalculate` 和 `office-export-pdf` 技能、skill-office 的 `node` 和 `cli` 配置键，以及两个 Office CLI 环境变量；Office 操作改用由技能激活的工具。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.2-rc.1/cua-native-platform",
+        "status": "modified",
+        "en": "Migrate CUA scripts and custom native providers to scoped window input, string element IDs, and platform capabilities.",
+        "zh": "迁移 CUA 脚本和自定义原生提供方，使用显式窗口、字符串元素 ID 和平台能力声明。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.2-rc.4/workspace-write-boundary-follows-root",
+        "status": "modified",
+        "en": "The workspace-write boundary follows the Session's working directory instead of its original project, so a Session in a worktree can no longer write its original project.",
+        "zh": "workspace-write 边界跟随 Session 的工作目录而不是原始项目，因此 worktree 中的 Session 不再能写入原始项目。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.2-rc.5/cua-activity-helper",
+        "status": "modified",
+        "en": "Update overridden macOS Computer Use helpers for activity lookback configuration.",
+        "zh": "更新指定路径的 macOS Computer Use helper，以支持近期活动时长配置。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.2-rc.5/office-single-skill",
+        "status": "modified",
+        "en": "The bundled office-docx, office-pptx, and office-xlsx skills are removed; the office skill now carries concise inline Word, PowerPoint, and Excel guidance, and tool-office activates only on office by default.",
+        "zh": "内置的 office-docx、office-pptx 和 office-xlsx 技能已移除；office 技能内联承载精简的 Word、PowerPoint 和 Excel 指导，tool-office 默认只在加载 office 时激活。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on",
+        "status": "added",
+        "en": "tool-fs.applyPatch now defaults to the edit value, so every tool-fs row that keeps edit and states no applyPatch offers apply_patch.",
+        "zh": "tool-fs.applyPatch 现在默认取 edit 的值，因此每个保留 edit 且未写 applyPatch 的 tool-fs 行都会提供 apply_patch。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/bundle-row-package-selection",
+        "status": "added",
+        "en": "A package installed into a profile no longer replaces the package of a plugin row that a bundle inserts under the same name.",
+        "zh": "安装进 profile 的包不再替换 bundle 以同名插入的插件行所加载的包。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/client-packages-dynamic-plugins",
+        "status": "added",
+        "en": "ui-slots, ui-primitives, and ui-dockkit become dynamic plugin packages with immediately: true: `<package>/client` is the recommended specifier, the package root in Node is an empty Host entry, and a full Web composition must list their rows.",
+        "zh": "ui-slots、ui-primitives、ui-dockkit 改为带 immediately: true 的动态插件包：推荐写法是 `<包名>/client`，包根在 Node 中是空的 Host 入口，完整 Web 组合必须列出它们的 row。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/conversation-focus-kinds",
+        "status": "added",
+        "en": "Conversation View focus is now a value tagged by kind, and View Definitions list accepted kinds instead of translating ids.",
+        "zh": "Conversation View 焦点改为以 kind 区分的值，View Definition 改为列出接受的类型，不再转换 id。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/cordis-inspect-providers-host-runner",
+        "status": "added",
+        "en": "The @deepseek-ai/dsh-tool-cordis/host plugin entry is removed; cordis-host-runner registers the Host inspect providers.",
+        "zh": "@deepseek-ai/dsh-tool-cordis/host 插件入口被移除，改由 cordis-host-runner 注册 Host 检查提供方。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/cua-macos-show",
+        "status": "added",
+        "en": "macOS CUA show() distinguishes displaying an application from restoring a specific window.",
+        "zh": "macOS CUA 的 show() 区分显示应用和恢复指定窗口。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/cua-windows-partial-observations",
+        "status": "added",
+        "en": "Windows getState returns a marked partial accessibility tree when a descendant disappears during a read.",
+        "zh": "读取期间有后代元素消失时，Windows getState 返回部分辅助功能树，并标记未读到的位置。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/desktop-channel-convergence",
+        "status": "added",
+        "en": "Desktop upgrades migrate unversioned settings.json files to version 1, reset unversioned nightly preferences to stable while hiding Update channel until unlocked, and switch packaging and publication workflows to stable defaults and explicit channel checkboxes.",
+        "zh": "Desktop 升级会将无版本的 settings.json 迁移至版本 1，在未解锁前隐藏“更新渠道”并将无版本 nightly 偏好重置为 stable，同时将打包与发布工作流改为默认 stable 与显式渠道复选框。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/factory-content-roots",
+        "status": "added",
+        "en": "Component Factories now wrap their output and caller-selected local components in DOM elements, changing which nodes match direct-child and empty selectors.",
+        "zh": "Component Factory 现在用 DOM 元素包裹自身输出和调用方选中的局部组件，直接子元素选择器和空元素选择器的匹配结果随之改变。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/forge-local-changes-head",
+        "status": "added",
+        "en": "forgePanel.diffBases and forgePanel.localCommits take a head argument after the Session.",
+        "zh": "forgePanel.diffBases 与 forgePanel.localCommits 在 Session 之后新增 head 参数。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/forge-review-lists-host-scope",
+        "status": "added",
+        "en": "forgePanel.reviewLists takes the repository's host, and ForgeReviewHost gains the required signIn.",
+        "zh": "forgePanel.reviewLists 的仓库参数要带主机，ForgeReviewHost 新增必填的 signIn。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/forge-viewer-list-rows",
+        "status": "added",
+        "en": "ChangeRequestSummary loses closingIssues and closingIssuesTruncated.",
+        "zh": "ChangeRequestSummary 去掉 closingIssues 与 closingIssuesTruncated。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/general-settings-group-slots",
+        "status": "added",
+        "en": "Third-party replacements of built-in General Settings rows must target the row’s group item slot instead of settings.general.item.",
+        "zh": "第三方替换通用设置内置行时，必须改为注册到该行所属分组的设置行 slot，而不是 settings.general.item。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/headless-session-preset",
+        "status": "added",
+        "en": "Custom headless profiles need the agent preset registry to resume a Session by ID.",
+        "zh": "自定义 headless profile 按 ID 恢复 Session 时需要 agent preset 注册表。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/hoc-slot-children-outlet",
+        "status": "added",
+        "en": "A Web Client hoc layer's forwarded children now sit inside a DOM element, which changes direct-child and sibling selectors.",
+        "zh": "Web Client 的 hoc 层转发的 children 现在位于一个 DOM 元素内，影响直接子元素与兄弟元素选择器。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/invalid-tool-arguments-code",
+        "status": "added",
+        "en": "Invalid completed tool arguments from pi-ai and DeepSeek Messages routes fail with INVALID_TOOL_ARGUMENTS instead of MALFORMED_RESPONSE, and the default retry policy retries them.",
+        "zh": "pi-ai 和 DeepSeek Messages 路由返回的无效工具参数改为以 INVALID_TOOL_ARGUMENTS 而不是 MALFORMED_RESPONSE 失败，默认重试策略会重试它。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/list-item-roots",
+        "status": "added",
+        "en": "List slot output now sits inside item roots, changing direct-child selectors, sibling relationships, and empty-state checks.",
+        "zh": "list slot 的输出现在位于行根内，直接子元素选择器、兄弟关系和空态判断都会受到影响。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/office-tools-renamed-document",
+        "status": "added",
+        "en": "The dsh-tool-office package and its office_render, office_convert, and office_recalculate tools are renamed to dsh-tool-document and document_render, document_convert, and document_recalculate.",
+        "zh": "dsh-tool-office 包及其 office_render、office_convert、office_recalculate 工具改名为 dsh-tool-document 和 document_render、document_convert、document_recalculate。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/react-19-client-runtime",
+        "status": "added",
+        "en": "The Web and Desktop clients run React 19 instead of React 18, so client plugins receive React 19 from the browser module table and compile against React 19 types.",
+        "zh": "Web 与 Desktop 客户端由 React 18 改为运行 React 19，客户端插件从浏览器模块表拿到 React 19，并按 React 19 的类型编译。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/responsive-standard-props",
+        "status": "added",
+        "en": "Hand-built Web Client Slot props must supply the responsive and document hooks.",
+        "zh": "手工构造 Web Client Slot props 时必须提供响应式钩子和文档钩子。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/sdk-cordis-inspect",
+        "status": "added",
+        "en": "The SDK profile adds the cordis_inspect runtime inspection tool.",
+        "zh": "SDK profile 新增 cordis_inspect 运行时检查工具。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/session-panel-indicators",
+        "status": "added",
+        "en": "Plugins that relied on the Session panel toggle to turn their output into a dot must now style the indicator themselves.",
+        "zh": "原先依靠会话面板开关把输出元素画成圆点的插件，升级后需要自行设置角标样式。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/slot-class-name-props",
+        "status": "added",
+        "en": "The contextMenu.button Factory and the conversation.hero.brand.mark slot no longer accept a className from the caller; the menu button takes a size instead.",
+        "zh": "contextMenu.button Factory 与 conversation.hero.brand.mark slot 不再接受调用方传入的 className；菜单按钮改为接受 size。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/sqlite-event-rows",
+        "status": "added",
+        "en": "The opt-in SQLite Session store now holds one row per event: the frameEvents setting is removed, and an existing database is upgraded on first open and can no longer be opened by earlier releases.",
+        "zh": "需手动启用的 SQLite Session 存储改为每个事件一行：frameEvents 设置已移除，现有数据库在首次打开时升级，且早期版本无法再打开。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/theme-standard-prop",
+        "status": "added",
+        "en": "Every Slot component now receives a required useTheme standard prop, so hand-built complete props need it and plugins drop their private theme sources.",
+        "zh": "每个 Slot 组件现在都会收到必需的 useTheme 标准 prop，手工构造的完整 props 需要补上它，插件也不再注入私有主题源。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/time-context-reminder",
+        "status": "added",
+        "en": "Time-context log text gains a system-reminder frame.",
+        "zh": "time-context 的日志文本加上 system-reminder 外框。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots",
+        "status": "added",
+        "en": "Tool executor packages become root tool registries that ctx.tools routes to, and step-time tool conditions are replaced by tools that providers add for each Agent.",
+        "zh": "工具执行器包改为根注册表，ctx.tools 以其为送达目标；步骤时的工具条件改由提供方为每个 Agent 添加的工具取代。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default",
+        "status": "added",
+        "en": "The voice input bundle's recognizer default changes from local SenseVoice to Automatic, which uses DeepSeek cloud recognition when a DeepSeek account or API key is available.",
+        "zh": "语音输入 Bundle 的识别服务默认值由本地 SenseVoice 改为“自动”：有 DeepSeek 账号或 API Key 时使用 DeepSeek 云端识别。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/windows-cua-identities",
+        "status": "added",
+        "en": "Windows Computer Use shares application consent between selections that report a common AUMID or executable path, without changing application IDs.",
+        "zh": "Windows 自动电脑操作在报告共同 AUMID 或可执行文件路径的选择之间共享应用授权，不改变应用 ID。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.2/workspace-changes-timeout",
+        "status": "added",
+        "en": "workspace-changes.timeoutMs now defaults to 3000 instead of 30000, so a turn whose git command runs longer than 3 seconds gets no changed-files card.",
+        "zh": "workspace-changes.timeoutMs 默认值由 30000 改为 3000，单条 git 命令超过 3 秒的轮次不再显示改动文件卡片。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/chat-node-presentation-hook",
+        "status": "added",
+        "en": "Chat node renderers receive usePresentation from the node slot, and the exported PresentationInjected type is removed.",
+        "zh": "Chat 节点 renderer 改由节点槽位提供 usePresentation，导出类型 PresentationInjected 被删除。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/cordis-emit-error-isolation",
+        "status": "added",
+        "en": "`ctx.emit()` now runs every listener, throws their synchronous errors as one `AggregateError`, and logs a rejected listener promise instead of letting it escape.",
+        "zh": "`ctx.emit()` 现在会运行全部监听器，把它们的同步错误合并为一个 `AggregateError` 抛出，并把被拒绝的监听器 promise 记录到日志而不是任其逃逸。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/cordis-listener-removal-snapshot",
+        "status": "added",
+        "en": "A listener unregistered before its turn in an active dispatch no longer runs; every dispatch mode skips it and a `waterfall` chain continues at the next listener.",
+        "zh": "活跃 dispatch 中在其轮次之前被注销的监听器不再执行；各分发模式都会跳过它，`waterfall` 链继续到下一个监听器。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/cua-application-authorization",
+        "status": "added",
+        "en": "The macOS and Windows Computer Use helpers omit persistable from native getApp authorization records.",
+        "zh": "macOS 和 Windows 自动电脑操作辅助程序在原生 getApp 授权记录中省略 persistable 字段。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/cua-macos-other-spaces",
+        "status": "added",
+        "en": "macOS Computer Use shows windows on other Spaces in place, reports activate dispatch only for a sent request, and rejects unexposed other-Space trees with WINDOW_ON_OTHER_SPACE.",
+        "zh": "macOS Computer Use 在窗口所在的桌面原位显示其他桌面的窗口，activate 只在实际发出请求时报告已派发，辅助功能未暴露的其他桌面窗口读树返回 WINDOW_ON_OTHER_SPACE。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/cua-macos-window-obscured",
+        "status": "added",
+        "en": "macOS Computer Use reports system-pointer input over a covered point of the selected window as WINDOW_OBSCURED instead of FOREGROUND_REQUIRED.",
+        "zh": "macOS Computer Use 把所选窗口内被遮挡点上的系统指针输入报告为 WINDOW_OBSCURED，不再报告为 FOREGROUND_REQUIRED。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/cua-system-input-default",
+        "status": "added",
+        "en": "Computer Use profiles must now opt in before requesting system mouse or keyboard input.",
+        "zh": "Computer Use 现在默认禁止请求使用系统鼠标和键盘。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/desktop-files-remote",
+        "status": "added",
+        "en": "Desktop file actions move to the desktopFiles Remote namespace under new method names, and the nativeOpen option moves to workspace-files.",
+        "zh": "桌面文件操作迁至 desktopFiles Remote 命名空间并改用新方法名，nativeOpen 配置迁至 workspace-files。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/desktop-three-channels",
+        "status": "added",
+        "en": "Desktop exposes Development separately from hidden Nightly and limits website installers to Stable builds.",
+        "zh": "桌面版公开开发版渠道，将每日构建独立为隐藏选项，并限制官网只能发布正式版构建。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/directory-picker-composition",
+        "status": "added",
+        "en": "The adaptive directory picker mounts only a Host backend; both browser surfaces are always-registered Component Factories, and GUI compositions no longer pin an interaction by composing package rows.",
+        "zh": "自适应目录选择器只挂载 Host 后端；两个浏览器 surface 都是常驻注册的 Component Factory，GUI 组合不再通过组合包行来固定交互方式。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/environment-protocol-1",
+        "status": "added",
+        "en": "The execution environment speaks wire protocol 1.0 and installs its SSH daemon at a path named by the protocol major, so a daemon of the integer protocol 3 is refused instead of replaced.",
+        "zh": "执行环境改用线协议 1.0，并把 SSH 守护进程安装在以协议 major 命名的路径，因此整数协议 3 的守护进程会被拒绝，而不是被替换。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/liveshare-plugin-offer-waits-for-bundles",
+        "status": "added",
+        "en": "LiveShare offers share viewers no plugin method until the plugin manager reports its bundles, and never offers a component of a core profile bundle.",
+        "zh": "LiveShare 在插件管理器报告 bundle 列表之前不向分享读者开放任何插件方法，并且从不开放核心 profile bundle 的组件。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/macos-cua-foreground-input",
+        "status": "added",
+        "en": "macOS Computer Use can refuse foreground actions during user input.",
+        "zh": "用户操作 Mac 时，Computer Use 可能拒绝需要前台的动作。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/message-feedback-live-sessions",
+        "status": "added",
+        "en": "Message feedback operations now need a live Session; cold feedback writes, cold reads, the feedback/committed event, and cold telemetry uploads are removed.",
+        "zh": "消息反馈操作现在需要活跃 Session；冷反馈写入、冷读取、feedback/committed 事件与冷遥测上传均已移除。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/models-remote",
+        "status": "added",
+        "en": "Clients and access policies must use the models Remote namespace for the model catalog and login default.",
+        "zh": "客户端和访问策略必须通过 models Remote namespace 读取模型目录和初始化登录后的默认模型。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/pi-ai-model-catalog",
+        "status": "added",
+        "en": "The pi-ai 1.8.0 catalog removes 310 model IDs, lowers some model capacities, and moves the Qwen Token Plan endpoints.",
+        "zh": "pi-ai 1.8.0 目录移除了 310 个模型 ID，降低了部分模型容量，并更换了 Qwen Token Plan 的端点。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/pi-ai-request-defaults",
+        "status": "added",
+        "en": "pi-ai 1.8.0 changes the default system role, the empty tool list, Anthropic message threads, and HTTP 413 classification of provider requests.",
+        "zh": "pi-ai 1.8.0 改变了提供商请求的默认系统角色、空工具列表、Anthropic 消息线程和 HTTP 413 的分类。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/ptc-state-loss",
+        "status": "added",
+        "en": "Custom persistent PTC providers must report state loss to preserve the model reminder after a host reset.",
+        "zh": "自定义持久 PTC 提供方需要报告环境失效，模型才能在宿主重置后收到提醒。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/session-construction-data",
+        "status": "added",
+        "en": "Session construction consumes writable Session data; the legacy static factories and SessionStore creation/fork overloads are removed.",
+        "zh": "Session 构造消费可写 Session 数据；旧静态工厂与 SessionStore 创建/fork 重载被移除。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/session-data-package",
+        "status": "added",
+        "en": "Session data moves into the new `@deepseek-ai/dsh-session-data` library; sessions are created, resumed, read, and forked through `ctx.sessionData`.",
+        "zh": "会话数据迁入新的库包 `@deepseek-ai/dsh-session-data`；会话经 `ctx.sessionData` 创建、恢复、读取与 fork，该服务由插件 `@deepseek-ai/dsh-session-data-persisted` 提供。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/session-empty-seed",
+        "status": "added",
+        "en": "Creating a Session with an explicitly empty seed and no fork lineage no longer appends `session/end-seed`; it creates the same fresh Session as omitting the seed.",
+        "zh": "以显式为空的 seed 创建没有 fork lineage 的 Session 时不再追加 `session/end-seed`；结果与省略 seed 创建的全新 Session 相同。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/session-panel-indicator-removed",
+        "status": "added",
+        "en": "The `conversation.session.panel.indicator` slot is removed, so marks on the Session panel toggle no longer render.",
+        "zh": "`conversation.session.panel.indicator` 插槽已移除，会话面板开关上不再渲染角标。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/session-store-package",
+        "status": "added",
+        "en": "`@deepseek-ai/dsh-session` is no longer a plugin: compositions mount `@deepseek-ai/dsh-session-store`, which also exports the `Session` and `SessionStore` classes and the other names that moved with them.",
+        "zh": "`@deepseek-ai/dsh-session` 不再是插件：组合改为挂载 `@deepseek-ai/dsh-session-store`，该包还导出 `Session` 与 `SessionStore` 类以及随之迁移的其他名称。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.3/tool-call-parent",
+        "status": "added",
+        "en": "ToolExecutionInput.parent is now an object holding the enclosing execution's token and target, not the token itself.",
+        "zh": "ToolExecutionInput.parent 现在是一个对象，包含外层执行的 token 与目标，不再是 token 本身。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry",
+        "status": "added",
+        "en": "`@deepseek-ai/dsh-agent-loop` no longer exposes factory creation methods or the launcher-configured agent identity context value; use `ctx.agents`.",
+        "zh": "`@deepseek-ai/dsh-agent-loop` 不再公开工厂创建方法或启动器配置的 agent 标识上下文值；请改用 `ctx.agents`。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/app-cast-frame-rate",
+        "status": "added",
+        "en": "The app-cast frameRate default drops from 30 to 15, so live window previews refresh at most half as often.",
+        "zh": "app-cast 的 frameRate 默认值由 30 降为 15，实时窗口预览的刷新频率最多只有原来的一半。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/cua-macos-window-watches",
+        "status": "added",
+        "en": "macOS Computer Use applies recentActivityWindowMs to one-shot window watches.",
+        "zh": "macOS Computer Use 使用 recentActivityWindowMs 设置一次性窗口监视的时长。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/cua-windows-user-active",
+        "status": "added",
+        "en": "Windows Computer Use can skip a desktop action while someone is using the PC.",
+        "zh": "用户正在使用电脑时，Windows Computer Use 可以跳过桌面动作。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/declarative-agent-config",
+        "status": "added",
+        "en": "`@deepseek-ai/dsh-agent-loop` no longer accepts `config.agents` or emits `agent-loop/config-start-failed`; create and resume Agents through `ctx.agents`.",
+        "zh": "`@deepseek-ai/dsh-agent-loop` 不再接受 `config.agents`，也不再发出 `agent-loop/config-start-failed`；请通过 `ctx.agents` 创建和恢复 Agent。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired",
+        "status": "added",
+        "en": "The DeepSeek chat import optional bundle is removed; the Web composition mounts its row, and the import opens from Settings → General instead of the button beside New session.",
+        "zh": "“DeepSeek 会话导入”可选 bundle 已移除；Web 组合自行挂载它的行，导入入口从“新建会话”旁的按钮改到“设置 → 通用设置”。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename",
+        "status": "added",
+        "en": "The tool execution environment packages, Cordis services, persisted `workspace-root/change` field, and default remote SSH daemon path are renamed to execution host (`exec-host`) and `daemon`.",
+        "zh": "工具执行环境相关的包、Cordis 服务、持久化 `workspace-root/change` 字段及默认远程 SSH 守护进程路径改名为执行主机（`exec-host`）与 `daemon`。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-bootstrap-settings",
+        "status": "added",
+        "en": "The SSH execution host's top-level ripgrep download settings move under `bootstrap`.",
+        "zh": "SSH 执行主机的顶层 ripgrep 下载设置移入 `bootstrap`。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime",
+        "status": "added",
+        "en": "SSH execution hosts provision a managed Node executable unless a destination executable is configured.",
+        "zh": "除非指定目标机器上已有的 Node 可执行文件，否则 SSH 执行主机会准备受管理的 Node 可执行文件。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/forge-tool-missing-failure",
+        "status": "added",
+        "en": "ForgeFailure.code and ForgeReadiness.state gain tool-missing, which forge-github and forge-gitlab return when gh or glab is not found, so an exhaustive switch over either no longer compiles.",
+        "zh": "ForgeFailure.code 和 ForgeReadiness.state 新增 tool-missing，forge-github 和 forge-gitlab 在找不到 gh 或 glab 时返回它，对这两个联合类型做穷尽 switch 的代码因此无法通过编译。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/forge-viewer-list-queries",
+        "status": "added",
+        "en": "ForgeViewerQuery requires state, order, and author, and ChangeRequestSummary requires state and createdAt, so a Forge provider's viewer lists and every caller of listForViewer change.",
+        "zh": "ForgeViewerQuery 新增必填的 state、order 和 author，ChangeRequestSummary 新增必填的 state 和 createdAt，Forge 提供方的登录用户列表以及 listForViewer 的每个调用方都要修改。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/pi-ai-1-9-model-catalog",
+        "status": "added",
+        "en": "The pi-ai 1.9.0 catalog removes 22 chat model IDs, including three on each Qwen Token Plan standard route, and lowers some OpenRouter model capacities.",
+        "zh": "pi-ai 1.9.0 目录移除了 22 个聊天模型 ID，其中包括两条 Qwen Token Plan 普通路由各 3 个，并降低了部分 OpenRouter 模型的容量。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/projection-cache-cached-snapshot-options",
+        "status": "added",
+        "en": "`ctx.sessionProjectionCache.cachedPredecessorTitle(header)` is removed; `ctx.sessionProjections.getProjectionsFromCache(header, keys, { acceptLowerFormatVersion: true })` reads a record written under the header's Session format version or a lower one.",
+        "zh": "`ctx.sessionProjectionCache.cachedPredecessorTitle(header)` 已移除；`ctx.sessionProjections.getProjectionsFromCache(header, keys, { acceptLowerFormatVersion: true })` 读取 header 的 Session 格式版本或更低版本写下的记录。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/ptc-bootstrap-protocol",
+        "status": "added",
+        "en": "Custom Node PTC bootstraps configured via launch.bootstrapPath must upgrade from protocol 5 to protocol 6.",
+        "zh": "通过 launch.bootstrapPath 配置的自定义 Node PTC bootstrap 必须从协议 5 升级到协议 6。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/session-data-service-binding",
+        "status": "added",
+        "en": "`ArraySessionData` and `ReadonlyArraySessionData` take the `sessionData` service that creates them as a second constructor argument; a service instance expires with its plugin, after which `create`, `open`, and the `fork` of its data refuse before storage.",
+        "zh": "`ArraySessionData` 与 `ReadonlyArraySessionData` 的构造函数新增第二个参数——创建它们的 `sessionData` 服务；服务实例随其插件过期，此后 `create`、`open` 与其数据的 `fork` 在触及存储之前拒绝。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api",
+        "status": "added",
+        "en": "The `sessionActivities` service is renamed to `sessionPanelActivities` with updated registration and item types, and client entry points drop internal panel and section component prop re-exports.",
+        "zh": "`sessionActivities` 服务重命名为 `sessionPanelActivities` 并更新注册方法与条目类型，客户端入口移除了内部面板与分栏组件属性类型的重导出。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication",
+        "status": "added",
+        "en": "Projection change feeds publish one frame per driven event, tag it with the log watermark its values reflect, and publish a client-visible unit once on its first driven event.",
+        "zh": "投影变更通知对每个被驱动事件发布一帧、以其值反映到的日志 watermark 标记，并在客户端可见单元首次被驱动时发布一次。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/session-projection-stopped-units",
+        "status": "added",
+        "en": "A projection unit whose `apply` throws stops at the events it accepted instead of failing reads and drives; `ProjectionSnapshot` reports it through new `meta` and `error` fields.",
+        "zh": "投影单元的 `apply` 抛错时停在它已接受的事件处，不再让读取与驱动失败；`ProjectionSnapshot` 通过新增的 `meta` 与 `error` 字段报告它。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/session-state-map",
+        "status": "added",
+        "en": "Registered Session state moves from the projection registry into `ctx.sessionData`; `evaluateState`, the projection checkpoint methods, and the projection-cache read facades are removed.",
+        "zh": "注册的 Session 状态从投影注册表迁入 `ctx.sessionData`；`evaluateState`、投影的 checkpoint 方法与投影缓存的读取门面被删除。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/subagent-continuable-provider",
+        "status": "added",
+        "en": "Local subagent providers declare continuable in place of prepareContinuable(), and the subagent manager selects the parent history a child inherits.",
+        "zh": "本地 subagent 提供方以 continuable 声明代替 prepareContinuable()，由 subagent 管理器选定子级继承的父级历史。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/unrecorded-session-preset",
+        "status": "added",
+        "en": "A Session without a recorded agent preset now records one when it starts a turn in a Web or Desktop profile, and the headless one-shot runner then refuses to adopt it.",
+        "zh": "没有 Agent 预设记录的会话在 Web 或桌面端 profile 中开始一轮时会记录预设，headless 的一次性运行此后拒绝接管它。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin",
+        "status": "added",
+        "en": "@deepseek-ai/dsh-working-directory no longer adds the Current working directory line to model requests or checks the directory before each request; the new @deepseek-ai/dsh-working-directory-context plugin does.",
+        "zh": "@deepseek-ai/dsh-working-directory 不再向模型请求加入 Current working directory 一行，也不再在每次请求之前检查目录；改由新的 @deepseek-ai/dsh-working-directory-context 插件完成。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed",
+        "status": "added",
+        "en": "The experimental `@deepseek-ai/dsh-client-ui-rewind` bundle, its `ctx.rewind` service and `rewind` Remote, and its sent-message retract control are removed.",
+        "zh": "实验性的 `@deepseek-ai/dsh-client-ui-rewind` bundle、`ctx.rewind` 服务与 `rewind` Remote 以及已发送消息下的撤回控件已移除。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired",
+        "status": "added",
+        "en": "Computer use moves from an optional bundle to a built-in profile setting.",
+        "zh": "自动电脑操作从可选组合包移入内置插件配置，开关按 profile 保存。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.3.0-rc.2/chat-tools",
+        "status": "added",
+        "en": "The built-in Chat preset omits the working directory line and limits tools to Web search and fetch.",
+        "zh": "内置聊天预设省略工作目录提示，只提供网页搜索和抓取工具。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.3.0-rc.2/computer-use-skill",
+        "status": "added",
+        "en": "Native Computer Use providers now offer the built-in computer-use skill by default, which can override a same-name skill.",
+        "zh": "原生电脑操作提供方默认注册内置的 computer-use 技能，可能会覆盖同名技能。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled",
+        "status": "added",
+        "en": "Computer use loads by default on macOS and Windows, so a profile that omits ui-cua.enabled now exposes its tools and window previews.",
+        "zh": "自动电脑操作在 macOS 和 Windows 上默认开启，未设置 ui-cua.enabled 的配置会开始加载其工具与窗口预览。"
+      },
+      {
+        "path": "docs/upgrade-guide/v0.3.0-rc.2/cua-native-cleanup",
+        "status": "added",
+        "en": "Old native build output can stop make clean after the Computer use packages move out of the experimental group.",
+        "zh": "自动电脑操作相关包移出实验组后，旧目录里的原生构建产物可能导致 make clean 中止。"
+      }
+    ],
+    "catalog": {
+      "changes": {
+        "CONNECTOR_BUNDLES": {
+          "added": [
+            "@deepseek-ai/dsh-feishu",
+            "@deepseek-ai/dsh-wecom",
+            "@deepseek-ai/dsh-dingtalk",
+            "@deepseek-ai/dsh-tencent-meeting",
+            "@deepseek-ai/dsh-notion",
+            "@deepseek-ai/dsh-tencent-docs",
+            "@deepseek-ai/dsh-linear"
+          ],
+          "removed": []
+        },
+        "OPTIONAL_BUNDLES": {
+          "added": [
+            "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+            "@deepseek-ai/dsh-read-aloud-bundle",
+            "@deepseek-ai/dsh-session-auto-resume",
+            "@deepseek-ai/dsh-client-ui-connectors",
+            "@deepseek-ai/dsh-client-ui-exec-host"
+          ],
+          "removed": [
+            "@deepseek-ai/dsh-cua-bundle",
+            "@deepseek-ai/dsh-cua-mcp",
+            "@deepseek-ai/dsh-deepseek-chat-import"
+          ]
+        }
+      },
+      "optional": [
+        "@deepseek-ai/dsh-timeline",
+        "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+        "@deepseek-ai/dsh-experimental-session-search",
+        "@deepseek-ai/dsh-experimental-ralph-bundle",
+        "@deepseek-ai/dsh-experimental-terminal-bundle",
+        "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "@deepseek-ai/dsh-read-aloud-bundle",
+        "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-inspector-profile",
+        "@deepseek-ai/dsh-experimental-liveshare",
+        "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+        "@deepseek-ai/dsh-experimental-tool-worktree",
+        "@deepseek-ai/dsh-experimental-forge-bundle",
+        "@deepseek-ai/dsh-session-auto-resume",
+        "@deepseek-ai/dsh-client-ui-connectors",
+        "@deepseek-ai/dsh-client-ui-exec-host"
+      ],
+      "onDemand": [
+        "@deepseek-ai/dsh-subagent-claude-code",
+        "@deepseek-ai/dsh-subagent-codex",
+        "@deepseek-ai/dsh-feishu",
+        "@deepseek-ai/dsh-wecom",
+        "@deepseek-ai/dsh-dingtalk",
+        "@deepseek-ai/dsh-tencent-meeting",
+        "@deepseek-ai/dsh-notion",
+        "@deepseek-ai/dsh-tencent-docs",
+        "@deepseek-ai/dsh-linear"
+      ]
+    },
+    "profileRows": {
+      "acp": [
+        {
+          "row": "agent-preset-registry",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset-registry disabled=true"
+        },
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-executor-ptc",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+          "after": ""
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+        },
+        {
+          "row": "working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        }
+      ],
+      "web": [
+        {
+          "row": "cordis-inspect-providers",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-cordis disabled=false",
+          "after": ""
+        },
+        {
+          "row": "cua-runtime",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cua disabled=false"
+        },
+        {
+          "row": "cua-runtime/app-cast",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-app-cast disabled=false"
+        },
+        {
+          "row": "cua-runtime/cua-animations",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cua-animations disabled=false"
+        },
+        {
+          "row": "cua-runtime/cua-macos",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cua-macos disabled=when !!js process.platform !== 'darwin'"
+        },
+        {
+          "row": "cua-runtime/cua-provider-registry",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-computer-use disabled=false"
+        },
+        {
+          "row": "cua-runtime/cua-windows",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cua-windows disabled=when !!js process.platform !== 'win32'"
+        },
+        {
+          "row": "cua-runtime/frame-forwarding",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-frame-forwarding disabled=false"
+        },
+        {
+          "row": "deepseek-chat-import",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-deepseek-chat-import disabled=false"
+        },
+        {
+          "row": "device-hub",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-device-hub disabled=false"
+        },
+        {
+          "row": "preset-chat",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset disabled=false"
+        },
+        {
+          "row": "preset-chat/compaction",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-chat/compaction/command-compact",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-compact disabled=false"
+        },
+        {
+          "row": "preset-chat/compaction/compaction-basic",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=false"
+        },
+        {
+          "row": "preset-chat/latest-reminder",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-latest-reminder disabled=false"
+        },
+        {
+          "row": "preset-chat/optional-working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        },
+        {
+          "row": "preset-chat/persona",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-persona disabled=false"
+        },
+        {
+          "row": "preset-chat/tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "preset-chat/tool-web",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-web disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-document",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-document disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-executor-ptc",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=false",
+          "after": ""
+        },
+        {
+          "row": "preset-ptc/tool-office",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-office disabled=false",
+          "after": ""
+        },
+        {
+          "row": "preset-ptc/tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-document",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-document disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-office",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-office disabled=false",
+          "after": ""
+        },
+        {
+          "row": "script-realm",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-script-realm disabled=false"
+        },
+        {
+          "row": "script-realm-iframe",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-script-realm-iframe disabled=false"
+        },
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "shared-texture",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-shared-texture disabled=false"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-executor-ptc",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+          "after": ""
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+        },
+        {
+          "row": "ui-cua",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cua disabled=when !!js \"process.platform !== 'darwin' && process.platform !== 'win32'\""
+        },
+        {
+          "row": "ui-device-info",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-device-info disabled=false"
+        },
+        {
+          "row": "ui-directory-picker-browse",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-directory-picker-browse disabled=false"
+        },
+        {
+          "row": "ui-directory-picker-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-directory-picker-native disabled=false"
+        },
+        {
+          "row": "ui-dockkit",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-dockkit disabled=false"
+        },
+        {
+          "row": "ui-primitives",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-primitives disabled=false"
+        },
+        {
+          "row": "ui-react",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-react disabled=false"
+        },
+        {
+          "row": "ui-responsive",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-responsive disabled=false"
+        },
+        {
+          "row": "ui-slots",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-client-ui-slots disabled=false"
+        },
+        {
+          "row": "working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        }
+      ],
+      "headless": [
+        {
+          "row": "agent-preset-registry",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset-registry disabled=false"
+        },
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-executor-ptc",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+          "after": ""
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+        },
+        {
+          "row": "working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        }
+      ],
+      "sdk": [
+        {
+          "row": "agent-preset-registry",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset-registry disabled=true"
+        },
+        {
+          "row": "cordis-host-runner",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cordis-host-runner disabled=false"
+        },
+        {
+          "row": "mcp-manager",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-mcp-manager disabled=false"
+        },
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "tool-cordis",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-cordis disabled=false"
+        },
+        {
+          "row": "tool-document",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-document disabled=false"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-executor-ptc",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+          "after": ""
+        },
+        {
+          "row": "tool-office",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-office disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+        },
+        {
+          "row": "working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        }
+      ],
+      "sdk-preset": [
+        {
+          "row": "agent-instructions",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-agent-instructions disabled=false",
+          "after": "@deepseek-ai/dsh-agent-instructions disabled=true"
+        },
+        {
+          "row": "agent-preset-registry",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset-registry disabled=false"
+        },
+        {
+          "row": "command-compact",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-command-compact disabled=false",
+          "after": "@deepseek-ai/dsh-command-compact disabled=true"
+        },
+        {
+          "row": "command-goal",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-command-goal disabled=false",
+          "after": "@deepseek-ai/dsh-command-goal disabled=true"
+        },
+        {
+          "row": "compaction-basic",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-compaction-basic disabled=false",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=true"
+        },
+        {
+          "row": "cordis-host-runner",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-cordis-host-runner disabled=false"
+        },
+        {
+          "row": "hmr",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-hmr disabled=true",
+          "after": "@deepseek-ai/dsh-hmr disabled=when !!js \"!ctx.get('profileContext')\""
+        },
+        {
+          "row": "mcp-manager",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-mcp-manager disabled=false"
+        },
+        {
+          "row": "plan-mode",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-plan-mode disabled=false",
+          "after": "@deepseek-ai/dsh-plan-mode disabled=true"
+        },
+        {
+          "row": "present",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-present disabled=false",
+          "after": "@deepseek-ai/dsh-tool-present disabled=true"
+        },
+        {
+          "row": "preset-chat",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset disabled=false"
+        },
+        {
+          "row": "preset-chat/compaction",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-chat/compaction/command-compact",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-compact disabled=false"
+        },
+        {
+          "row": "preset-chat/compaction/compaction-basic",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=false"
+        },
+        {
+          "row": "preset-chat/latest-reminder",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-latest-reminder disabled=false"
+        },
+        {
+          "row": "preset-chat/optional-working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        },
+        {
+          "row": "preset-chat/persona",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-persona disabled=false"
+        },
+        {
+          "row": "preset-chat/tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "preset-chat/tool-web",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-web disabled=false"
+        },
+        {
+          "row": "preset-cordis",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset disabled=false"
+        },
+        {
+          "row": "preset-cordis/agent-instructions",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-instructions disabled=false"
+        },
+        {
+          "row": "preset-cordis/command-goal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-goal disabled=false"
+        },
+        {
+          "row": "preset-cordis/compaction",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-cordis/compaction/command-compact",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-compact disabled=false"
+        },
+        {
+          "row": "preset-cordis/compaction/compaction-basic",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=false"
+        },
+        {
+          "row": "preset-cordis/compaction/tool-result-pruner",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-tool-result-pruner disabled=false"
+        },
+        {
+          "row": "preset-cordis/delegation",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-cordis/delegation/tool-subagent",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "preset-cordis/delegation/tool-subagent-control",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent-control disabled=false"
+        },
+        {
+          "row": "preset-cordis/delegation/tool-subagent-fork",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "preset-cordis/delegation/tool-workflow",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-workflow disabled=false"
+        },
+        {
+          "row": "preset-cordis/delegation/workflow-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-workflow-ptc disabled=false"
+        },
+        {
+          "row": "preset-cordis/persona",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-persona disabled=false"
+        },
+        {
+          "row": "preset-cordis/planning",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-cordis/planning/plan-mode",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plan-mode disabled=false"
+        },
+        {
+          "row": "preset-cordis/present",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-present disabled=false"
+        },
+        {
+          "row": "preset-cordis/skill-filesystem",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-skill-filesystem disabled=false"
+        },
+        {
+          "row": "preset-cordis/time-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-time-context disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-ask-user",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-ask-user disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-bash",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-bash disabled=when !!js process.platform === 'win32'"
+        },
+        {
+          "row": "preset-cordis/tool-cordis",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-cordis disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-fs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-fs-search",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs-search disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-goal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-goal disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-jobs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-jobs disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-plugin-manager",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plugin-manager disabled=when !!js \"!ctx.get('profileContext')\""
+        },
+        {
+          "row": "preset-cordis/tool-plugin-market",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plugin-market disabled=when !!js \"!ctx.get('profileContext')\""
+        },
+        {
+          "row": "preset-cordis/tool-pwsh",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-pwsh disabled=when !!js process.platform !== 'win32'"
+        },
+        {
+          "row": "preset-cordis/tool-schedule",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-schedule disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-skill",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-skill disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-todo",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-todo disabled=false"
+        },
+        {
+          "row": "preset-cordis/tool-web",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-web disabled=false"
+        },
+        {
+          "row": "preset-minimal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset disabled=false"
+        },
+        {
+          "row": "preset-minimal/compaction",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-minimal/compaction/command-compact",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-compact disabled=false"
+        },
+        {
+          "row": "preset-minimal/compaction/compaction-basic",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=false"
+        },
+        {
+          "row": "preset-minimal/persistent-shell",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-minimal/persistent-shell/persistent-bash",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-bash-persistent disabled=when !!js process.platform === 'win32'"
+        },
+        {
+          "row": "preset-minimal/persistent-shell/persistent-pwsh",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-pwsh-persistent disabled=when !!js process.platform !== 'win32'"
+        },
+        {
+          "row": "preset-minimal/persistent-shell/pty",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-terminal disabled=false"
+        },
+        {
+          "row": "preset-minimal/persistent-shell/terminal-bash",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-terminal-bash disabled=when !!js process.platform === 'win32'"
+        },
+        {
+          "row": "preset-minimal/persistent-shell/terminal-pwsh",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-terminal-bash disabled=when !!js process.platform !== 'win32'"
+        },
+        {
+          "row": "preset-minimal/persona",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-persona disabled=false"
+        },
+        {
+          "row": "preset-minimal/tool-fs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs disabled=false"
+        },
+        {
+          "row": "preset-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset disabled=false"
+        },
+        {
+          "row": "preset-ptc/agent-instructions",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-instructions disabled=false"
+        },
+        {
+          "row": "preset-ptc/command-goal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-goal disabled=false"
+        },
+        {
+          "row": "preset-ptc/compaction",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-ptc/compaction/command-compact",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-compact disabled=false"
+        },
+        {
+          "row": "preset-ptc/compaction/compaction-basic",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=false"
+        },
+        {
+          "row": "preset-ptc/compaction/tool-result-pruner",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-tool-result-pruner disabled=false"
+        },
+        {
+          "row": "preset-ptc/delegation",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-ptc/delegation/tool-subagent",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "preset-ptc/delegation/tool-subagent-control",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent-control disabled=false"
+        },
+        {
+          "row": "preset-ptc/delegation/tool-subagent-fork",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "preset-ptc/delegation/tool-workflow",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-workflow disabled=true"
+        },
+        {
+          "row": "preset-ptc/delegation/workflow-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-workflow-ptc disabled=true"
+        },
+        {
+          "row": "preset-ptc/persona",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-persona disabled=false"
+        },
+        {
+          "row": "preset-ptc/planning",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-ptc/planning/plan-mode",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plan-mode disabled=false"
+        },
+        {
+          "row": "preset-ptc/present",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-present disabled=false"
+        },
+        {
+          "row": "preset-ptc/skill-filesystem",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-skill-filesystem disabled=false"
+        },
+        {
+          "row": "preset-ptc/time-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-time-context disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-ask-user",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-ask-user disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-bash",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-bash disabled=when !!js process.platform === 'win32'"
+        },
+        {
+          "row": "preset-ptc/tool-document",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-document disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-fs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-fs-search",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs-search disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-goal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-goal disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-jobs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-jobs disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-plugin-manager",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plugin-manager disabled=when !!js \"!ctx.get('profileContext')\""
+        },
+        {
+          "row": "preset-ptc/tool-plugin-market",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plugin-market disabled=true"
+        },
+        {
+          "row": "preset-ptc/tool-pwsh",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-pwsh disabled=when !!js process.platform !== 'win32'"
+        },
+        {
+          "row": "preset-ptc/tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-schedule",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-schedule disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-skill",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-skill disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-todo",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-todo disabled=false"
+        },
+        {
+          "row": "preset-ptc/tool-web",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-web disabled=false"
+        },
+        {
+          "row": "preset-standard",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-preset disabled=false"
+        },
+        {
+          "row": "preset-standard/agent-instructions",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-agent-instructions disabled=false"
+        },
+        {
+          "row": "preset-standard/command-goal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-goal disabled=false"
+        },
+        {
+          "row": "preset-standard/compaction",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-standard/compaction/command-compact",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-command-compact disabled=false"
+        },
+        {
+          "row": "preset-standard/compaction/compaction-basic",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-basic disabled=false"
+        },
+        {
+          "row": "preset-standard/compaction/tool-result-pruner",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-compaction-tool-result-pruner disabled=false"
+        },
+        {
+          "row": "preset-standard/delegation",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-standard/delegation/tool-subagent",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "preset-standard/delegation/tool-subagent-control",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent-control disabled=false"
+        },
+        {
+          "row": "preset-standard/delegation/tool-subagent-fork",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "preset-standard/delegation/tool-workflow",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-workflow disabled=false"
+        },
+        {
+          "row": "preset-standard/delegation/workflow-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-workflow-ptc disabled=false"
+        },
+        {
+          "row": "preset-standard/persona",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-persona disabled=false"
+        },
+        {
+          "row": "preset-standard/planning",
+          "change": "added",
+          "before": "",
+          "after": "cordis:group disabled=false"
+        },
+        {
+          "row": "preset-standard/planning/plan-mode",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plan-mode disabled=false"
+        },
+        {
+          "row": "preset-standard/present",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-present disabled=false"
+        },
+        {
+          "row": "preset-standard/skill-filesystem",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-skill-filesystem disabled=false"
+        },
+        {
+          "row": "preset-standard/time-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-time-context disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-ask-user",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-ask-user disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-bash",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-bash disabled=when !!js process.platform === 'win32'"
+        },
+        {
+          "row": "preset-standard/tool-cordis",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-cordis disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-document",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-document disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-fs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-fs-search",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-fs-search disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-goal",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-goal disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-jobs",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-jobs disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-plugin-manager",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plugin-manager disabled=when !!js \"!ctx.get('profileContext')\""
+        },
+        {
+          "row": "preset-standard/tool-plugin-market",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-plugin-market disabled=true"
+        },
+        {
+          "row": "preset-standard/tool-pwsh",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-pwsh disabled=when !!js process.platform !== 'win32'"
+        },
+        {
+          "row": "preset-standard/tool-schedule",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-schedule disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-skill",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-skill disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-todo",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-todo disabled=false"
+        },
+        {
+          "row": "preset-standard/tool-web",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-web disabled=false"
+        },
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "skill-filesystem",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-skill-filesystem disabled=false",
+          "after": "@deepseek-ai/dsh-skill-filesystem disabled=true"
+        },
+        {
+          "row": "subagent-model-selection-settings",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=false"
+        },
+        {
+          "row": "time-context",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-time-context disabled=false",
+          "after": "@deepseek-ai/dsh-time-context disabled=true"
+        },
+        {
+          "row": "tool-ask-user",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-ask-user disabled=false",
+          "after": "@deepseek-ai/dsh-tool-ask-user disabled=true"
+        },
+        {
+          "row": "tool-bash",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-bash disabled=when !!js process.platform === 'win32'",
+          "after": "@deepseek-ai/dsh-tool-bash disabled=true"
+        },
+        {
+          "row": "tool-cordis",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-cordis disabled=true"
+        },
+        {
+          "row": "tool-document",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-document disabled=true"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-executor-ptc",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-ptc disabled=true",
+          "after": ""
+        },
+        {
+          "row": "tool-fs",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-fs disabled=false",
+          "after": "@deepseek-ai/dsh-tool-fs disabled=true"
+        },
+        {
+          "row": "tool-fs-search",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-fs-search disabled=false",
+          "after": "@deepseek-ai/dsh-tool-fs-search disabled=true"
+        },
+        {
+          "row": "tool-goal",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-goal disabled=false",
+          "after": "@deepseek-ai/dsh-tool-goal disabled=true"
+        },
+        {
+          "row": "tool-jobs",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-jobs disabled=false",
+          "after": "@deepseek-ai/dsh-tool-jobs disabled=true"
+        },
+        {
+          "row": "tool-office",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-office disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-plugin-manager",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-plugin-manager disabled=false",
+          "after": "@deepseek-ai/dsh-plugin-manager disabled=true"
+        },
+        {
+          "row": "tool-pwsh",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-pwsh disabled=when !!js process.platform !== 'win32'",
+          "after": "@deepseek-ai/dsh-tool-pwsh disabled=true"
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "tool-registry-ptc",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-ptc disabled=true"
+        },
+        {
+          "row": "tool-result-pruner",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-compaction-tool-result-pruner disabled=false",
+          "after": "@deepseek-ai/dsh-compaction-tool-result-pruner disabled=true"
+        },
+        {
+          "row": "tool-schedule",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-schedule disabled=false",
+          "after": "@deepseek-ai/dsh-tool-schedule disabled=true"
+        },
+        {
+          "row": "tool-skill",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-skill disabled=false",
+          "after": "@deepseek-ai/dsh-tool-skill disabled=true"
+        },
+        {
+          "row": "tool-subagent",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-subagent disabled=false",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=true"
+        },
+        {
+          "row": "tool-subagent-control",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-subagent-control disabled=false",
+          "after": "@deepseek-ai/dsh-tool-subagent-control disabled=true"
+        },
+        {
+          "row": "tool-subagent-fork",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-subagent disabled=false",
+          "after": "@deepseek-ai/dsh-tool-subagent disabled=true"
+        },
+        {
+          "row": "tool-todo",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-todo disabled=false",
+          "after": "@deepseek-ai/dsh-tool-todo disabled=true"
+        },
+        {
+          "row": "tool-web",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-web disabled=false",
+          "after": "@deepseek-ai/dsh-tool-web disabled=true"
+        },
+        {
+          "row": "tool-workflow",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-tool-workflow disabled=false",
+          "after": "@deepseek-ai/dsh-tool-workflow disabled=true"
+        },
+        {
+          "row": "workflow-ptc",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-workflow-ptc disabled=false",
+          "after": "@deepseek-ai/dsh-workflow-ptc disabled=true"
+        },
+        {
+          "row": "working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        }
+      ],
+      "sdk-minimal": [
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        },
+        {
+          "row": "working-directory-context",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-working-directory-context disabled=false"
+        }
+      ],
+      "cua-mcp": [
+        {
+          "row": "session",
+          "change": "changed",
+          "before": "@deepseek-ai/dsh-session disabled=false",
+          "after": "@deepseek-ai/dsh-session-store disabled=false"
+        },
+        {
+          "row": "session-data-persisted",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-session-data-persisted disabled=false"
+        },
+        {
+          "row": "tool-executor-native",
+          "change": "removed",
+          "before": "@deepseek-ai/dsh-tool-executor-native disabled=false",
+          "after": ""
+        },
+        {
+          "row": "tool-registry-native",
+          "change": "added",
+          "before": "",
+          "after": "@deepseek-ai/dsh-tool-registry-native disabled=false"
+        }
+      ]
+    },
+    "newPackages": [
+      {
+        "name": "@deepseek-ai/cordis-element",
+        "dir": "vendor/element",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/cordis-fetch-file",
+        "dir": "vendor/fetch-file",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/cordis-plugin-http",
+        "dir": "vendor/http",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/cordis-plugin-im-adapter-qq",
+        "dir": "vendor/im/adapter-qq",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/cordis-plugin-im-adapter-telegram",
+        "dir": "vendor/im/adapter-telegram",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/cordis-plugin-im-core",
+        "dir": "vendor/im/core",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/cordis-plugin-im-markdown",
+        "dir": "vendor/im/markdown",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-app-cast",
+        "dir": "packages/computer-use/app-cast",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-connectors",
+        "dir": "packages/experimental/client-ui-connectors",
+        "bundle": "",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-device-info",
+        "dir": "packages/client/ui-device-info",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-exec-host",
+        "dir": "packages/experimental/client-ui-exec-host",
+        "bundle": "",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-im-connector",
+        "dir": "packages/experimental/client-ui-im-connector",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+        "dir": "packages/experimental/client-ui-office-frame-forwarding",
+        "bundle": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-react",
+        "dir": "packages/client/ui-react",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-read-aloud",
+        "dir": "packages/experimental/client-ui-read-aloud",
+        "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-responsive",
+        "dir": "packages/client/ui-responsive",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-sidechat",
+        "dir": "packages/experimental/client-ui-sidechat",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-ui-slot-inspector",
+        "dir": "packages/experimental/client-ui-slot-inspector",
+        "bundle": "@deepseek-ai/dsh-experimental-inspector-profile",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-cua-animations",
+        "dir": "packages/computer-use/cua-animations",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-device-hub",
+        "dir": "packages/host/device-hub",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-exec-host",
+        "dir": "packages/experimental/exec-host",
+        "bundle": "@deepseek-ai/dsh-client-ui-exec-host",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-exec-host-local",
+        "dir": "packages/experimental/exec-host-local",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-exec-host-ssh",
+        "dir": "packages/experimental/exec-host-ssh",
+        "bundle": "@deepseek-ai/dsh-client-ui-exec-host",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-exec-host-ssh-config",
+        "dir": "packages/experimental/exec-host-ssh-config",
+        "bundle": "@deepseek-ai/dsh-client-ui-exec-host",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-frame-forwarding",
+        "dir": "packages/shared-texture/frame-forwarding",
+        "bundle": "@deepseek-ai/dsh-web-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-host-environment",
+        "dir": "packages/telemetry/host-environment",
+        "bundle": "",
+        "hint": "shipped dependency"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im",
+        "dir": "packages/experimental/im",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im-bundle",
+        "dir": "packages/experimental/im-bundle",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im-connector",
+        "dir": "packages/experimental/im-connector",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im-connector-lark",
+        "dir": "packages/experimental/im-connector-lark",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im-connector-qq",
+        "dir": "packages/experimental/im-connector-qq",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im-session-commands",
+        "dir": "packages/experimental/im-session-commands",
+        "bundle": "@deepseek-ai/dsh-im-bundle",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-im-telegram-store",
+        "dir": "packages/experimental/im-telegram-store",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-latest-reminder",
+        "dir": "packages/context/latest-reminder",
+        "bundle": "@deepseek-ai/dsh-sdk-preset",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-llm-mock",
+        "dir": "packages/experimental/llm-mock",
+        "bundle": "",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+        "dir": "packages/experimental/office-frame-forwarding-bundle",
+        "bundle": "",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-read-aloud",
+        "dir": "packages/experimental/read-aloud",
+        "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-read-aloud-bundle",
+        "dir": "packages/experimental/read-aloud-bundle",
+        "bundle": "",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-remote-config",
+        "dir": "packages/boot/remote-config",
+        "bundle": "@deepseek-ai/dsh-desktop-host",
+        "hint": "A"
+      },
+      {
+        "name": "@deepseek-ai/dsh-sandbox-policy-git",
+        "dir": "packages/experimental/sandbox-policy-git",
+        "bundle": "",
+        "hint": "shipped dependency"
+      },
+      {
+        "name": "@deepseek-ai/dsh-sdk-preset",
+        "dir": "packages/bundle/sdk-preset",
+        "bundle": "",
+        "hint": "shipped dependency"
+      },
+      {
+        "name": "@deepseek-ai/dsh-session-auto-resume",
+        "dir": "packages/experimental/session-auto-resume",
+        "bundle": "",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-session-data",
+        "dir": "packages/core/session-data",
+        "bundle": "",
+        "hint": "shipped dependency"
+      },
+      {
+        "name": "@deepseek-ai/dsh-session-data-persisted",
+        "dir": "packages/session/session-data-persisted",
+        "bundle": "@deepseek-ai/dsh-base",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-session-store",
+        "dir": "packages/core/session-store",
+        "bundle": "@deepseek-ai/dsh-base",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-shared-texture",
+        "dir": "packages/shared-texture/shared-texture",
+        "bundle": "@deepseek-ai/dsh-desktop-host",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-speech-to-text-deepseek",
+        "dir": "packages/experimental/speech-to-text-deepseek",
+        "bundle": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-text-to-speech",
+        "dir": "packages/experimental/text-to-speech",
+        "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-text-to-speech-deepseek",
+        "dir": "packages/experimental/text-to-speech-deepseek",
+        "bundle": "@deepseek-ai/dsh-read-aloud-bundle",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-tool-document",
+        "dir": "packages/document/tool-document",
+        "bundle": "@deepseek-ai/dsh-sdk-app",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-tool-exec-host",
+        "dir": "packages/experimental/tool-exec-host",
+        "bundle": "@deepseek-ai/dsh-client-ui-exec-host",
+        "hint": "B"
+      },
+      {
+        "name": "@deepseek-ai/dsh-tool-registry-native",
+        "dir": "packages/core/tool-registry-native",
+        "bundle": "@deepseek-ai/dsh-base",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-tool-registry-ptc",
+        "dir": "packages/core/tool-registry-ptc",
+        "bundle": "@deepseek-ai/dsh-base",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/dsh-util-bwrap",
+        "dir": "packages/util/bwrap",
+        "bundle": "",
+        "hint": "shipped dependency"
+      },
+      {
+        "name": "@deepseek-ai/dsh-util-file-operations",
+        "dir": "packages/util/file-operations",
+        "bundle": "",
+        "hint": "shipped dependency"
+      },
+      {
+        "name": "@deepseek-ai/dsh-working-directory-context",
+        "dir": "packages/context/working-directory-context",
+        "bundle": "@deepseek-ai/dsh-base",
+        "hint": "C"
+      },
+      {
+        "name": "@deepseek-ai/satori-element",
+        "dir": "vendor/im/element",
+        "bundle": "",
+        "hint": "A"
+      }
+    ],
+    "removedPackages": [
+      "@deepseek-ai/dsh-cua-bundle",
+      "@deepseek-ai/dsh-tool-executor-native",
+      "@deepseek-ai/dsh-tool-executor-ptc",
+      "@deepseek-ai/dsh-tool-office"
+    ],
+    "outbound": {
+      "registrations": [
+        {
+          "pattern": "deepseekLlmApiExtensions.register(",
+          "added": [],
+          "removed": [],
+          "total": 3
+        },
+        {
+          "pattern": "deepseekLlmApiExtensions.registerHeader(",
+          "added": [
+            "packages/llm/deepseek-llm-api-extensions/src/index.ts",
+            "packages/session/session-log-deepseek/src/index.ts"
+          ],
+          "removed": [],
+          "total": 2
+        },
+        {
+          "pattern": "otel.create",
+          "added": [],
+          "removed": [],
+          "total": 2
+        }
+      ],
+      "hosts": [
+        {
+          "host": "accounts.feishu.cn",
+          "files": [
+            "packages/experimental/im-connector-lark/src/manifest.ts"
+          ]
+        },
+        {
+          "host": "accounts.larksuite.com",
+          "files": [
+            "packages/experimental/im-connector-lark/src/manifest.ts"
+          ]
+        },
+        {
+          "host": "api-docs.deepseek.com",
+          "files": [
+            "packages/experimental/client-ui-read-aloud/src/client/locales.ts",
+            "packages/experimental/client-ui-voice-input/src/client/locales.ts"
+          ]
+        },
+        {
+          "host": "api.sgroup.qq.com",
+          "files": [
+            "vendor/im/adapter-qq/src/config.ts"
+          ]
+        },
+        {
+          "host": "bots.qq.com",
+          "files": [
+            "vendor/im/adapter-qq/src/config.ts"
+          ]
+        },
+        {
+          "host": "deepseek-harness.github.io",
+          "files": [
+            "packages/client/ui-settings-models/src/client/locales.ts"
+          ]
+        },
+        {
+          "host": "generativelanguage.googleapis.com",
+          "files": [
+            "packages/llm/llm-pi-ai/src/provider-data.generated.ts"
+          ]
+        },
+        {
+          "host": "github.com",
+          "files": [
+            "packages/computer-use/cua/src/client/assets/icon.svg",
+            "packages/experimental/client-ui-forge/src/client/glyphs.tsx"
+          ]
+        },
+        {
+          "host": "gitlab.com",
+          "files": [
+            "packages/experimental/client-ui-forge/src/client/glyphs.tsx"
+          ]
+        },
+        {
+          "host": "harness.deepseek.com",
+          "files": [
+            "packages/boot/remote-config/src/config.ts"
+          ]
+        },
+        {
+          "host": "lucide.dev",
+          "files": [
+            "packages/computer-use/cua/src/client/assets/icon.svg"
+          ]
+        },
+        {
+          "host": "nodejs.org",
+          "files": [
+            "packages/experimental/exec-host-ssh/src/index.ts"
+          ]
+        },
+        {
+          "host": "npmmirror.com",
+          "files": [
+            "packages/experimental/exec-host-ssh/src/index.ts"
+          ]
+        },
+        {
+          "host": "open.feishu.cn",
+          "files": [
+            "packages/experimental/im-connector-lark/src/manifest.ts",
+            "vendor/im/adapter-lark/src/config.ts"
+          ]
+        },
+        {
+          "host": "open.larksuite.com",
+          "files": [
+            "packages/experimental/im-connector-lark/src/manifest.ts",
+            "vendor/im/adapter-lark/src/config.ts"
+          ]
+        },
+        {
+          "host": "q.qq.com",
+          "files": [
+            "packages/experimental/im-connector-qq/src/binding.ts"
+          ]
+        },
+        {
+          "host": "registry.npmjs.org",
+          "files": [
+            "packages/experimental/exec-host-ssh/src/index.ts"
+          ]
+        },
+        {
+          "host": "thirdqq.qlogo.cn",
+          "files": [
+            "packages/experimental/im-connector-qq/src/platform.ts"
+          ]
+        },
+        {
+          "host": "token-plan.maas.qianwenaiapi.com",
+          "files": [
+            "packages/llm/llm-pi-ai/src/provider-data.generated.ts"
+          ]
+        },
+        {
+          "host": "token-plan.maas.qwencloudapi.com",
+          "files": [
+            "packages/llm/llm-pi-ai/src/provider-data.generated.ts"
+          ]
+        }
+      ],
+      "networkCalls": [
+        {
+          "file": "packages/account/deepseek-chat-import/src/account-export.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/account/deepseek-chat-import/src/client/upload.ts",
+          "lines": 1,
+          "side": "client"
+        },
+        {
+          "file": "packages/boot/remote-config/src/request.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/client/remote-connection/src/client/index.ts",
+          "lines": 1,
+          "side": "client"
+        },
+        {
+          "file": "packages/experimental/exec-host-ssh/src/bootstrap/node-installer-posix.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/experimental/exec-host-ssh/src/bootstrap/node-runtime.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/experimental/exec-host-ssh/src/bootstrap/ripgrep.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/experimental/im-connector-lark/src/transport.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/experimental/im/src/media.ts",
+          "lines": 2,
+          "side": "host"
+        },
+        {
+          "file": "packages/experimental/speech-to-text-deepseek/src/request.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/experimental/text-to-speech-deepseek/src/request.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/extensions/cordis-host-runner/src/api-catalog.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "packages/llm/llm-deepseek/src/adapter.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "vendor/http/src/index.ts",
+          "lines": 3,
+          "side": "host"
+        },
+        {
+          "file": "vendor/im/adapter-lark/src/prepare.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "vendor/im/adapter-qq/src/prepare.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "vendor/im/adapter-telegram/src/prepare.ts",
+          "lines": 1,
+          "side": "host"
+        },
+        {
+          "file": "vendor/im/core/src/resource.ts",
+          "lines": 2,
+          "side": "host"
+        }
+      ]
+    }
+  },
+  "curated": {
+    "summary": {
+      "en": "Upstream `dsh-v0.3.0-rc.4` adds 2822 commits on top of `dsh-v0.2.3-alpha.2` and includes `dsh-v0.2.3-alpha.3` and `dsh-v0.2.3-alpha.4`, which the fork skipped. The largest changes are the Session data refactor, the React 19 client, Computer use and DeepSeek chat import moving into the default Web composition, IM bots, SSH execution hosts, and `ctx.schedule.submit`. The trial merge has one text conflict, in `apps/web/tests/scaffold.ts`, and keeps all nine `# privacy fork` rows. No new caller uploads Session content: the Session-log, plugin-inventory, and telemetry registrations are still made only by rows the fork disables.",
+      "zh": "上游 `dsh-v0.3.0-rc.4` 在 `dsh-v0.2.3-alpha.2` 之上新增 2822 个提交，包含 fork 跳过的 `dsh-v0.2.3-alpha.3` 和 `dsh-v0.2.3-alpha.4`。最大的改动是 Session 数据重构、React 19 client、Computer use 和 DeepSeek 对话导入进入默认 Web 组合、IM 机器人、SSH 执行主机，以及 `ctx.schedule.submit`。合并预演只有 `apps/web/tests/scaffold.ts` 一处文本冲突，九条 `# privacy fork` 行全部保留。没有新增上传 Session 内容的调用方：Session 日志、插件清单和遥测的注册仍只来自 fork 已禁用的行。"
+    },
+    "recommendation": {
+      "en": "Follow: merge the tag whole and choose features in configuration only. Pin voice input to local recognition, add allowlists for the `sdk-preset` and `cua-mcp` profiles, update the five existing allowlists for the renamed and added rows, and add `registerHeader(` to the post-merge search. Keep upstream behavior for Computer use, DeepSeek chat import, and the DeepSeek account client headers, each of which the maintainer confirms.",
+      "zh": "建议跟进：整体合并该 tag，特性取舍只在配置层完成。把语音输入固定为本地识别，为 `sdk-preset` 和 `cua-mcp` profile 新增 allowlist，按改名和新增的行更新现有五份 allowlist，并在合并后检索项中加入 `registerHeader(`。Computer use、DeepSeek 对话导入和 DeepSeek 账号客户端请求头保持上游行为，这三项需要维护者确认。"
+    },
+    "outcome": {
+      "status": "proposed",
+      "forkTag": null,
+      "pr": null,
+      "notes": {
+        "en": "This report covers `dsh-v0.2.3-alpha.2` to `dsh-v0.3.0-rc.4` in one step and carries the open decisions of the skipped `dsh-v0.2.3-alpha.3` and `dsh-v0.2.3-alpha.4` reports.",
+        "zh": "本报告一步覆盖 `dsh-v0.2.3-alpha.2` 到 `dsh-v0.3.0-rc.4`，并沿用被跳过的 `dsh-v0.2.3-alpha.3` 和 `dsh-v0.2.3-alpha.4` 报告中尚未落地的决定。"
+      }
+    },
+    "privacyFindings": [
+      {
+        "severity": "ok",
+        "title": {
+          "en": "No new Session-log or plugin-inventory caller",
+          "zh": "没有新增 Session 日志或插件清单调用方"
+        },
+        "detail": {
+          "en": "At `dsh-v0.3.0-rc.4` the only callers of `deepseekLlmApiExtensions.register(` are `session-log-deepseek` (`dsh_session_log`) and `plugin-package-inventory-deepseek` (`dsh_plugin_packages`), the same two as at `dsh-v0.2.3-alpha.2`. The fork disables both rows.",
+          "zh": "在 `dsh-v0.3.0-rc.4` 上，调用 `deepseekLlmApiExtensions.register(` 的只有 `session-log-deepseek`（`dsh_session_log`）和 `plugin-package-inventory-deepseek`（`dsh_plugin_packages`），与 `dsh-v0.2.3-alpha.2` 相同。fork 已禁用这两行。"
+        }
+      },
+      {
+        "severity": "ok",
+        "title": {
+          "en": "The new request-header API is called only from a disabled row",
+          "zh": "新的请求头 API 只被已禁用的行调用"
+        },
+        "detail": {
+          "en": "`deepseekLlmApiExtensions.registerHeader(` is new. Its only caller is `session-log-deepseek`, which registers `x-deepseek-harness-session-type` and `x-deepseek-harness-subagent-parent-session-id`. The fork disables that row in `base` and `sdk-minimal`, so neither header is sent.",
+          "zh": "`deepseekLlmApiExtensions.registerHeader(` 是新 API。唯一的调用方是 `session-log-deepseek`，注册 `x-deepseek-harness-session-type` 和 `x-deepseek-harness-subagent-parent-session-id`。fork 在 `base` 和 `sdk-minimal` 中禁用了这一行，所以两个请求头都不会发出。"
+        }
+      },
+      {
+        "severity": "ok",
+        "title": {
+          "en": "No new telemetry caller",
+          "zh": "没有新增遥测调用方"
+        },
+        "detail": {
+          "en": "`ctx.otel.create*` is called by `session-telemetry-otel` (disabled by the fork) and `host-product-telemetry-otel` (the `desktop-product-telemetry` row, disabled outside the Desktop profile), the same two as before. The new `dsh-host-environment` library, which collects OS, CPU, and memory facts, is imported only by `session-log-deepseek`, `session-telemetry-otel`, and `client-product-analytics`.",
+          "zh": "调用 `ctx.otel.create*` 的仍是 `session-telemetry-otel`（fork 已禁用）和 `host-product-telemetry-otel`（`desktop-product-telemetry` 行，在 Desktop profile 之外禁用），与之前相同。新增的 `dsh-host-environment` 库负责收集操作系统、CPU 和内存信息，只被 `session-log-deepseek`、`session-telemetry-otel` 和 `client-product-analytics` 引用。"
+        }
+      },
+      {
+        "severity": "ok",
+        "title": {
+          "en": "All nine fork rows survive the trial merge and no bundle layer overrides them",
+          "zh": "九条 fork 行在合并预演后全部保留，且没有 bundle 层覆盖它们"
+        },
+        "detail": {
+          "en": "The trial merge keeps every `# privacy fork` line in the three bundle patch files. Across every `cordis.patch.yml` and preset patch at the target, the seven row ids the fork disables are declared only in those three files; the new `sdk-preset`, `cua-mcp`, preset, and `cua.patch.yml` layers do not name them.",
+          "zh": "合并预演保留了三个 bundle patch 文件中的每一条 `# privacy fork` 行。在目标版本所有的 `cordis.patch.yml` 和 preset patch 中，fork 禁用的七个行 id 只在这三个文件里声明；新增的 `sdk-preset`、`cua-mcp`、preset 和 `cua.patch.yml` 层都没有提到它们。"
+        }
+      },
+      {
+        "severity": "ok",
+        "title": {
+          "en": "Remote configuration loads only in Desktop",
+          "zh": "远程配置只在 Desktop 中加载"
+        },
+        "detail": {
+          "en": "`dsh-remote-config` polls `harness.deepseek.com/api/v0/config`. Only `apps/desktop-host` depends on it and mounts it; `apps/cli` and the shipped bundles do not.",
+          "zh": "`dsh-remote-config` 会轮询 `harness.deepseek.com/api/v0/config`。只有 `apps/desktop-host` 依赖并挂载它；`apps/cli` 和发布的 bundle 都不包含它。"
+        }
+      },
+      {
+        "severity": "action",
+        "title": {
+          "en": "Resolve the one text conflict, in a privacy test scaffold",
+          "zh": "解决唯一一处文本冲突，位于隐私测试脚手架"
+        },
+        "detail": {
+          "en": "`apps/web/tests/scaffold.ts` conflicts: upstream moved the `session-telemetry-otel` overlay into a `telemetryPatch` variable, and the fork had added `disabled: false` to the same object so the Web suite can exercise the disabled row against a local collector. The resolution keeps upstream's variable and adds `disabled: false` to its local-collector branch. The file affects tests only, not shipped defaults.",
+          "zh": "`apps/web/tests/scaffold.ts` 有冲突：上游把 `session-telemetry-otel` 的 overlay 提取成了 `telemetryPatch` 变量，而 fork 曾在同一个对象上加了 `disabled: false`，让 Web 测试套件能针对本地 collector 运行这条被禁用的行。解决方式是保留上游的变量，并在它的本地 collector 分支上加回 `disabled: false`。该文件只影响测试，不影响发布的默认值。"
+        }
+      },
+      {
+        "severity": "action",
+        "title": {
+          "en": "Pin voice input to local recognition",
+          "zh": "把语音输入固定为本地识别"
+        },
+        "detail": {
+          "en": "The optional voice input bundle defaults to `auto` with `autoOrder: [deepseek-asr, sensevoice-local]`: with any DeepSeek credential present, recordings go to the DeepSeek speech API. See the `voice-input-cloud-default` item.",
+          "zh": "可选的语音输入 bundle 默认 `auto`，`autoOrder: [deepseek-asr, sensevoice-local]`：只要存在 DeepSeek 凭据，录音就会发往 DeepSeek 语音 API。见 `voice-input-cloud-default` 条目。"
+        }
+      },
+      {
+        "severity": "action",
+        "title": {
+          "en": "Add allowlists for two new shipped profiles",
+          "zh": "为两个新的 shipped profile 增加 allowlist"
+        },
+        "detail": {
+          "en": "`PROFILE_TEMPLATES` gains `sdk-preset` and `cua-mcp`. The allowlist test requires exactly one reviewed list per shipped profile, so the merge adds `sdk-preset.txt` and `cua-mcp.txt` and updates the five existing lists.",
+          "zh": "`PROFILE_TEMPLATES` 新增了 `sdk-preset` 和 `cua-mcp`。allowlist 测试要求每个 shipped profile 恰好有一份审阅过的列表，所以合并时要新增 `sdk-preset.txt` 和 `cua-mcp.txt`，并更新现有的五份列表。"
+        }
+      },
+      {
+        "severity": "action",
+        "title": {
+          "en": "Extend the post-merge search in PRIVACY-FORK.md",
+          "zh": "扩展 PRIVACY-FORK.md 中合并后的检索项"
+        },
+        "detail": {
+          "en": "Add `deepseekLlmApiExtensions.registerHeader(` next to `register(` and `otel.create` in step 3 of “After merging upstream”. Also search added lines for new paths under existing request helpers: the new account endpoints `/api/v0/chat_history/export` and `/api/v0/chat_history/download` add no `fetch(` line of their own.",
+          "zh": "在“After merging upstream”第 3 步中，于 `register(` 和 `otel.create` 旁边加入 `deepseekLlmApiExtensions.registerHeader(`。还要在新增代码行中检索已有请求辅助函数下的新路径：新的账号接口 `/api/v0/chat_history/export` 和 `/api/v0/chat_history/download` 并没有自己的 `fetch(` 行。"
+        }
+      },
+      {
+        "severity": "watch",
+        "title": {
+          "en": "DeepSeek account sign-in adds two client headers to model requests",
+          "zh": "DeepSeek 账号登录会给模型请求加两个客户端请求头"
+        },
+        "detail": {
+          "en": "`dsh-deepseek-account` now releases its request credential with `x-client-platform` (`web` outside Desktop) and `x-client-version` (the package version). They accompany model requests only when the provider authenticates with a signed-in DeepSeek account, not with an API key. They carry no conversation content and no row switches them off, like path E in PRIVACY-FORK.md.",
+          "zh": "`dsh-deepseek-account` 现在发放请求凭据时会附带 `x-client-platform`（Desktop 之外为 `web`）和 `x-client-version`（包版本）。只有 provider 用已登录的 DeepSeek 账号认证时，模型请求才带这两个头，使用 API key 时不带。它们不含对话内容，也没有行可以关闭它们，与 PRIVACY-FORK.md 中的路径 E 类似。"
+        }
+      },
+      {
+        "severity": "watch",
+        "title": {
+          "en": "DeepSeek chat import is now loaded by default in Web",
+          "zh": "DeepSeek 对话导入现在在 Web 中默认加载"
+        },
+        "detail": {
+          "en": "The `deepseek-chat-import` row brings chats into DSH. Uploading a ZIP sends it from the browser to the local Host only. “From account” runs when a person clicks Import with a signed-in DeepSeek account: the Host asks the DeepSeek account API to export that account's chats and downloads the result through a signed link. Neither route sends local Session content out.",
+          "zh": "`deepseek-chat-import` 行把对话导入 DSH。上传 ZIP 只是从浏览器发到本地 Host。“从账号导入”在用户已登录 DeepSeek 账号并点击导入时运行：Host 请求 DeepSeek 账号 API 导出该账号的对话，再通过签名链接下载结果。两条路径都不会把本地 Session 内容发出去。"
+        }
+      },
+      {
+        "severity": "watch",
+        "title": {
+          "en": "Computer use is enabled by default on macOS and Windows",
+          "zh": "Computer use 在 macOS 和 Windows 上默认启用"
+        },
+        "detail": {
+          "en": "The Web composition mounts `ui-cua` and the `cua-runtime` group, and `ui-cua.enabled` defaults to `true`. `ui-cua` is disabled on Linux, so the Runtime Cell container never provides `cuaEnabled` and the group stays unloaded there. On macOS or Windows, each application needs a person's consent first, and window captures reach only the configured model provider as model input.",
+          "zh": "Web 组合挂载了 `ui-cua` 和 `cua-runtime` 组，且 `ui-cua.enabled` 默认为 `true`。`ui-cua` 在 Linux 上被禁用，所以 Runtime Cell 容器永远不会提供 `cuaEnabled`，该组在容器里不会加载。在 macOS 或 Windows 上，每个应用都需要先经用户同意，窗口截图只会作为模型输入发给已配置的模型 provider。"
+        }
+      },
+      {
+        "severity": "watch",
+        "title": {
+          "en": "Read aloud sends message text to DeepSeek once enabled",
+          "zh": "朗读功能开启后会把消息文本发给 DeepSeek"
+        },
+        "detail": {
+          "en": "The optional read-aloud bundle has one provider, `deepseek-tts`. It is off until a person switches it on.",
+          "zh": "可选的朗读 bundle 只有 `deepseek-tts` 一个 provider。在用户开启之前它一直是关闭的。"
+        }
+      },
+      {
+        "severity": "watch",
+        "title": {
+          "en": "SSH execution hosts download Node and ripgrep",
+          "zh": "SSH 执行主机会下载 Node 和 ripgrep"
+        },
+        "detail": {
+          "en": "With the optional Execution Host bundle on, `dsh-exec-host-ssh` provisions a managed Node runtime from `nodejs.org` or `npmmirror.com` and ripgrep from `registry.npmjs.org` for the remote host. These requests carry no Session content.",
+          "zh": "开启可选的 Execution Host bundle 后，`dsh-exec-host-ssh` 会为远程主机从 `nodejs.org` 或 `npmmirror.com` 获取托管的 Node 运行时，并从 `registry.npmjs.org` 获取 ripgrep。这些请求不含 Session 内容。"
+        }
+      },
+      {
+        "severity": "watch",
+        "title": {
+          "en": "Chat platform hosts appear in source",
+          "zh": "源码中出现聊天平台主机名"
+        },
+        "detail": {
+          "en": "QQ, Feishu/Lark, and Telegram hosts arrive with the IM packages. Only the IM packages depend on them; the installation and the bundle catalogs do not.",
+          "zh": "QQ、Feishu/Lark 和 Telegram 的主机名随 IM 包进入仓库。只有 IM 包之间相互依赖；安装包和 bundle 目录都不包含它们。"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "im-bridges",
+        "category": "A",
+        "decision": "not-shipped",
+        "privacy": "content-cloud",
+        "title": {
+          "en": "IM bridges and run-time bots for QQ, Feishu/Lark, and Telegram",
+          "zh": "QQ、Feishu/Lark 与 Telegram 的 IM 接入和运行时机器人"
+        },
+        "detail": {
+          "en": "Relay Sessions to chat platforms and create bots from the Plugins page. `dsh-im-bundle` is neither a dependency of the installation nor listed in a bundle catalog, so the fork container never loads it.",
+          "zh": "把 Session 转发到聊天平台，并可在插件页创建机器人。`dsh-im-bundle` 既不是安装包依赖，也不在任何 bundle 目录中，所以 fork 容器永远不会加载它。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-im-bundle",
+          "@deepseek-ai/dsh-im",
+          "@deepseek-ai/dsh-im-connector",
+          "@deepseek-ai/dsh-im-connector-lark",
+          "@deepseek-ai/dsh-im-connector-qq",
+          "@deepseek-ai/dsh-client-ui-im-connector",
+          "@deepseek-ai/dsh-im-session-commands",
+          "@deepseek-ai/dsh-im-telegram-store",
+          "@deepseek-ai/cordis-plugin-im-core",
+          "@deepseek-ai/cordis-plugin-im-adapter-qq",
+          "@deepseek-ai/cordis-plugin-im-adapter-telegram",
+          "@deepseek-ai/cordis-plugin-im-markdown",
+          "@deepseek-ai/cordis-plugin-http",
+          "@deepseek-ai/satori-element",
+          "@deepseek-ai/cordis-element",
+          "@deepseek-ai/cordis-fetch-file"
+        ],
+        "evidence": [
+          "apps/cli/package.json",
+          "packages/util/official-bundles/src/bundles.ts",
+          "packages/experimental/im-bundle/package.json"
+        ]
+      },
+      {
+        "id": "connector-bundles",
+        "category": "A",
+        "decision": "not-shipped",
+        "privacy": "content-cloud",
+        "title": {
+          "en": "Official connector bundles",
+          "zh": "官方连接器 bundle"
+        },
+        "detail": {
+          "en": "Feishu, WeCom, DingTalk, Tencent Meeting, Tencent Docs, Notion, and Linear are listed in the new `CONNECTOR_BUNDLES` catalog: published separately and installed only when a person installs one.",
+          "zh": "飞书、企业微信、钉钉、腾讯会议、腾讯文档、Notion 和 Linear 列在新的 `CONNECTOR_BUNDLES` 目录中：单独发布，只有用户主动安装时才会装上。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-feishu",
+          "@deepseek-ai/dsh-wecom",
+          "@deepseek-ai/dsh-dingtalk",
+          "@deepseek-ai/dsh-tencent-meeting",
+          "@deepseek-ai/dsh-tencent-docs",
+          "@deepseek-ai/dsh-notion",
+          "@deepseek-ai/dsh-linear"
+        ],
+        "evidence": [
+          "packages/util/official-bundles/src/bundles.ts"
+        ]
+      },
+      {
+        "id": "desktop-remote-config",
+        "category": "A",
+        "decision": "not-shipped",
+        "privacy": "metadata",
+        "title": {
+          "en": "Desktop remote configuration",
+          "zh": "Desktop 远程配置"
+        },
+        "detail": {
+          "en": "Polls `harness.deepseek.com/api/v0/config` for update-channel advice. Only `apps/desktop-host` mounts it; the fork container runs the CLI composition.",
+          "zh": "轮询 `harness.deepseek.com/api/v0/config` 获取更新通道建议。只有 `apps/desktop-host` 挂载它；fork 容器运行的是 CLI 组合。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-remote-config"
+        ],
+        "evidence": [
+          "apps/desktop-host/cordis.patch.yml",
+          "packages/boot/remote-config/src/config.ts"
+        ]
+      },
+      {
+        "id": "unshipped-helpers",
+        "category": "A",
+        "decision": "not-shipped",
+        "privacy": "none",
+        "title": {
+          "en": "Other new packages outside the installation",
+          "zh": "安装包之外的其他新包"
+        },
+        "detail": {
+          "en": "The sidechat client, the mock model provider for previews and tests, and the local execution host. No shipped bundle or catalog loads them.",
+          "zh": "侧边对话 client、用于预览和测试的 mock 模型 provider，以及本地执行主机。没有 shipped bundle 或目录加载它们。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-client-ui-sidechat",
+          "@deepseek-ai/dsh-llm-mock",
+          "@deepseek-ai/dsh-exec-host-local"
+        ],
+        "evidence": [
+          "apps/cli/package.json"
+        ]
+      },
+      {
+        "id": "voice-input-cloud-default",
+        "category": "B",
+        "decision": "pin-config",
+        "privacy": "content-cloud",
+        "title": {
+          "en": "Voice input defaults to DeepSeek cloud recognition",
+          "zh": "语音输入默认使用 DeepSeek 云端识别"
+        },
+        "detail": {
+          "en": "The bundle default changed from local SenseVoice to `auto` with `autoOrder: [deepseek-asr, sensevoice-local]`. Switching voice input on does not name a cloud service, yet recordings go to DeepSeek whenever a DeepSeek credential exists. The fork pins local recognition and disables the cloud provider row. This makes the voice input bundle patch a fourth fork-edited bundle file and a conflict candidate in later merges.",
+          "zh": "bundle 默认值从本地 SenseVoice 改为 `auto`，`autoOrder: [deepseek-asr, sensevoice-local]`。开启语音输入并不等于选择了云服务，但只要存在 DeepSeek 凭据，录音就会发往 DeepSeek。fork 固定使用本地识别并禁用云端 provider 行。这会让语音输入 bundle patch 成为第四个 fork 修改的 bundle 文件，也是后续合并的冲突候选。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-experimental-voice-input-bundle",
+          "@deepseek-ai/dsh-speech-to-text-deepseek",
+          "@deepseek-ai/dsh-experimental-speech-to-text"
+        ],
+        "config": "# packages/experimental/voice-input-bundle/cordis.patch.yml\n- insert:\n    - id: speech-to-text\n      name: '@deepseek-ai/dsh-experimental-speech-to-text'\n      config:\n        defaultProvider: sensevoice-local # privacy fork\n    # ...\n    - id: speech-to-text-deepseek\n      name: '@deepseek-ai/dsh-speech-to-text-deepseek'\n      disabled: true # privacy fork",
+        "evidence": [
+          "packages/experimental/voice-input-bundle/cordis.patch.yml",
+          "docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default/guide.md",
+          "packages/experimental/speech-to-text-deepseek/src/request.ts"
+        ]
+      },
+      {
+        "id": "read-aloud",
+        "category": "B",
+        "decision": "adopt",
+        "privacy": "content-cloud",
+        "title": {
+          "en": "Read aloud (text to speech)",
+          "zh": "朗读（文字转语音）"
+        },
+        "detail": {
+          "en": "A new optional bundle that reads messages aloud. Its only provider, `deepseek-tts`, sends the message text to DeepSeek. It stays off until a person switches it on, and switching it on is choosing a cloud feature, so the fork keeps upstream behavior.",
+          "zh": "新的可选 bundle，用来朗读消息。唯一的 provider `deepseek-tts` 会把消息文本发给 DeepSeek。在用户开启之前它一直关闭，而开启本身就是选择了一个云功能，所以 fork 保持上游行为。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-read-aloud-bundle",
+          "@deepseek-ai/dsh-read-aloud",
+          "@deepseek-ai/dsh-text-to-speech",
+          "@deepseek-ai/dsh-text-to-speech-deepseek",
+          "@deepseek-ai/dsh-client-ui-read-aloud"
+        ],
+        "evidence": [
+          "packages/experimental/read-aloud-bundle/cordis.patch.yml",
+          "packages/experimental/text-to-speech-deepseek/src/request.ts"
+        ]
+      },
+      {
+        "id": "exec-host-ssh",
+        "category": "B",
+        "decision": "adopt",
+        "privacy": "metadata",
+        "title": {
+          "en": "Execution hosts over SSH",
+          "zh": "经 SSH 的执行主机"
+        },
+        "detail": {
+          "en": "The optional Execution Host bundle registers one execution host per `Host` alias of the person's SSH configuration and routes a Session's tool calls there. Setting a host up downloads a managed Node runtime and ripgrep from public mirrors. Tools reach only hosts the person configured.",
+          "zh": "可选的 Execution Host bundle 为用户 SSH 配置中的每个 `Host` 别名注册一个执行主机，并把 Session 的工具调用路由过去。初始化主机时会从公共镜像下载托管的 Node 运行时和 ripgrep。工具只会访问用户自己配置的主机。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-client-ui-exec-host",
+          "@deepseek-ai/dsh-exec-host",
+          "@deepseek-ai/dsh-exec-host-ssh",
+          "@deepseek-ai/dsh-exec-host-ssh-config",
+          "@deepseek-ai/dsh-tool-exec-host"
+        ],
+        "evidence": [
+          "packages/experimental/client-ui-exec-host/cordis.patch.yml",
+          "packages/experimental/exec-host-ssh/src/index.ts",
+          "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.md"
+        ]
+      },
+      {
+        "id": "local-optional-bundles",
+        "category": "B",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Optional bundles that stay local",
+          "zh": "只在本地运行的可选 bundle"
+        },
+        "detail": {
+          "en": "Session auto-resume restores interrupted Sessions after a Host restart. The Connectors tab installs connector bundles and manages custom MCP server rows only when a person acts in it. Office frame forwarding and the slot inspector are Desktop and developer tools. Forge and Liveshare gained features inside bundles that stay off until enabled. None adds an outbound request of its own.",
+          "zh": "Session 自动恢复在 Host 重启后恢复被中断的 Session。Connectors 标签页只有在用户操作时才安装连接器 bundle、管理自定义 MCP 服务器行。Office 帧转发和 slot inspector 是 Desktop 与开发者工具。Forge 和 Liveshare 在开启前保持关闭的 bundle 内增加了功能。它们都没有新增自己的外发请求。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-session-auto-resume",
+          "@deepseek-ai/dsh-client-ui-connectors",
+          "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+          "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+          "@deepseek-ai/dsh-client-ui-slot-inspector",
+          "@deepseek-ai/dsh-experimental-forge-bundle",
+          "@deepseek-ai/dsh-experimental-liveshare"
+        ],
+        "evidence": [
+          "packages/util/official-bundles/src/bundles.ts",
+          "packages/experimental/session-auto-resume/README.md"
+        ]
+      },
+      {
+        "id": "sqlite-event-rows",
+        "category": "B",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "SQLite Session storage: one row per event",
+          "zh": "SQLite Session 存储：每个事件一行"
+        },
+        "detail": {
+          "en": "Affects only profiles that replace the default JSONL store with SQLite; an older build cannot open the upgraded schema. The fork container uses JSONL.",
+          "zh": "只影响把默认 JSONL 存储替换为 SQLite 的 profile；旧版本无法打开升级后的 schema。fork 容器使用 JSONL。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-session-persistence-sqlite"
+        ],
+        "evidence": [
+          "docs/upgrade-guide/v0.2.3-alpha.2/sqlite-event-rows/guide.md"
+        ]
+      },
+      {
+        "id": "schedule-source-delivery",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Schedule source delivery: `ctx.schedule.submit`",
+          "zh": "Schedule 的 source 投递：`ctx.schedule.submit`"
+        },
+        "detail": {
+          "en": "A plugin that depends on `schedule` calls `ctx.schedule.submit(id, candidate)` to deliver observed text to an existing active task. It is a local service method, not a Remote method, and writes only the Session inbox and the task receipt. The method is absent at `dsh-v0.2.3-alpha.2` and unchanged between `dsh-v0.2.3-alpha.4` and the target.",
+          "zh": "依赖 `schedule` 的插件调用 `ctx.schedule.submit(id, candidate)`，把观测到的文本投递给已有的活动任务。它是本地服务方法，不是 Remote 方法，只写入 Session 收件箱和任务回执。该方法在 `dsh-v0.2.3-alpha.2` 中不存在，在 `dsh-v0.2.3-alpha.4` 与目标版本之间没有变化。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-schedule"
+        ],
+        "evidence": [
+          "packages/schedule/schedule/src/index.ts",
+          "packages/schedule/schedule/README.md",
+          "packages/schedule/schedule/tests/source-delivery.spec.ts"
+        ]
+      },
+      {
+        "id": "session-data-refactor",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Session store and Session data rows",
+          "zh": "Session store 与 Session data 行"
+        },
+        "detail": {
+          "en": "`dsh-session` is no longer a plugin: the `session` row loads `dsh-session-store`, and the new `session-data-persisted` row creates, resumes, and forks Sessions over the local persistence backend. Every shipped profile changes, so every allowlist updates the package name and adds the row.",
+          "zh": "`dsh-session` 不再是插件：`session` 行改为加载 `dsh-session-store`，新增的 `session-data-persisted` 行基于本地持久化后端创建、恢复和 fork Session。所有 shipped profile 都受影响，每份 allowlist 都要更新包名并加入新行。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-session-store",
+          "@deepseek-ai/dsh-session-data-persisted",
+          "@deepseek-ai/dsh-session-data"
+        ],
+        "evidence": [
+          "docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.3/session-data-package/guide.md",
+          "packages/bundle/base/cordis.patch.yml"
+        ]
+      },
+      {
+        "id": "tool-registry-rename",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Tool executors become tool registries; Office tools become document tools",
+          "zh": "工具执行器改为工具注册表；Office 工具改名为 document 工具"
+        },
+        "detail": {
+          "en": "`tool-registry-native` and `tool-registry-ptc` replace `tool-executor-native` and `tool-executor-ptc`, and `tool-document` replaces `tool-office`. The allowlists change to the new row names.",
+          "zh": "`tool-registry-native` 和 `tool-registry-ptc` 取代 `tool-executor-native` 和 `tool-executor-ptc`，`tool-document` 取代 `tool-office`。allowlist 要改为新的行名。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-tool-registry-native",
+          "@deepseek-ai/dsh-tool-registry-ptc",
+          "@deepseek-ai/dsh-tool-document"
+        ],
+        "evidence": [
+          "docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.2/office-tools-renamed-document/guide.md"
+        ]
+      },
+      {
+        "id": "client-runtime",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Client runtime: React 19 and new UI rows",
+          "zh": "Client 运行时：React 19 与新的 UI 行"
+        },
+        "detail": {
+          "en": "The Web client moves to React 19 and loads `ui-primitives`, `ui-slots`, `ui-dockkit`, `ui-responsive`, `ui-react`, `script-realm`, `script-realm-iframe`, `shared-texture`, and both directory pickers. They run in the browser and talk only to the Host. Several slot and prop interfaces changed for plugin authors.",
+          "zh": "Web client 升级到 React 19，并加载 `ui-primitives`、`ui-slots`、`ui-dockkit`、`ui-responsive`、`ui-react`、`script-realm`、`script-realm-iframe`、`shared-texture` 和两种目录选择器。它们在浏览器中运行，只与 Host 通信。面向插件作者的若干 slot 和 prop 接口有变化。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-client-ui-primitives",
+          "@deepseek-ai/dsh-client-ui-slots",
+          "@deepseek-ai/dsh-client-ui-dockkit",
+          "@deepseek-ai/dsh-client-ui-responsive",
+          "@deepseek-ai/dsh-client-ui-react",
+          "@deepseek-ai/dsh-client-script-realm",
+          "@deepseek-ai/dsh-client-script-realm-iframe",
+          "@deepseek-ai/dsh-shared-texture",
+          "@deepseek-ai/dsh-client-ui-directory-picker-browse",
+          "@deepseek-ai/dsh-client-ui-directory-picker-native"
+        ],
+        "evidence": [
+          "docs/upgrade-guide/v0.2.3-alpha.2/react-19-client-runtime/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.3/directory-picker-composition/guide.md",
+          "packages/bundle/web-app/cordis.patch.yml"
+        ]
+      },
+      {
+        "id": "presets-and-context",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Chat preset, working-directory context, and the preset registry in base",
+          "zh": "Chat preset、工作目录上下文，以及移入 base 的 preset registry"
+        },
+        "detail": {
+          "en": "Web gains a `chat` preset that offers only `web_search` and `web_fetch`. The `working-directory-context` row supplies the working-directory line that the agent loop used to add. `agent-preset-registry` is declared disabled in `base`, and `web-app` and `headless` enable it.",
+          "zh": "Web 新增 `chat` preset，只提供 `web_search` 和 `web_fetch`。`working-directory-context` 行提供原先由 agent loop 添加的工作目录信息。`agent-preset-registry` 在 `base` 中声明为禁用，由 `web-app` 和 `headless` 启用。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-agent-preset",
+          "@deepseek-ai/dsh-agent-preset-registry",
+          "@deepseek-ai/dsh-working-directory-context",
+          "@deepseek-ai/dsh-latest-reminder"
+        ],
+        "evidence": [
+          "docs/upgrade-guide/v0.3.0-rc.2/chat-tools/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.2/headless-session-preset/guide.md",
+          "packages/bundle/web-app/presets/chat.patch.yml"
+        ]
+      },
+      {
+        "id": "computer-use-default",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Computer use built into Web, on by default on macOS and Windows",
+          "zh": "Computer use 内置到 Web，在 macOS 和 Windows 上默认开启"
+        },
+        "detail": {
+          "en": "The retired CUA bundle became the `ui-cua` row and the `cua-runtime` group in `web-app`, with `ui-cua.enabled` defaulting to `true`. `ui-cua` is disabled on Linux and the group injects `cuaEnabled`, so nothing loads in the Runtime Cell container. Elsewhere each application needs consent, and captures go only to the configured model provider as model input. To keep it off outside the container as well, the fork would set `enabled: false` on `ui-cua` in `web-app`.",
+          "zh": "已退役的 CUA bundle 变成了 `web-app` 中的 `ui-cua` 行和 `cua-runtime` 组，`ui-cua.enabled` 默认为 `true`。`ui-cua` 在 Linux 上被禁用，而该组依赖注入 `cuaEnabled`，所以在 Runtime Cell 容器中什么都不会加载。在其他平台上，每个应用都需要用户同意，截图只作为模型输入发给已配置的模型 provider。如果希望在容器之外也保持关闭，fork 需要在 `web-app` 的 `ui-cua` 上设置 `enabled: false`。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-cua",
+          "@deepseek-ai/dsh-computer-use",
+          "@deepseek-ai/dsh-cua-macos",
+          "@deepseek-ai/dsh-cua-windows",
+          "@deepseek-ai/dsh-app-cast",
+          "@deepseek-ai/dsh-cua-animations",
+          "@deepseek-ai/dsh-frame-forwarding"
+        ],
+        "evidence": [
+          "packages/bundle/web-app/cua.patch.yml",
+          "docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled/guide.md",
+          "docs/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.md",
+          "packages/computer-use/cua/src/index.ts"
+        ]
+      },
+      {
+        "id": "deepseek-chat-import-default",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "metadata",
+        "title": {
+          "en": "DeepSeek chat import loaded by default",
+          "zh": "DeepSeek 对话导入默认加载"
+        },
+        "detail": {
+          "en": "Formerly an optional bundle, the `deepseek-chat-import` row is mounted in every Web profile and adds an “Import DeepSeek chats” row to Settings → General. It imports into local Sessions. An account import, started by a click, sends the account token and client headers to the DeepSeek account API and downloads the export; it uploads no local Session content.",
+          "zh": "`deepseek-chat-import` 行原先是可选 bundle，现在挂载在每个 Web profile 中，并在“设置 → 通用”里增加“导入 DeepSeek 对话”一行。它把对话导入为本地 Session。由点击触发的账号导入会把账号 token 和客户端请求头发给 DeepSeek 账号 API 并下载导出文件；不会上传本地 Session 内容。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-deepseek-chat-import",
+          "@deepseek-ai/dsh-deepseek-account"
+        ],
+        "evidence": [
+          "packages/account/deepseek-chat-import/src/account-export.ts",
+          "packages/account/deepseek-chat-import/src/client/upload.ts",
+          "packages/account/deepseek-account/src/protocol.ts",
+          "docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md"
+        ]
+      },
+      {
+        "id": "device-hub",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Device hub and browser device details",
+          "zh": "Device hub 与浏览器设备信息"
+        },
+        "detail": {
+          "en": "`device-hub` keeps an in-memory directory of the browsers and devices connected to this Host, readable by authenticated owners. `ui-device-info` reads the page's User-Agent on demand and hands it to the Host. Neither package contains an outbound request.",
+          "zh": "`device-hub` 在内存中维护连接到本 Host 的浏览器和设备目录，供已认证的 owner 读取。`ui-device-info` 按需读取页面的 User-Agent 并交给 Host。两个包都不包含外发请求。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-device-hub",
+          "@deepseek-ai/dsh-client-ui-device-info"
+        ],
+        "evidence": [
+          "packages/host/device-hub/src/index.ts",
+          "packages/client/ui-device-info/src/browser.ts",
+          "packages/bundle/web-app/cordis.patch.yml"
+        ]
+      },
+      {
+        "id": "session-log-additions",
+        "category": "C",
+        "decision": "disable",
+        "privacy": "metadata",
+        "title": {
+          "en": "Session-log additions: request headers and host facts",
+          "zh": "Session 日志新增内容：请求头与主机信息"
+        },
+        "detail": {
+          "en": "`session-log-deepseek` now registers two request headers and adds an `environment` block (app version, OS, architecture, CPU, memory) to `dsh_session_log`. The row id is unchanged, so the fork's existing disabled rows cover all of it with no new configuration.",
+          "zh": "`session-log-deepseek` 现在会注册两个请求头，并在 `dsh_session_log` 中加入 `environment` 块（应用版本、操作系统、架构、CPU、内存）。行 id 没有变化，所以 fork 现有的禁用行覆盖了全部内容，无需新增配置。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-session-log-deepseek",
+          "@deepseek-ai/dsh-deepseek-llm-api-extensions",
+          "@deepseek-ai/dsh-host-environment"
+        ],
+        "config": "# packages/bundle/base/cordis.patch.yml and packages/bundle/sdk-minimal/cordis.patch.yml (existing fork rows)\n- id: session-log-deepseek\n  name: '@deepseek-ai/dsh-session-log-deepseek'\n  disabled: true # privacy fork",
+        "evidence": [
+          "packages/session/session-log-deepseek/src/index.ts",
+          "packages/session/session-log-deepseek/src/environment.ts",
+          "packages/telemetry/host-environment/src/environment.ts"
+        ]
+      },
+      {
+        "id": "feedback-live-sessions",
+        "category": "C",
+        "decision": "disable",
+        "privacy": "content-cloud",
+        "title": {
+          "en": "Message feedback resolves live Sessions",
+          "zh": "消息反馈改为解析活动 Session"
+        },
+        "detail": {
+          "en": "`messageFeedback` operations now resume the Session they name, and only a live feedback append authorizes telemetry capture. The feedback and telemetry rows keep their ids, and the fork's existing disabled rows keep them unloaded.",
+          "zh": "`messageFeedback` 操作现在会恢复所指的 Session，只有活动 Session 上的反馈追加才会授权遥测采集。反馈和遥测行的 id 不变，fork 现有的禁用行继续让它们不加载。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-message-feedback",
+          "@deepseek-ai/dsh-command-feedback",
+          "@deepseek-ai/dsh-session-telemetry-otel"
+        ],
+        "config": "# packages/bundle/base/cordis.patch.yml (existing fork rows)\n- id: session-telemetry-otel\n  name: '@deepseek-ai/dsh-session-telemetry-otel'\n  disabled: true # privacy fork\n- id: command-feedback\n  name: '@deepseek-ai/dsh-command-feedback'\n  disabled: true # privacy fork\n# packages/bundle/web-app/cordis.patch.yml (existing fork rows)\n- id: message-feedback\n  name: '@deepseek-ai/dsh-message-feedback'\n  disabled: true # privacy fork\n- id: ui-message-feedback\n  name: '@deepseek-ai/dsh-client-ui-message-feedback'\n  disabled: true # privacy fork",
+        "evidence": [
+          "docs/upgrade-guide/v0.2.3-alpha.3/message-feedback-live-sessions/guide.md",
+          "packages/bundle/base/cordis.patch.yml"
+        ]
+      },
+      {
+        "id": "account-client-headers",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "metadata",
+        "title": {
+          "en": "DeepSeek account credential carries client platform and version",
+          "zh": "DeepSeek 账号凭据附带客户端平台和版本"
+        },
+        "detail": {
+          "en": "With a signed-in DeepSeek account as the model credential, requests carry `x-client-platform` and `x-client-version`. The headers are built inside `dsh-deepseek-account`, so no bundle row turns them off; removing them would change upstream source. They carry no conversation content. API-key providers and other model providers do not send them.",
+          "zh": "用已登录的 DeepSeek 账号作为模型凭据时，请求会带 `x-client-platform` 和 `x-client-version`。这两个头在 `dsh-deepseek-account` 内部构造，没有 bundle 行可以关闭；去掉它们需要改上游源码。它们不含对话内容。使用 API key 的 provider 和其他模型 provider 不会发送。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-deepseek-account",
+          "@deepseek-ai/dsh-deepseek-auth",
+          "@deepseek-ai/dsh-llm-deepseek"
+        ],
+        "evidence": [
+          "packages/account/deepseek-account/src/client-identity.ts",
+          "packages/account/deepseek-account/src/index.ts",
+          "packages/llm/llm-deepseek/src/adapter.ts"
+        ]
+      },
+      {
+        "id": "new-shipped-profiles",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Two new shipped profiles: `sdk-preset` and `cua-mcp`",
+          "zh": "两个新的 shipped profile：`sdk-preset` 和 `cua-mcp`"
+        },
+        "detail": {
+          "en": "`sdk-preset` layers the agent presets over the SDK composition; `cua-mcp` is a standalone Computer use MCP server with no model provider row. The SDK profile also mounts `mcp-manager`, `tool-cordis`, and `cordis-host-runner`. Each new profile needs a reviewed allowlist.",
+          "zh": "`sdk-preset` 在 SDK 组合之上叠加 agent preset；`cua-mcp` 是独立的 Computer use MCP 服务器，没有模型 provider 行。SDK profile 还挂载了 `mcp-manager`、`tool-cordis` 和 `cordis-host-runner`。每个新 profile 都需要一份审阅过的 allowlist。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-sdk-preset",
+          "@deepseek-ai/dsh-cua-mcp",
+          "@deepseek-ai/dsh-mcp-manager",
+          "@deepseek-ai/dsh-tool-cordis",
+          "@deepseek-ai/dsh-cordis-host-runner"
+        ],
+        "evidence": [
+          "packages/util/official-bundles/src/bundles.ts",
+          "packages/bundle/sdk-preset/cordis.patch.yml",
+          "packages/computer-use/cua-mcp/cordis.patch.yml",
+          "docs/upgrade-guide/v0.2.3-alpha.2/sdk-cordis-inspect/guide.md"
+        ]
+      },
+      {
+        "id": "agent-and-model-defaults",
+        "category": "C",
+        "decision": "adopt",
+        "privacy": "none",
+        "title": {
+          "en": "Agent guidance, tool defaults, and the pi-ai model catalog",
+          "zh": "Agent 引导、工具默认值与 pi-ai 模型目录"
+        },
+        "detail": {
+          "en": "`apply_patch` ships alongside `edit`, the todo list and time-context reminders changed, the Session panel reports subagent and job activity through `ctx.sessionActivities`, and pi-ai moved to a newer model catalog with changed request defaults. Requests still go only to providers the person configures.",
+          "zh": "`apply_patch` 与 `edit` 一起提供，todo 列表和 time-context 提醒有变化，Session 面板通过 `ctx.sessionActivities` 显示子代理和后台任务活动，pi-ai 升级到更新的模型目录并调整了请求默认值。请求仍只发往用户自己配置的 provider。"
+        },
+        "packages": [
+          "@deepseek-ai/dsh-tool-fs",
+          "@deepseek-ai/dsh-tool-todo",
+          "@deepseek-ai/dsh-time-context",
+          "@deepseek-ai/dsh-client-ui-session-panel",
+          "@deepseek-ai/dsh-llm-pi-ai"
+        ],
+        "evidence": [
+          "docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.2/time-context-reminder/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api/guide.md",
+          "docs/upgrade-guide/v0.2.3-alpha.4/pi-ai-1-9-model-catalog/guide.md"
+        ]
+      }
+    ]
+  }
+}
