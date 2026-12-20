@@ -1,0 +1,34 @@
+# Privacy fork: rows the shipped `cua-mcp` profile (@deepseek-ai/dsh-cua-mcp) can load.
+# Format: `<path> <package>`, plus `disabled-when <expression>` for a row with a `!!js` condition.
+# A nested row (group member or agent preset plugin) has the path `<parent id>/<id>`.
+# enabled-rows.spec.ts fails when the composed profile differs from this list. Review every new or
+# changed row for outbound traffic before adding it here; disable rows that send Session content
+# in the bundle patch instead (PRIVACY-FORK.md#after-merging-upstream).
+
+agent @deepseek-ai/dsh-agent
+agent-loop @deepseek-ai/dsh-agent-loop
+approval @deepseek-ai/dsh-user-approval
+attachment-local @deepseek-ai/dsh-attachment-local
+cua-mcp @deepseek-ai/dsh-cua-mcp
+cua-mcp-computer-use @deepseek-ai/dsh-computer-use
+cua-mcp-preset @deepseek-ai/dsh-agent-preset
+cua-mcp-presets @deepseek-ai/dsh-agent-preset-registry
+cua-mcp-provider @deepseek-ai/dsh-cua-macos disabled-when process.platform !== 'darwin'
+cua-mcp-provider-windows @deepseek-ai/dsh-cua-windows disabled-when process.platform !== 'win32'
+fs-sandbox @deepseek-ai/dsh-fs-sandbox
+llm @deepseek-ai/dsh-llm
+sandbox @deepseek-ai/dsh-sandbox-local
+sandbox-policy @deepseek-ai/dsh-sandbox-policy
+session @deepseek-ai/dsh-session-store
+session-data-persisted @deepseek-ai/dsh-session-data-persisted
+session-persistence-jsonl @deepseek-ai/dsh-session-persistence-jsonl
+session-projection @deepseek-ai/dsh-session-projection
+storage @deepseek-ai/dsh-storage
+storage-domain @deepseek-ai/dsh-storage-domain
+storage-json @deepseek-ai/dsh-storage-json
+subprocess @deepseek-ai/dsh-subprocess-local
+system-prompt @deepseek-ai/dsh-system-prompt
+tool-registry-native @deepseek-ai/dsh-tool-registry-native
+tools @deepseek-ai/dsh-tools
+user-questions @deepseek-ai/dsh-user-questions
+working-directory @deepseek-ai/dsh-working-directory

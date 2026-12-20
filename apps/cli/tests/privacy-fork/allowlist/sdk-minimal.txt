@@ -25,8 +25,9 @@ sandbox @deepseek-ai/dsh-sandbox-local
 sandbox-policy @deepseek-ai/dsh-sandbox-policy
 sdk-app-startup @deepseek-ai/dsh-sdk-app
 sdk-jsonrpc-server @deepseek-ai/dsh-sdk-jsonrpc-server
-session @deepseek-ai/dsh-session
+session @deepseek-ai/dsh-session-store
 session-checkpoint-policy @deepseek-ai/dsh-session-checkpoint-policy
+session-data-persisted @deepseek-ai/dsh-session-data-persisted
 session-projection @deepseek-ai/dsh-session-projection
 session-title @deepseek-ai/dsh-session-title
 sessions @deepseek-ai/dsh-session-persistence-jsonl
@@ -36,7 +37,8 @@ terminal-bash @deepseek-ai/dsh-terminal-bash disabled-when process.platform === 
 terminal-pwsh @deepseek-ai/dsh-terminal-bash disabled-when process.platform !== 'win32'
 timer @deepseek-ai/cordis-plugin-timer
 token-meter @deepseek-ai/dsh-token-meter
-tool-executor-native @deepseek-ai/dsh-tool-executor-native
 tool-fs @deepseek-ai/dsh-tool-fs
+tool-registry-native @deepseek-ai/dsh-tool-registry-native
 tools @deepseek-ai/dsh-tools
 working-directory @deepseek-ai/dsh-working-directory
+working-directory-context @deepseek-ai/dsh-working-directory-context

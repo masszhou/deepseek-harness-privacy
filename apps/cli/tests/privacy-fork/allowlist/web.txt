@@ -27,14 +27,22 @@ config-editor @deepseek-ai/dsh-config-editor disabled-when !ctx.get('profileCont
 connection @deepseek-ai/dsh-client-connection
 cordis-client-runner @deepseek-ai/dsh-cordis-client-runner
 cordis-host-runner @deepseek-ai/dsh-cordis-host-runner
-cordis-inspect-providers @deepseek-ai/dsh-tool-cordis/host
 creation-recommendations @deepseek-ai/dsh-creation-recommendations
 credentials @deepseek-ai/dsh-credentials-local
+cua-runtime @deepseek-ai/dsh-cua/runtime-group
+cua-runtime/app-cast @deepseek-ai/dsh-app-cast
+cua-runtime/cua-animations @deepseek-ai/dsh-cua-animations
+cua-runtime/cua-macos @deepseek-ai/dsh-cua-macos disabled-when process.platform !== 'darwin'
+cua-runtime/cua-provider-registry @deepseek-ai/dsh-computer-use
+cua-runtime/cua-windows @deepseek-ai/dsh-cua-windows disabled-when process.platform !== 'win32'
+cua-runtime/frame-forwarding @deepseek-ai/dsh-frame-forwarding
 deepseek-account @deepseek-ai/dsh-deepseek-account
 deepseek-auth @deepseek-ai/dsh-deepseek-auth
+deepseek-chat-import @deepseek-ai/dsh-deepseek-chat-import
 deepseek-llm-api-extensions @deepseek-ai/dsh-deepseek-llm-api-extensions
 deliverable-file-references @deepseek-ai/dsh-deliverable-file-references
 desktop-product-telemetry @deepseek-ai/dsh-host-product-telemetry-otel disabled-when ctx.get('profileContext')?.name !== 'desktop'
+device-hub @deepseek-ai/dsh-device-hub
 directory-picker @deepseek-ai/dsh-host-directory-picker-auto
 entry-customization @deepseek-ai/dsh-client-ui-entry-customization
 file-reference-local @deepseek-ai/dsh-file-reference-local
@@ -65,6 +73,15 @@ permission @deepseek-ai/dsh-permission-presets
 plugin-inventory @deepseek-ai/dsh-host-plugin-inventory
 plugin-manager @deepseek-ai/dsh-plugin-manager disabled-when !ctx.get('profileContext')
 plugin-recommendations @deepseek-ai/dsh-plugin-recommendations
+preset-chat @deepseek-ai/dsh-agent-preset
+preset-chat/compaction cordis:group
+preset-chat/compaction/command-compact @deepseek-ai/dsh-command-compact
+preset-chat/compaction/compaction-basic @deepseek-ai/dsh-compaction-basic
+preset-chat/latest-reminder @deepseek-ai/dsh-latest-reminder
+preset-chat/optional-working-directory-context @deepseek-ai/dsh-working-directory-context
+preset-chat/persona @deepseek-ai/dsh-persona
+preset-chat/tool-registry-native @deepseek-ai/dsh-tool-registry-native
+preset-chat/tool-web @deepseek-ai/dsh-tool-web
 preset-cordis @deepseek-ai/dsh-agent-preset
 preset-cordis/agent-instructions @deepseek-ai/dsh-agent-instructions
 preset-cordis/command-goal @deepseek-ai/dsh-command-goal
@@ -129,14 +146,14 @@ preset-ptc/skill-filesystem @deepseek-ai/dsh-skill-filesystem
 preset-ptc/time-context @deepseek-ai/dsh-time-context
 preset-ptc/tool-ask-user @deepseek-ai/dsh-tool-ask-user
 preset-ptc/tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
-preset-ptc/tool-executor-ptc @deepseek-ai/dsh-tool-executor-ptc
+preset-ptc/tool-document @deepseek-ai/dsh-tool-document
 preset-ptc/tool-fs @deepseek-ai/dsh-tool-fs
 preset-ptc/tool-fs-search @deepseek-ai/dsh-tool-fs-search
 preset-ptc/tool-goal @deepseek-ai/dsh-tool-goal
 preset-ptc/tool-jobs @deepseek-ai/dsh-tool-jobs
-preset-ptc/tool-office @deepseek-ai/dsh-tool-office
 preset-ptc/tool-plugin-manager @deepseek-ai/dsh-plugin-manager/tools disabled-when !ctx.get('profileContext')
 preset-ptc/tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
+preset-ptc/tool-registry-ptc @deepseek-ai/dsh-tool-registry-ptc
 preset-ptc/tool-schedule @deepseek-ai/dsh-tool-schedule
 preset-ptc/tool-skill @deepseek-ai/dsh-tool-skill
 preset-ptc/tool-todo @deepseek-ai/dsh-tool-todo
@@ -163,11 +180,11 @@ preset-standard/time-context @deepseek-ai/dsh-time-context
 preset-standard/tool-ask-user @deepseek-ai/dsh-tool-ask-user
 preset-standard/tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
 preset-standard/tool-cordis @deepseek-ai/dsh-tool-cordis
+preset-standard/tool-document @deepseek-ai/dsh-tool-document
 preset-standard/tool-fs @deepseek-ai/dsh-tool-fs
 preset-standard/tool-fs-search @deepseek-ai/dsh-tool-fs-search
 preset-standard/tool-goal @deepseek-ai/dsh-tool-goal
 preset-standard/tool-jobs @deepseek-ai/dsh-tool-jobs
-preset-standard/tool-office @deepseek-ai/dsh-tool-office
 preset-standard/tool-plugin-manager @deepseek-ai/dsh-plugin-manager/tools disabled-when !ctx.get('profileContext')
 preset-standard/tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
 preset-standard/tool-schedule @deepseek-ai/dsh-tool-schedule
@@ -184,9 +201,12 @@ resources @deepseek-ai/dsh-client-resources
 sandbox @deepseek-ai/dsh-sandbox-local
 sandbox-policy @deepseek-ai/dsh-sandbox-policy
 schedule @deepseek-ai/dsh-schedule
-session @deepseek-ai/dsh-session
+script-realm @deepseek-ai/dsh-client-script-realm
+script-realm-iframe @deepseek-ai/dsh-client-script-realm-iframe
+session @deepseek-ai/dsh-session-store
 session-checkpoint-policy @deepseek-ai/dsh-session-checkpoint-policy
 session-controller @deepseek-ai/dsh-api-session-controller
+session-data-persisted @deepseek-ai/dsh-session-data-persisted
 session-log-download @deepseek-ai/dsh-session-log-export
 session-persistence-jsonl @deepseek-ai/dsh-session-persistence-jsonl
 session-projection @deepseek-ai/dsh-session-projection
@@ -199,6 +219,7 @@ session-title-llm @deepseek-ai/dsh-session-title-first-prompt-llm
 session-turn-outline @deepseek-ai/dsh-session-turn-outline
 settings @deepseek-ai/dsh-settings disabled-when !ctx.get('profileContext')
 settings-controller @deepseek-ai/dsh-api-settings-controller
+shared-texture @deepseek-ai/dsh-shared-texture
 shell-env @deepseek-ai/dsh-shell-env
 shortcuts @deepseek-ai/dsh-client-shortcuts
 skill @deepseek-ai/dsh-skill
@@ -219,7 +240,7 @@ timeout-policy @deepseek-ai/dsh-tool-call-timeout-policy
 timer @deepseek-ai/cordis-plugin-timer
 token-meter @deepseek-ai/dsh-token-meter
 tool-agent-team @deepseek-ai/dsh-tool-agent-team
-tool-executor-native @deepseek-ai/dsh-tool-executor-native
+tool-registry-native @deepseek-ai/dsh-tool-registry-native
 tools @deepseek-ai/dsh-tools
 typert @deepseek-ai/dsh-typert-registry
 typert-gateway @deepseek-ai/dsh-api-gateway
@@ -236,7 +257,12 @@ ui-connector-account @deepseek-ai/dsh-client-ui-connector-account
 ui-context-menu @deepseek-ai/dsh-client-ui-context-menu
 ui-conversation @deepseek-ai/dsh-client-ui-conversation
 ui-cordis @deepseek-ai/dsh-client-ui-cordis
+ui-cua @deepseek-ai/dsh-cua disabled-when process.platform !== 'darwin' && process.platform !== 'win32'
 ui-deliverables @deepseek-ai/dsh-client-ui-deliverables
+ui-device-info @deepseek-ai/dsh-client-ui-device-info
+ui-directory-picker-browse @deepseek-ai/dsh-client-ui-directory-picker-browse
+ui-directory-picker-native @deepseek-ai/dsh-client-ui-directory-picker-native
+ui-dockkit @deepseek-ai/dsh-client-ui-dockkit
 ui-file-actions @deepseek-ai/dsh-client-ui-file-actions
 ui-file-drag @deepseek-ai/dsh-client-ui-file-drag
 ui-goal @deepseek-ai/dsh-client-ui-goal
@@ -248,8 +274,11 @@ ui-open-in-app @deepseek-ai/dsh-client-ui-open-in-app
 ui-permission @deepseek-ai/dsh-client-ui-permission-presets
 ui-plan @deepseek-ai/dsh-client-ui-plan
 ui-plugin-manager @deepseek-ai/dsh-client-ui-plugin-manager
+ui-primitives @deepseek-ai/dsh-client-ui-primitives
+ui-react @deepseek-ai/dsh-client-ui-react
 ui-reference @deepseek-ai/dsh-client-ui-reference
 ui-renderer @deepseek-ai/dsh-client-ui-renderer
+ui-responsive @deepseek-ai/dsh-client-ui-responsive
 ui-schedule @deepseek-ai/dsh-client-ui-schedule
 ui-secret-mask @deepseek-ai/dsh-client-ui-secret-mask
 ui-session @deepseek-ai/dsh-client-ui-session
@@ -271,6 +300,7 @@ ui-sidebar-files @deepseek-ai/dsh-client-ui-sidebar-files
 ui-sidebar-right @deepseek-ai/dsh-client-ui-sidebar-right
 ui-sidebar-terminal @deepseek-ai/dsh-client-ui-sidebar-terminal
 ui-skill @deepseek-ai/dsh-client-ui-skill
+ui-slots @deepseek-ai/dsh-client-ui-slots
 ui-subagent @deepseek-ai/dsh-client-ui-subagent
 ui-theme @deepseek-ai/dsh-client-ui-theme
 ui-tool @deepseek-ai/dsh-client-ui-tool
@@ -288,6 +318,7 @@ web-search-deepseek @deepseek-ai/dsh-web-search-deepseek
 web-startup @deepseek-ai/dsh-web-app/startup
 webserver @deepseek-ai/dsh-host-webserver
 working-directory @deepseek-ai/dsh-working-directory
+working-directory-context @deepseek-ai/dsh-working-directory-context
 workspace @deepseek-ai/dsh-workspace
 workspace-changes @deepseek-ai/dsh-workspace-changes
 workspace-controller @deepseek-ai/dsh-api-workspace-controller

@@ -17,3 +17,11 @@
 # Automatic selection then has only the cloud recognizer to choose.
 - id: speech-to-text-sensevoice
   disabled: true
+# Privacy fork: the voice bundle pins the local recognizer and disables the cloud recognizer row. This scenario
+# covers the upstream cloud recognizer against the loopback double only, so it restores both upstream settings.
+- id: speech-to-text
+  config:
+    defaultProvider: auto
+    autoOrder: [deepseek-asr, sensevoice-local]
+- id: speech-to-text-deepseek
+  disabled: false

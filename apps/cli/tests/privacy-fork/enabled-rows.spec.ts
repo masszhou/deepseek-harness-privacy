@@ -2,7 +2,8 @@
  * Privacy fork: every row that a shipped profile can load, including group members and agent preset
  * plugins, appears in that profile's reviewed allowlist. An upstream merge that adds, renames,
  * re-enables, or re-conditions a row fails here until someone reviews the row and either disables it
- * in a bundle patch or adds it to the allowlist.
+ * in a bundle patch or adds it to the allowlist. An optional bundle whose upstream default sends recordings to a
+ * cloud service keeps the local default that the fork pins.
  */
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -104,5 +105,13 @@ describe('privacy fork enabled-row allowlist', () => {
   it('keeps exactly one allowlist per shipped profile', () => {
     const files = readdirSync(ALLOWLIST_DIR).map(file => file.replace(/\.txt$/, '')).sort()
     expect(files).toEqual(Object.keys(PROFILE_TEMPLATES).sort())
+  })
+})
+
+describe('privacy fork optional bundle defaults', () => {
+  it('keeps voice input recordings on the machine running DSH', () => {
+    const rows = composeEntries([bundleLayer('@deepseek-ai/dsh-experimental-voice-input-bundle')])
+    expect(rows.find(row => row.id === 'speech-to-text')?.config).toMatchObject({ defaultProvider: 'sensevoice-local' })
+    expect(rows.find(row => row.id === 'speech-to-text-deepseek')?.disabled).toBe(true)
   })
 })

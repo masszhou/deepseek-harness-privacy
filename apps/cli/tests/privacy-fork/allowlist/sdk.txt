@@ -22,6 +22,7 @@ commands @deepseek-ai/dsh-commands
 compaction-basic @deepseek-ai/dsh-compaction-basic
 config-editor @deepseek-ai/dsh-config-editor disabled-when !ctx.get('profileContext')
 connection @deepseek-ai/dsh-client-connection
+cordis-host-runner @deepseek-ai/dsh-cordis-host-runner
 creation-recommendations @deepseek-ai/dsh-creation-recommendations
 credentials @deepseek-ai/dsh-credentials-local
 deepseek-account @deepseek-ai/dsh-deepseek-account
@@ -40,6 +41,7 @@ llm-deepseek @deepseek-ai/dsh-llm-deepseek-api-key
 llm-deepseek-account @deepseek-ai/dsh-llm-deepseek-account
 llm-pi-ai @deepseek-ai/dsh-llm-pi-ai
 llm-retry @deepseek-ai/dsh-llm-retry
+mcp-manager @deepseek-ai/dsh-mcp-manager
 mcp-resources @deepseek-ai/dsh-mcp-resources
 office-kit @deepseek-ai/dsh-office-kit
 otel @deepseek-ai/dsh-otel
@@ -57,8 +59,9 @@ sandbox-policy @deepseek-ai/dsh-sandbox-policy
 schedule @deepseek-ai/dsh-schedule
 sdk-app-startup @deepseek-ai/dsh-sdk-app
 sdk-jsonrpc-server @deepseek-ai/dsh-sdk-jsonrpc-server
-session @deepseek-ai/dsh-session
+session @deepseek-ai/dsh-session-store
 session-checkpoint-policy @deepseek-ai/dsh-session-checkpoint-policy
+session-data-persisted @deepseek-ai/dsh-session-data-persisted
 session-persistence-jsonl @deepseek-ai/dsh-session-persistence-jsonl
 session-projection @deepseek-ai/dsh-session-projection
 session-projection-cache @deepseek-ai/dsh-session-projection-cache
@@ -86,14 +89,15 @@ token-meter @deepseek-ai/dsh-token-meter
 tool-agent-team @deepseek-ai/dsh-tool-agent-team
 tool-ask-user @deepseek-ai/dsh-tool-ask-user
 tool-bash @deepseek-ai/dsh-tool-bash disabled-when process.platform === 'win32'
-tool-executor-native @deepseek-ai/dsh-tool-executor-native
+tool-cordis @deepseek-ai/dsh-tool-cordis
+tool-document @deepseek-ai/dsh-tool-document
 tool-fs @deepseek-ai/dsh-tool-fs
 tool-fs-search @deepseek-ai/dsh-tool-fs-search
 tool-goal @deepseek-ai/dsh-tool-goal
 tool-jobs @deepseek-ai/dsh-tool-jobs
-tool-office @deepseek-ai/dsh-tool-office
 tool-plugin-manager @deepseek-ai/dsh-plugin-manager/tools
 tool-pwsh @deepseek-ai/dsh-tool-pwsh disabled-when process.platform !== 'win32'
+tool-registry-native @deepseek-ai/dsh-tool-registry-native
 tool-result-pruner @deepseek-ai/dsh-compaction-tool-result-pruner
 tool-schedule @deepseek-ai/dsh-tool-schedule
 tool-skill @deepseek-ai/dsh-tool-skill
@@ -115,5 +119,6 @@ web-fetch-http @deepseek-ai/dsh-web-fetch-http
 web-search-deepseek @deepseek-ai/dsh-web-search-deepseek
 workflow-ptc @deepseek-ai/dsh-workflow-ptc
 working-directory @deepseek-ai/dsh-working-directory
+working-directory-context @deepseek-ai/dsh-working-directory-context
 workspace @deepseek-ai/dsh-workspace
 workspace-dependencies @deepseek-ai/dsh-tool-workspace-dependencies disabled-when !process.env.DSH_PRIMARY_RUNTIME
