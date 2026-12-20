@@ -30,7 +30,12 @@ export default defineConfig({
       'apps/web/tests/**/*.e2e.ts',
       'apps/web/tests/**/*.snapshot.ts',
       'packages/experimental/inspector/tests/client-browser.e2e.ts',
-    ], configDefaults.exclude),
+      'packages/client/ui-device-info/tests/built-lib.e2e.ts',
+    ], [
+      ...configDefaults.exclude,
+      // Privacy fork: Voice input is not adopted yet, so its browser scenarios stay out of this lane.
+      'apps/web/tests/voice-*.e2e.ts',
+    ]),
     // Local and record runs stay serial. CI runs workspace-mutating HMR and
     // dynamic Cordis lifecycle coverage before parallelizing the remaining files.
     testTimeout: 180_000,

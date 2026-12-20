@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for plugin-api-changes-dsh-v0.3.0-rc.4.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/fork-sync/plugin-api-changes-dsh-v0.3.0-rc.4.md
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4:
+  en: 41d092319bdf5ade
+  zh: 2c15d139d42d2fbe
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/where-upstream-records-each-break:
+  en: bf24c5b6735a390c
+  zh: f84f0f08dcfdae2c
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/step-1-declare-a-version-range-that-0-3-0-rc-4-satisfies:
+  en: 82a9a55a127f12d6
+  zh: 33281e6cb8bd433e
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/step-2-renamed-and-retired-packages-and-rows:
+  en: 72083bd592f8b8ed
+  zh: 1e8abc8bac0471bf
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/step-3-removed-and-changed-host-apis:
+  en: 5a1055f67948a534
+  zh: 429166a2924e6356
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/step-4-client-plugins:
+  en: 62299a81917bef3c
+  zh: 0fbd0f9868c4f177
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/step-5-behavior-that-a-plugin-may-assume:
+  en: 78d9bf23b75bc317
+  zh: bbad87dd1b56f61a
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/new-ctx-schedule-submit:
+  en: 0c86e0e076ed42fc
+  zh: 5d9adbeb5c4eee74
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/what-this-fork-removes-from-a-plugin-s-reach:
+  en: 3de130502627feab
+  zh: 970e36523daf6ea4
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/find-what-a-plugin-uses:
+  en: a248e7c3af777ae6
+  zh: 3fe30bee969088ef
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/check-a-migrated-plugin:
+  en: 2818b9b9febea7c4
+  zh: 5b3314071bafb5ca
+/plugin-api-changes-from-dsh-v0-2-3-alpha-2-to-dsh-v0-3-0-rc-4/not-covered:
+  en: 0823e61f25d569c7
+  zh: cee650f95de93188

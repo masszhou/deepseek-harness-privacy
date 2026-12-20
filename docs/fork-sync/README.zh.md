@@ -11,6 +11,7 @@
 <!-- BEGIN GENERATED fork-sync-index -->
 | Upstream / 上游 | Fork tag | Released / 发布 | Status / 状态 | Report / 报告 |
 |---|---|---|---|---|
+| `dsh-v0.3.0-rc.4` | `dsh-v0.3.0-rc.4-privacy.1` | 2026-12-17 | merged | [HTML](dsh-v0.3.0-rc.4.html) · [JSON](dsh-v0.3.0-rc.4.json) |
 | `dsh-v0.2.3-alpha.4` | `-` | 2026-12-05 | skipped | [HTML](dsh-v0.2.3-alpha.4.html) · [JSON](dsh-v0.2.3-alpha.4.json) |
 | `dsh-v0.2.3-alpha.3` | `-` | 2026-11-28 | skipped | [HTML](dsh-v0.2.3-alpha.3.html) · [JSON](dsh-v0.2.3-alpha.3.json) |
 <!-- END GENERATED fork-sync-index -->
@@ -21,6 +22,12 @@
 
 - `<tag>.json` 保存报告数据。采集脚本从 Git 重新计算其中的 `facts` 对象；`curated` 对象由 agent 撰写，维护者在添加该报告的 pull request 中审阅。
 - `<tag>.html` 是渲染后的页面。它不从网络加载任何内容，可在英文与中文之间切换，读者规划的选择只保存在该浏览器的本地存储中。
+
+## 插件迁移指南
+
+合并的版本如果会破坏第三方插件，这里会有一份 `plugin-api-changes-<tag>.md`。它列出上一个已合并版本到 `<tag>` 之间被删除和改名的包、行和 API，各自的替代方式，以及如何检查迁移后的插件。它不点名任何具体插件。
+
+- [dsh-v0.3.0-rc.4](plugin-api-changes-dsh-v0.3.0-rc.4.zh.md)，起点为 `dsh-v0.2.3-alpha.2`
 
 ## 特性分类
 

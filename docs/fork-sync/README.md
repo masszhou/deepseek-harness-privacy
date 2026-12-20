@@ -11,6 +11,7 @@ This directory keeps one report for each upstream DeepSeek Harness release that 
 <!-- BEGIN GENERATED fork-sync-index -->
 | Upstream / 上游 | Fork tag | Released / 发布 | Status / 状态 | Report / 报告 |
 |---|---|---|---|---|
+| `dsh-v0.3.0-rc.4` | `dsh-v0.3.0-rc.4-privacy.1` | 2026-12-17 | merged | [HTML](dsh-v0.3.0-rc.4.html) · [JSON](dsh-v0.3.0-rc.4.json) |
 | `dsh-v0.2.3-alpha.4` | `-` | 2026-12-05 | skipped | [HTML](dsh-v0.2.3-alpha.4.html) · [JSON](dsh-v0.2.3-alpha.4.json) |
 | `dsh-v0.2.3-alpha.3` | `-` | 2026-11-28 | skipped | [HTML](dsh-v0.2.3-alpha.3.html) · [JSON](dsh-v0.2.3-alpha.3.json) |
 <!-- END GENERATED fork-sync-index -->
@@ -21,6 +22,12 @@ Each upstream release tag `<tag>` has two files here:
 
 - `<tag>.json` holds the report data. The collector script recomputes its `facts` object from Git; the agent writes its `curated` object, and the maintainer reviews it in the pull request that adds the report.
 - `<tag>.html` is the rendered page. It loads nothing from the network, switches between English and Chinese, and keeps a reader's planned choices in that browser's local storage only.
+
+## Plugin migration guides
+
+A merged release that breaks third-party plugins gets a `plugin-api-changes-<tag>.md` page here. It lists the removed and renamed packages, rows, and APIs between the previous merged release and `<tag>`, the replacement for each, and how to check a migrated plugin. It names no particular plugin.
+
+- [dsh-v0.3.0-rc.4](plugin-api-changes-dsh-v0.3.0-rc.4.md), from `dsh-v0.2.3-alpha.2`
 
 ## Feature categories
 
