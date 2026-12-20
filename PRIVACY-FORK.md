@@ -58,6 +58,7 @@ The maintainer decided the questions below. A later upstream merge applies each 
 | The `-privacy.<n>` suffix inside `DSH_CLIENT_VERSION` | Keep it. Three accepted consequences: the Connectors tab asks the npm registry for a connector version that upstream never published, so installing a connector from that tab fails; a DeepSeek account request would carry the suffix in `x-client-version`; the six Web cases under [Known check results](#known-check-results) fail |
 | Third-party plugins break after a merge | Plugins follow DSH. Breakage does not block the merge; write `docs/fork-sync/plugin-api-changes-<tag>.md` for it |
 | Publishing | Never publish the fork to npm or as an image |
+| GitHub Actions on the fork repository | Disabled in the repository settings. The workflow files stay as upstream; nothing runs them, so a pull request shows no checks, and every check runs locally. Do not enable Actions or add repository secrets |
 
 These still need the maintainer each time: pushing, opening or merging a pull request, and tagging; a path that sends Session content and has no configuration switch; a conflict in fork-owned code (the Runtime Cell, `container/`, the privacy tests) that keeping both sides does not resolve; and any choice between following upstream and the guarantees on this page.
 
