@@ -1,0 +1,6 @@
+# Privacy fork: Computer use stays unloaded on every platform until a fork release adopts it.
+# Upstream's cua.patch.yml loads it on macOS and Windows; this layer applies after that file.
+- id: ui-cua
+  disabled: true
+- id: cua-runtime
+  disabled: true

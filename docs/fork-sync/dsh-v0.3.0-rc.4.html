@@ -3263,8 +3263,8 @@ footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
    "zh": "上游 `dsh-v0.3.0-rc.4` 在 `dsh-v0.2.3-alpha.2` 之上新增 2822 个提交，包含 fork 跳过的 `dsh-v0.2.3-alpha.3` 和 `dsh-v0.2.3-alpha.4`。最大的改动是 Session 数据重构、React 19 client、Computer use 和 DeepSeek 对话导入进入默认 Web 组合、IM 机器人、SSH 执行主机，以及 `ctx.schedule.submit`。合并预演只有 `apps/web/tests/scaffold.ts` 一处文本冲突，九条 `# privacy fork` 行全部保留。没有新增上传 Session 内容的调用方：Session 日志、插件清单和遥测的注册仍只来自 fork 已禁用的行。"
   },
   "recommendation": {
-   "en": "Follow: merge the tag whole and choose features in configuration only. Pin voice input to local recognition, add allowlists for the `sdk-preset` and `cua-mcp` profiles, update the five existing allowlists for the renamed and added rows, and add `registerHeader(` to the post-merge search. Keep upstream behavior for Computer use, DeepSeek chat import, and the DeepSeek account client headers, each of which the maintainer confirms.",
-   "zh": "建议跟进：整体合并该 tag，特性取舍只在配置层完成。把语音输入固定为本地识别，为 `sdk-preset` 和 `cua-mcp` profile 新增 allowlist，按改名和新增的行更新现有五份 allowlist，并在合并后检索项中加入 `registerHeader(`。Computer use、DeepSeek 对话导入和 DeepSeek 账号客户端请求头保持上游行为，这三项需要维护者确认。"
+   "en": "Follow: merge the tag whole and choose features in configuration only. Pin voice input to local recognition, disable Computer use in the Web profile, add allowlists for the `sdk-preset` and `cua-mcp` profiles, update the five existing allowlists for the renamed and added rows, and add `registerHeader(` to the post-merge search. Keep upstream behavior for Read aloud, DeepSeek chat import, and the DeepSeek account client headers, which the maintainer confirmed.",
+   "zh": "建议跟进：整体合并该 tag，特性取舍只在配置层完成。把语音输入固定为本地识别，在 Web profile 中禁用 Computer use，为 `sdk-preset` 和 `cua-mcp` profile 新增 allowlist，按改名和新增的行更新现有五份 allowlist，并在合并后检索项中加入 `registerHeader(`。朗读、DeepSeek 对话导入和 DeepSeek 账号客户端请求头保持上游行为，维护者已确认。"
   },
   "outcome": {
    "status": "proposed",
@@ -3801,15 +3801,15 @@ footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
    {
     "id": "computer-use-default",
     "category": "C",
-    "decision": "adopt",
+    "decision": "disable",
     "privacy": "none",
     "title": {
      "en": "Computer use built into Web, on by default on macOS and Windows",
      "zh": "Computer use 内置到 Web，在 macOS 和 Windows 上默认开启"
     },
     "detail": {
-     "en": "The retired CUA bundle became the `ui-cua` row and the `cua-runtime` group in `web-app`, with `ui-cua.enabled` defaulting to `true`. `ui-cua` is disabled on Linux and the group injects `cuaEnabled`, so nothing loads in the Runtime Cell container. Elsewhere each application needs consent, and captures go only to the configured model provider as model input. To keep it off outside the container as well, the fork would set `enabled: false` on `ui-cua` in `web-app`.",
-     "zh": "已退役的 CUA bundle 变成了 `web-app` 中的 `ui-cua` 行和 `cua-runtime` 组，`ui-cua.enabled` 默认为 `true`。`ui-cua` 在 Linux 上被禁用，而该组依赖注入 `cuaEnabled`，所以在 Runtime Cell 容器中什么都不会加载。在其他平台上，每个应用都需要用户同意，截图只作为模型输入发给已配置的模型 provider。如果希望在容器之外也保持关闭，fork 需要在 `web-app` 的 `ui-cua` 上设置 `enabled: false`。"
+     "en": "The retired CUA bundle became the `ui-cua` row and the `cua-runtime` group in `web-app`, with `ui-cua.enabled` defaulting to `true`. `ui-cua` is disabled on Linux and the group injects `cuaEnabled`, so nothing loads in the Runtime Cell container. Elsewhere each application needs consent, and captures go only to the configured model provider as model input. The maintainer keeps Computer use off outside the container as well, because the fork currently serves the Runtime Cell used for development; a later fork release decides whether to adopt it. A fork-owned patch file disables both rows, so upstream's `cua.patch.yml` stays unchanged.",
+     "zh": "已退役的 CUA bundle 变成了 `web-app` 中的 `ui-cua` 行和 `cua-runtime` 组，`ui-cua.enabled` 默认为 `true`。`ui-cua` 在 Linux 上被禁用，而该组依赖注入 `cuaEnabled`，所以在 Runtime Cell 容器中什么都不会加载。在其他平台上，每个应用都需要用户同意，截图只作为模型输入发给已配置的模型 provider。维护者决定在容器之外也保持关闭，因为 fork 目前服务于开发用的 Runtime Cell；是否引入由之后的 fork 版本决定。两行由 fork 自有的 patch 文件禁用，上游的 `cua.patch.yml` 保持不变。"
     },
     "packages": [
      "@deepseek-ai/dsh-cua",
@@ -3825,7 +3825,8 @@ footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
      "docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled/guide.md",
      "docs/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.md",
      "packages/computer-use/cua/src/index.ts"
-    ]
+    ],
+    "config": "# packages/bundle/web-app/privacy-fork.patch.yml, listed after ./cua.patch.yml in dsh.bundle.patch\n- id: ui-cua\n  disabled: true\n- id: cua-runtime\n  disabled: true\n"
    },
    {
     "id": "deepseek-chat-import-default",

@@ -29,13 +29,6 @@ cordis-client-runner @deepseek-ai/dsh-cordis-client-runner
 cordis-host-runner @deepseek-ai/dsh-cordis-host-runner
 creation-recommendations @deepseek-ai/dsh-creation-recommendations
 credentials @deepseek-ai/dsh-credentials-local
-cua-runtime @deepseek-ai/dsh-cua/runtime-group
-cua-runtime/app-cast @deepseek-ai/dsh-app-cast
-cua-runtime/cua-animations @deepseek-ai/dsh-cua-animations
-cua-runtime/cua-macos @deepseek-ai/dsh-cua-macos disabled-when process.platform !== 'darwin'
-cua-runtime/cua-provider-registry @deepseek-ai/dsh-computer-use
-cua-runtime/cua-windows @deepseek-ai/dsh-cua-windows disabled-when process.platform !== 'win32'
-cua-runtime/frame-forwarding @deepseek-ai/dsh-frame-forwarding
 deepseek-account @deepseek-ai/dsh-deepseek-account
 deepseek-auth @deepseek-ai/dsh-deepseek-auth
 deepseek-chat-import @deepseek-ai/dsh-deepseek-chat-import
@@ -257,7 +250,6 @@ ui-connector-account @deepseek-ai/dsh-client-ui-connector-account
 ui-context-menu @deepseek-ai/dsh-client-ui-context-menu
 ui-conversation @deepseek-ai/dsh-client-ui-conversation
 ui-cordis @deepseek-ai/dsh-client-ui-cordis
-ui-cua @deepseek-ai/dsh-cua disabled-when process.platform !== 'darwin' && process.platform !== 'win32'
 ui-deliverables @deepseek-ai/dsh-client-ui-deliverables
 ui-device-info @deepseek-ai/dsh-client-ui-device-info
 ui-directory-picker-browse @deepseek-ai/dsh-client-ui-directory-picker-browse

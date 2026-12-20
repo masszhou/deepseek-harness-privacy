@@ -624,7 +624,8 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     // Privacy fork: shipped profiles disable these rows. The suite covers the upstream
     // features behind them against local replay providers and collectors only.
     ...['session-log-deepseek', 'plugin-package-inventory-deepseek', 'command-feedback', 'message-feedback',
-      'ui-message-feedback', 'ui-settings-session-log'].map(id => ({ id, disabled: false })),
+      'ui-message-feedback', 'ui-settings-session-log', 'cua-runtime'].map(id => ({ id, disabled: false })),
+    { id: 'ui-cua', disabled: process.platform !== 'darwin' && process.platform !== 'win32' },
     { id: 'session-log-deepseek', config: { enabled: false } },
     { id: 'ui-plugin-manager', config: { registryProbeEnabled: false } },
     ...mode === 'record' || options.deepSeekMissingCredential === true

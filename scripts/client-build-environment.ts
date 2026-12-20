@@ -88,6 +88,9 @@ export function repositoryVersion(root: string): string {
  * Resolve a privacy release or development version from its nearest release tag.
  * Untagged upstream checkouts retain their package version. Container builds supply
  * the host's Git description through DSH_PRIVACY_GIT_DESCRIBE because they exclude .git.
+ * Commits after a merged upstream release and before its first privacy tag resolve to
+ * `<package version>-privacy.0-dev.<distance>`, which sorts before that release's `privacy.1`.
+ * A privacy tag on the described commit itself must name the package version.
  * @param root - repository root containing the package version and optional Git tags.
  * @param environment - optional explicit privacy Git description.
  * @returns privacy version with a development distance, or the upstream package version.
@@ -105,10 +108,15 @@ export function repositoryClientVersion(root: string, environment: NodeJS.Proces
     description = result.stdout.trim()
   }
   const match = /^dsh-v(.+)-privacy\.(0|[1-9]\d*)-(0|[1-9]\d*)-g[0-9a-f]{7,40}$/.exec(description)
-  if (match === null || match[1] !== upstream) {
-    throw new Error('DSH_PRIVACY_GIT_DESCRIBE must describe a privacy tag for the current package version; use git describe --tags --match \'dsh-v*-privacy.*\' --long')
+  if (match === null) {
+    throw new Error('DSH_PRIVACY_GIT_DESCRIBE must describe a privacy tag; use git describe --tags --match \'dsh-v*-privacy.*\' --long')
   }
-  return `${upstream}-privacy.${match[2]}` + (match[3] === '0' ? '' : `-dev.${match[3]}`)
+  const [, tagged, release, distance] = match
+  if (tagged === upstream) return `${upstream}-privacy.${release}` + (distance === '0' ? '' : `-dev.${distance}`)
+  if (distance === '0') {
+    throw new Error(`DSH_PRIVACY_GIT_DESCRIBE names a privacy tag for ${tagged} on a commit whose package version is ${upstream}; tag a release as dsh-v${upstream}-privacy.<n>`)
+  }
+  return `${upstream}-privacy.0-dev.${distance}`
 }
 
 /**

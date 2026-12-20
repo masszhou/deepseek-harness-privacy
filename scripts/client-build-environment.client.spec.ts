@@ -95,6 +95,19 @@ describe('client build environment', () => {
     expect(repositoryClientVersion(fixtureRoot, {})).toBe('1.2.3-rc.4-privacy.3-dev.1')
   })
 
+  it('numbers builds of a merged upstream release from privacy.0 until its first privacy tag', () => {
+    const fixtureRoot = repositoryFixture('0.2.3-alpha.2')
+    git(fixtureRoot, ['tag', 'dsh-v0.2.3-alpha.2-privacy.3'])
+    write(join(fixtureRoot, 'package.json'), '{"version":"0.3.0-rc.4"}\n')
+    git(fixtureRoot, ['commit', '-am', 'merge upstream'])
+    expect(repositoryClientVersion(fixtureRoot, {})).toBe('0.3.0-rc.4-privacy.0-dev.1')
+    expect(repositoryClientVersion(fixtureRoot, { DSH_PRIVACY_GIT_DESCRIBE: `dsh-v0.2.3-alpha.2-privacy.3-1200-g${COMMIT_HASH}` }))
+      .toBe('0.3.0-rc.4-privacy.0-dev.1200')
+
+    git(fixtureRoot, ['tag', 'dsh-v0.3.0-rc.4-privacy.1'])
+    expect(repositoryClientVersion(fixtureRoot, {})).toBe('0.3.0-rc.4-privacy.1')
+  })
+
   it('accepts host privacy metadata without Git and rejects invalid or mismatched tags', () => {
     const fixtureRoot = mkdtempSync(join(tmpdir(), 'dsh-privacy-version-'))
     roots.push(fixtureRoot)
