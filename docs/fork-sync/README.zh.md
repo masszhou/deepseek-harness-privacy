@@ -11,7 +11,7 @@
 <!-- BEGIN GENERATED fork-sync-index -->
 | Upstream / 上游 | Fork tag | Released / 发布 | Status / 状态 | Report / 报告 |
 |---|---|---|---|---|
-| `dsh-v0.3.0-rc.4` | `-` | 2026-12-17 | proposed | [HTML](dsh-v0.3.0-rc.4.html) · [JSON](dsh-v0.3.0-rc.4.json) |
+| `dsh-v0.3.0-rc.4` | `dsh-v0.3.0-rc.4-privacy.1` | 2026-12-17 | merged | [HTML](dsh-v0.3.0-rc.4.html) · [JSON](dsh-v0.3.0-rc.4.json) |
 | `dsh-v0.2.3-alpha.4` | `-` | 2026-12-05 | skipped | [HTML](dsh-v0.2.3-alpha.4.html) · [JSON](dsh-v0.2.3-alpha.4.json) |
 | `dsh-v0.2.3-alpha.3` | `-` | 2026-11-28 | skipped | [HTML](dsh-v0.2.3-alpha.3.html) · [JSON](dsh-v0.2.3-alpha.3.json) |
 <!-- END GENERATED fork-sync-index -->
