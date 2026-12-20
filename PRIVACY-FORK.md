@@ -36,6 +36,40 @@ Computer use is unloaded in the Web profile because this fork serves the Linux R
 
 Re-enabling any path requires a deliberate patch that sets `disabled: false` on the row, in `$DSH_HOME` or through `--patch`. No Settings control does it. Computer use needs `disabled: false` on both `ui-cua` and `cua-runtime`, on macOS or Windows only. Cloud dictation needs that patch for `speech-to-text-deepseek` before the recognizer selection in the Voice input settings can offer it.
 
+## Deployment this fork serves
+
+The fork is for its maintainer's own use. It runs only as the Runtime Cell image that the maintainer builds from this checkout, with the `web` profile; it is never published to npm or as a prebuilt image. Models are OpenAI and Anthropic models behind the maintainer's own LiteLLM, configured in a Cell as the providers `litellm-openai` and `litellm-anthropic` ([Cell setup](docs/runtime-cell/cell.md)). No DeepSeek API key and no DeepSeek account is in use.
+
+In that deployment, paths A, C, and E never run, because they belong to requests to the DeepSeek API, and F, G, and H are out of reach, because each needs a DeepSeek account sign-in. Path B applies to every model provider and is the closure that matters day to day. The other closures keep the same guarantee if a DeepSeek key is configured later.
+
+## Standing decisions
+
+The maintainer decided the questions below. A later upstream merge applies each decision without asking again and asks only about a case that none of them covers.
+
+| Question | Decision |
+|---|---|
+| A new or changed row, or an optional bundle default, sends Session content, recordings, or files to a remote service | Disable the row, or pin the local alternative, in configuration; list it on this page |
+| A new or changed path needs a DeepSeek API key or DeepSeek account and sends no local Session content, such as account request headers or DeepSeek chat import | Keep upstream; list it under [What upstream sends](#what-upstream-sends) |
+| A cloud feature arrives as an optional bundle with no local alternative, such as Read aloud | Keep upstream; an optional bundle stays unloaded until a person turns it on, so it needs no fork line |
+| Computer use | Unloaded in the Web profile on every platform; the `cua-mcp` profile stays as upstream. Keep both rows disabled when upstream renames or moves them |
+| Voice input | The bundle stays on the local recognizer; its browser scenarios stay out of the Web lane |
+| How to turn a feature off | Prefer a fork-owned file, such as `privacy-fork.patch.yml`, a test-side overlay, or an exclude in a test configuration, over editing an upstream row or test, so that the difference from upstream stays small |
+| Which upstream release to merge | The newest upstream `dsh-v*` tag when the sync starts; a step from an alpha to a release candidate, or across skipped releases, is ordinary |
+| The `-privacy.<n>` suffix inside `DSH_CLIENT_VERSION` | Keep it. Three accepted consequences: the Connectors tab asks the npm registry for a connector version that upstream never published, so installing a connector from that tab fails; a DeepSeek account request would carry the suffix in `x-client-version`; the six Web cases under [Known check results](#known-check-results) fail |
+| Third-party plugins break after a merge | Plugins follow DSH. Breakage does not block the merge; write `docs/fork-sync/plugin-api-changes-<tag>.md` for it |
+| Publishing | Never publish the fork to npm or as an image |
+
+These still need the maintainer each time: pushing, opening or merging a pull request, and tagging; a path that sends Session content and has no configuration switch; a conflict in fork-owned code (the Runtime Cell, `container/`, the privacy tests) that keeping both sides does not resolve; and any choice between following upstream and the guarantees on this page.
+
+## Known check results
+
+These results are expected in this fork at `dsh-v0.3.0-rc.4-privacy.1`. Compare a new failure with this list before treating it as a regression, and update the list in the merge that changes it.
+
+- `pnpm run test:web:ci`: `settings-chrome.e2e.ts` (four cases), `desktop-locale.e2e.ts`, and `connectors-tab.e2e.ts` fail because they expect the upstream version without the `-privacy.<n>` suffix.
+- The same lane on macOS: `question-composer.e2e.ts` (`cua-app-access`), `composer-focus.e2e.ts` (mobile submission), and `user-text-secret-mask.e2e.ts` also fail on an unmodified upstream `dsh-v0.3.0-rc.4` checkout. The cases that launch WebKit need Playwright's WebKit as well as its Chromium.
+- `pnpm run verify-product-use` reports the packages whose only rows this fork disables.
+- `pnpm run test:snapshot`: `browser-use-playwright-mcp` and `browser-use-chrome-devtools-mcp` also fail on an unmodified upstream `dsh-v0.3.0-rc.4` checkout on macOS.
+
 ## Verify
 
 ```sh
@@ -48,6 +82,8 @@ The dump lists the seven upload rows of the Web profile and the two Computer use
 `apps/cli/tests/privacy-fork/enabled-rows.spec.ts` composes every shipped profile (`acp`, `web`, `headless`, `sdk`, `sdk-preset`, `sdk-minimal`, `cua-mcp`) from its bundle patch files, the same way profile boot does, and compares the rows that can load, including group members and the plugins of each agent preset, with the reviewed list in `apps/cli/tests/privacy-fork/allowlist/<profile>.txt`. Each line is `<path> <package>`, followed by `disabled-when <expression>` for a row with a `!!js` condition; a nested row's path joins its ancestors' ids with `/`, such as `preset-standard/tool-bash`. A plugin entry inside any other row option fails the test until the test traverses it. The test fails when a row is added, removed, re-enabled, moved to another package, or given a different condition, and when a shipped profile has no list. It does not see new requests inside a package whose row is already listed, and it does not list the rows of optional bundles that a person turns on in the plugin manager. For the Voice input bundle it asserts the two settings above.
 
 ## After merging upstream
+
+The [standing decisions](#standing-decisions) answer the questions that earlier merges raised; apply them in every step below without asking again.
 
 1. Resolve conflicts in the three `cordis.patch.yml` files by keeping every `# privacy fork` line, keep `./privacy-fork.patch.yml` after `./cua.patch.yml` in the `dsh.bundle.patch` list of `packages/bundle/web-app/package.json`, then run the commands above.
 2. For each line that `enabled-rows.spec.ts` reports, read the row's package source for outbound requests. Disable a row that sends Session content in its bundle patch with a `# privacy fork` comment, and add its id to this page and to the bundle test of its bundle; otherwise add the line to the allowlist. Remove lines for rows that no longer load.
