@@ -9,6 +9,8 @@ The privacy fork follows upstream by merging whole release tags and choosing fea
 
 [PRIVACY-FORK.md](../../../PRIVACY-FORK.md) owns the merge procedure, the disabled-row inventory, and the allowlist test. This skill adds the report and the classification; it does not restate the merge steps.
 
+PRIVACY-FORK.md also records the [deployment the fork serves](../../../PRIVACY-FORK.md#deployment-this-fork-serves), the maintainer's [standing decisions](../../../PRIVACY-FORK.md#standing-decisions), and the [known check results](../../../PRIVACY-FORK.md#known-check-results). Read all three before classifying or merging. A question that a standing decision answers is closed: apply the decision and do not ask it again.
+
 ## Workflow
 
 1. **Fetch.** Add the upstream remote once, then fetch tags and the fork:
@@ -49,7 +51,7 @@ The privacy fork follows upstream by merging whole release tags and choosing fea
    pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-repository-references && pnpm run verify-concrete-terms
    ```
 
-5. **Let the maintainer pick.** Send the HTML page. The maintainer changes “My pick” on any item and copies the picks as text; apply each changed pick to that item's `decision` and `config`, then render again.
+5. **Let the maintainer pick.** Give every item that a standing decision covers that decision, and name the decision in the item's `detail`. Send the HTML page, and list separately only the items that no standing decision covers. The maintainer changes “My pick” on any item and copies the picks as text; apply each changed pick to that item's `decision` and `config`, then render again.
 
 6. **Merge.** Follow [After merging upstream](../../../PRIVACY-FORK.md#after-merging-upstream) and [Releases](../../../PRIVACY-FORK.md#releases): merge the tag, apply every `disable` and `pin-config` item as `# privacy fork` lines, and update the allowlists and bundle tests. Add each new `pin-config` or `disable` row to the PRIVACY-FORK.md inventory.
 
@@ -69,6 +71,9 @@ The privacy fork follows upstream by merging whole release tags and choosing fea
 
 ## Rules
 
+- When the maintainer answers a question that no standing decision covers, add the answer to the [standing decisions](../../../PRIVACY-FORK.md#standing-decisions) table in the merge pull request, worded so that it also settles the next occurrence.
+- Before reporting a failed check, compare it with the [known check results](../../../PRIVACY-FORK.md#known-check-results); report only a difference from that list, and update the list in the same pull request.
+- Pushing, opening or merging a pull request, and tagging need the maintainer's consent each time.
 - Report files are archives: never move or rewrite an earlier release's report except to record its outcome.
 - Name tags and pull request numbers, never commit identifiers; the repository reference check rejects them in maintained files.
 - Keep fork changes in fork-owned files (PRIVACY-FORK.md, `docs/fork-sync/`, this skill, the allowlist tests) and in `# privacy fork` bundle lines. Each additional upstream file the fork edits is a conflict candidate in every later merge; say so in the item that adds one.
